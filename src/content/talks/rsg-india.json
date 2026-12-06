@@ -1,0 +1,83 @@
+{
+  "channel": "RSG-India",
+  "url": "https://www.youtube.com/channel/UCBxuVXArL9TucugbtjuhXpQ",
+  "rsg": "india",
+  "order": 6,
+  "videos": [
+    {
+      "id": "yXDwYNWxftU",
+      "title": "Episode 6: EduSearch Series with Ensembl | Session 3-Ensembl Variant Effect Predictor VEP",
+      "date": null
+    },
+    {
+      "id": "PoKRYnt81RE",
+      "title": "Episode 6: EduSearch Series with Ensembl | Session 2-Gene Annotation, Genomic Features & Data Export",
+      "date": null
+    },
+    {
+      "id": "ATw1A8uBRWY",
+      "title": "Episode 6: EduSearch Series with Ensembl | Session 1-Introduction to Ensembl & Genome Browsing",
+      "date": null
+    },
+    {
+      "id": "h34Z6P_N-yQ",
+      "title": "Episode 5: EduSearch Series with PDBe-KB | Harmonising Structure and Function",
+      "date": null
+    },
+    {
+      "id": "FqsMY5cmWAo",
+      "title": "Episode 4: EduSearch Series with PDBe-KB | AlphaFold in Practice",
+      "date": null
+    },
+    {
+      "id": "c_2YPWbP7go",
+      "title": "Intellectual Property in Life Sciences  Bioinformatics & Biological Data Protection R  Sakthiya Daks",
+      "date": null
+    },
+    {
+      "id": "1dH1zVAUAt4",
+      "title": "From DNA to Deep Learning  Rise of AI Driven Healthcare Advances Suman Kumar Kottam Shark Info Sol",
+      "date": null
+    },
+    {
+      "id": "FaTuxBVt7f8",
+      "title": "Standing on Solid Ground  Navigating Bioinformatics Today and Epigenomics Research Midhuna Diez Sa",
+      "date": null
+    },
+    {
+      "id": "v-jXRrVSHbs",
+      "title": "One Code, Many Diseases: Decoding SARS-CoV-2, Cholangiocarcinoma, GBM & HBV | Dr. Sainitin Donakonda",
+      "date": null
+    },
+    {
+      "id": "52rkdNjF5gc",
+      "title": "Marine Algal Drug Discovery via QSAR & Molecular Docking, Dynamics & MM GBSA Dr  Dicky John Davis",
+      "date": null
+    },
+    {
+      "id": "n55z00mrJP4",
+      "title": "Expanding Horizons: Computational Chemistry for Diverse Therapeutic Modalities",
+      "date": null
+    },
+    {
+      "id": "C3-Dk7nt4yU",
+      "title": "Bridging Genomics and Openness: Data Governance Lessons from GHG A",
+      "date": null
+    },
+    {
+      "id": "Hc4zgrE7Vqw",
+      "title": "Episode 3: EduSearch Series with PDBe-KB | From Structure to Complexes",
+      "date": null
+    },
+    {
+      "id": "pfgSlvWkiqQ",
+      "title": "MLTB episode 7: AI-enabled Drug Discovery and Development: Opportunities and Challenges",
+      "date": null
+    },
+    {
+      "id": "8DwYTernHbQ",
+      "title": "Episode 2: EduSearch Series with PDBe-KB | PDBe API Deep Dive",
+      "date": null
+    }
+  ]
+}

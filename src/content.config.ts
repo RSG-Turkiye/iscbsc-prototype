@@ -49,8 +49,12 @@ const events = defineCollection({
     hero: z.string().nullable().default(null),
     website: z.url().nullable().default(null),
     contact: z.string().nullable().default(null),
+    people: z.array(z.object({ group: z.string(), name: z.string(), detail: z.string().nullable().default(null), talk: z.string().optional() })).default([]),
+    resources: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+    social: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+    conferenceDates: z.object({ name: z.string(), start: z.string(), end: z.string() }).nullable().default(null),
     gallery: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string(), width: z.number().int(), height: z.number().int() })).default([]),
-    deadlines: z.array(z.object({ label: z.string(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })).default([]),
+    deadlines: z.array(z.object({ label: z.string(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), type: z.enum(['deadline', 'date']).default('deadline') })).default([]),
     sourcePost: z.url(),
   }),
 });
@@ -63,6 +67,8 @@ const people = defineCollection({
     photo: z.string().nullable().default(null),
     executiveTitle: z.string().nullable().default(null),
     executiveOrder: z.number().int().nullable().default(null),
+    bio: z.string().nullable().default(null),
+    pastTitle: z.string().nullable().default(null),
   }),
 });
 
@@ -78,6 +84,7 @@ const committees = defineCollection({
     openSlots: z.number().int().nullable().default(null), // null = not stated on the source site
     members: z.array(z.object({ person: z.string(), role: z.string() })).default([]),
     note: z.string().nullable().default(null),
+    call: z.string().nullable().default(null),
   }),
 });
 
@@ -143,6 +150,42 @@ const rsgEvents = defineCollection({
   }),
 });
 
+const conferences = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/conferences' }),
+  schema: z.object({
+    name: z.string(),
+    start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    place: z.string().nullable().default(null),
+    url: z.url(),
+    student: z.string().nullable().default(null),
+    deadlines: z.array(z.object({ label: z.string(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), url: z.string().optional() })).default([]),
+    note: z.string().nullable().default(null),
+    source: z.string().default(''),
+  }),
+});
+
+const talks = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/talks' }),
+  schema: z.object({
+    channel: z.string(),
+    url: z.url(),
+    rsg: z.string().nullable().default(null),
+    order: z.number().int().default(0),
+    videos: z.array(z.object({ id: z.string(), title: z.string(), date: z.string().nullable().default(null) })).default([]),
+  }),
+});
+
+const testimonials = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/testimonials' }),
+  schema: z.object({
+    quote: z.string(),
+    person: z.string(),
+    role: z.string(),
+    order: z.number().int().default(0),
+  }),
+});
+
 const tasks = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/tasks' }),
   schema: z.object({
@@ -172,4 +215,4 @@ const opportunities = defineCollection({
   }),
 });
 
-export const collections = { opportunities, rsgs, events, people, committees, podcast, newsletters, pages, 'rsg-events': rsgEvents, tasks };
+export const collections = { opportunities, rsgs, events, people, committees, podcast, newsletters, pages, 'rsg-events': rsgEvents, tasks, conferences, talks, testimonials };

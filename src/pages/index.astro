@@ -25,6 +25,8 @@ const tasks = (await getCollection('tasks')).sort((a, b) => a.data.order - b.dat
 const recent = past.slice(0, 3);
 const news = await getNews();
 const dl = await getDeadlines();
+const testimonials = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
+const peopleMap = new Map((await getCollection('people')).map((x) => [x.id, x]));
 const nextDeadlines = dl.upcoming.slice(0, 4);
 const dlDay = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const tiles = [['scs-2026', 'SCS 2026', 'Student Council Symposium 2026 logo'], ['ascs-2026', 'ASCS 2026', 'Asian Student Council Symposium 2026 logo'], ['scs-2025', 'SCS 2025', 'Student Council Symposium 2025 logo'], ['ascs-2025', 'ASCS 2025', 'Asian Student Council Symposium 2025 logo'], ['escs-2024', 'ESCS 2024', 'European Student Council Symposium 2024 logo'], ['afscs-2025', 'AfSCS 2025', 'African Student Council Symposium 2025 logo']];
@@ -152,6 +154,19 @@ const photos = [
         <ul>{news.dated.slice(0, 3).map((i) => <li class="py-3 border-b border-rule"><span class="text-small text-muted">{newsDate(i.date!)} · {i.kind}</span><a class="block font-semibold link" href={i.href}>{i.title}</a></li>)}</ul>
       </section>
     )}
+
+    <section class="py-10 grid gap-8 lg:grid-cols-[1fr_2fr] border-b border-rule" aria-labelledby="say">
+      <div><h2 id="say" class="font-bold text-h2">From the team</h2><p class="mt-2 text-muted">Words from Executive Team members, as published on the previous site.</p></div>
+      <ul class="grid gap-6 sm:grid-cols-2">
+        {testimonials.map((t) => {
+          const person = peopleMap.get(t.data.person);
+          return (
+            <li class="flex flex-col"><blockquote class="callout flex-1 m-0">{t.data.quote}</blockquote>
+              <p class="mt-3 flex items-center gap-3">{person?.data.photo && <img src={person.data.photo} alt="" width="48" height="48" loading="lazy" class="size-12 rounded-full object-cover" />}<span><span class="block font-semibold">{person?.data.name}</span><span class="block text-small text-muted">{t.data.role}</span></span></p></li>
+          );
+        })}
+      </ul>
+    </section>
 
     <section class="py-10 grid gap-8 lg:grid-cols-[1fr_2fr]" aria-labelledby="pod">
       <div><h2 id="pod" class="font-bold text-h2">Latest on the podcast</h2><p class="mt-2"><a class="link" href="/podcast/">All episodes</a></p></div>

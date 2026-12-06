@@ -3,7 +3,7 @@ title: "Internship Program"
 sourcePage: "https://iscbsc.org/internships/"
 ---
 
-> Information about this year's first mentor is out. The call will open soon. Check the FAQs at the bottom and follow this space for regular updates.
+> **2025 programme.** The previous site announced the first mentor for the 2025 programme and said the call would open soon. No newer call or cohort has been published; follow this space and the FAQs for updates.
 
 ## About the program
 
@@ -52,11 +52,11 @@ Kindly share your interest in participating or contributing to this program thro
 5. Host labs interview and select their preferred candidate.
 6. The selected intern coordinates logistics with assistance from the host lab.
 
-## Confirmed mentor for 2025
+## 2025 programme: confirmed mentor
 
 > [Dr. Venkata Satagopam](https://www.uni.lu/lcsb-en/people/venkata-satagopam/), PI of the Clinical and Translational Informatics Group, Luxembourg Centre for Systems Biomedicine, University of Luxembourg.
 >
-> The description of the position and the call under his mentorship will be released soon.
+> At the time of the 2025 announcement, the description of the position and the call under his mentorship were still to be released.
 
 <details>
 <summary>FAQs and contact</summary>

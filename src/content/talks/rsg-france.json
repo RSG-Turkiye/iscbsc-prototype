@@ -1,0 +1,73 @@
+{
+  "channel": "RSG-France",
+  "url": "https://www.youtube.com/@RSGFranceJeBiF",
+  "rsg": "france",
+  "order": 5,
+  "videos": [
+    {
+      "id": "1AyGmISTPHA",
+      "title": "BIOSTREAM - JOBIM",
+      "date": null
+    },
+    {
+      "id": "TCNai7k2wXQ",
+      "title": "BIOSTREAM – Les maladies rares pt2",
+      "date": null
+    },
+    {
+      "id": "F24qpmKlk3Y",
+      "title": "BIOSTREAM – Diagnostiquer les maladies rares",
+      "date": null
+    },
+    {
+      "id": "fBW6hkm8_Xs",
+      "title": "BIOSTREAM – Être une plateforme de bioinformatique",
+      "date": null
+    },
+    {
+      "id": "gPoJqGmx9LE",
+      "title": "BIOSTREAM – Bioinformatique marine : Comprendre nos océans",
+      "date": null
+    },
+    {
+      "id": "dflDw_Bsmuw",
+      "title": "BIOSTREAM – madbot : Gérer ses données en bioinformatique",
+      "date": null
+    },
+    {
+      "id": "Jauuv90POc8",
+      "title": "BIOSTREAM – La bioinfo au service de la police scientifique",
+      "date": null
+    },
+    {
+      "id": "APb2j74RdeM",
+      "title": "BIOSTREAM – Présentation de BioInfoDiag",
+      "date": null
+    },
+    {
+      "id": "lKtzjO7c3aM",
+      "title": "BIOSTREAM -- La thèse en Bioinformatique",
+      "date": null
+    },
+    {
+      "id": "atsTUiZ7hYw",
+      "title": "BIOSTREAM -- Présentation de l'IFB",
+      "date": null
+    },
+    {
+      "id": "yllYGhd9Rys",
+      "title": "BIOSTREAM #3 : Présentation du GDR BIMMM",
+      "date": null
+    },
+    {
+      "id": "HmlKTxYqHIQ",
+      "title": "BIOSTREAM - Présentation de JeBiF et 2 associations étudiantes",
+      "date": null
+    },
+    {
+      "id": "ciiG7uwkP8A",
+      "title": "BIOSTREAM #1 : Présentation de JeBiF et de la SFBI",
+      "date": null
+    }
+  ]
+}

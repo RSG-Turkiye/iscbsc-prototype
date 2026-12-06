@@ -1,4 +1,5 @@
 ---
+import ImageStrip from '../components/ImageStrip.astro';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
@@ -12,7 +13,9 @@ const deadline = (o: (typeof items)[number]) => o.data.callIndex !== null ? fact
 const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Layout title="Opportunities">
-  <PageHeader title="Opportunities" lead="Internships, fellowships, calls and positions run by the Student Council and its groups." />
+  <PageHeader title="Opportunities" lead="Internships, fellowships, calls and positions run by the Student Council and its groups.">
+    <ImageStrip items={["/images/symlogo-scs-2026.jpg", "/images/symlogo-ascs-2026.jpg", "/images/symlogo-scs-2025.jpg", "/images/symlogo-ascs-2025.jpg", "/images/symlogo-escs-2024.jpg", "/images/symlogo-afscs-2025.jpg", "/images/symlogo-la-scs-2024.jpg"]} tile={true} />
+  </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10">
     <form id="filters" class="grid gap-4 sm:grid-cols-2 max-w-2xl" aria-label="Filter opportunities">
       <label class="block text-small font-medium">Type

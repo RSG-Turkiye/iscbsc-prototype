@@ -5,7 +5,7 @@
   "contact": null,
   "chair": "blessy-antony",
   "chairOpen": false,
-  "openSlots": 0,
+  "openSlots": null,
   "members": [
     {
       "person": "spencer-krieger",
@@ -16,5 +16,6 @@
       "role": "Advisor"
     }
   ],
-  "note": null
+  "note": null,
+  "call": "We are looking for new members to participate in developing the next generation of the main Student Council website (iscbsc.org). If you have experience with web development, or you are interested in learning, and want to help the Student Council and RSGs maintain their websites and email servers, please join us!"
 }

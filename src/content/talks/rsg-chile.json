@@ -1,0 +1,53 @@
+{
+  "channel": "RSG-Chile",
+  "url": "https://www.youtube.com/@rsgchile9919",
+  "rsg": "chile",
+  "order": 3,
+  "videos": [
+    {
+      "id": "fM0sdjEaGuQ",
+      "title": "Mujeres Bakanas en Bioinformática: 4ta edición",
+      "date": null
+    },
+    {
+      "id": "M4-62oRJYj8",
+      "title": "CURSOS RSG-CHILE: The Cancer Genome Atlas Aplicado",
+      "date": null
+    },
+    {
+      "id": "nIaMs8S3bhI",
+      "title": "Conversatorio Mujeres Bakanas en Bioinformática 2025: 3ra Edición",
+      "date": null
+    },
+    {
+      "id": "0jmbwiaghn0",
+      "title": "Mujeres Bakanes en Bioinformática - 2da Edición",
+      "date": null
+    },
+    {
+      "id": "1rxFgrHW1UY",
+      "title": "Mujeres Bakanas en Bioinformatica",
+      "date": null
+    },
+    {
+      "id": "rp-w9jxvAGU",
+      "title": "Modelos de deep learning para predecir funciones de proteínas mediante la integración de datos",
+      "date": null
+    },
+    {
+      "id": "dlYBEVaaSmk",
+      "title": "Webinar : \"Bioinformática para estimar la diversidad genómica: de la filogenia a la filogenómica\"",
+      "date": null
+    },
+    {
+      "id": "lX1RYqjtxfU",
+      "title": "Webinar online RSG-Chile \"Redes de regulación génica: Introducción y aplicaciones\"",
+      "date": null
+    },
+    {
+      "id": "ePBIWDJZRWA",
+      "title": "Webinar online RSG-Chile \"Coronavirus y genómica: una introducción al estudio de genes\"",
+      "date": null
+    }
+  ]
+}

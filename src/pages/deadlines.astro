@@ -1,15 +1,17 @@
 ---
+import ImageStrip from '../components/ImageStrip.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Tbc from '../components/Tbc.astro';
 import { getDeadlines } from '../lib/deadlines';
 const { upcoming, past, undated } = await getDeadlines();
-const types = ['Renewal', 'Funding call', 'Symposium', 'Opportunity'];
+const types = ['Renewal', 'Funding call', 'Symposium', 'Conference', 'Opportunity'];
 const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Layout title="Deadlines">
   <PageHeader title="Deadlines" lead="Renewals, funding calls, symposium submissions and opportunities in one timeline.">
     <p class="mt-4"><a class="underline text-brand-100 hover:text-white" href="/deadlines.ics">Subscribe to the deadlines (iCalendar feed)</a></p>
+    <ImageStrip items={["/images/symlogo-scs-2026.jpg", "/images/symlogo-ascs-2026.jpg", "/images/symlogo-scs-2025.jpg", "/images/symlogo-ascs-2025.jpg", "/images/symlogo-escs-2024.jpg", "/images/symlogo-afscs-2025.jpg", "/images/symlogo-la-scs-2024.jpg"]} tile={true} />
   </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10">
     <form id="filters" class="max-w-sm" aria-label="Filter deadlines">

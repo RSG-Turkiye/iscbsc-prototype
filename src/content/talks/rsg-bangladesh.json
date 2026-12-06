@@ -1,0 +1,83 @@
+{
+  "channel": "RSG-Bangladesh",
+  "url": "https://www.youtube.com/channel/UChPltWjlzQVMGbloFFzT_9g",
+  "rsg": "bangladesh",
+  "order": 1,
+  "videos": [
+    {
+      "id": "R-ABveMWSk0",
+      "title": "12 Meet the expert",
+      "date": null
+    },
+    {
+      "id": "45n0QH-fJKA",
+      "title": "11  Group Project Idea",
+      "date": null
+    },
+    {
+      "id": "IYWlVbSMFZU",
+      "title": "10  Day2 Hands on Project   AF, RAA, Chai1 Comparison",
+      "date": null
+    },
+    {
+      "id": "Zole6IQVTw0",
+      "title": "9  Protein Language Models",
+      "date": null
+    },
+    {
+      "id": "T-E-vETgGe8",
+      "title": "8 RNAForge and BiRNABert",
+      "date": null
+    },
+    {
+      "id": "1tWCUj5Tjtc",
+      "title": "7  Accurate and Scalable Computational Methods for Structural Biology",
+      "date": null
+    },
+    {
+      "id": "muca2zT3qwE",
+      "title": "6  Summary Day 1",
+      "date": null
+    },
+    {
+      "id": "eGJ3fo5qFdY",
+      "title": "5  Alphamissense",
+      "date": null
+    },
+    {
+      "id": "gUWD2EUtBSk",
+      "title": "4  RosettaFold All-atom, Chai1, ESMFold",
+      "date": null
+    },
+    {
+      "id": "VBgPqcf8Dls",
+      "title": "3  AlphaFold2 & AlphaFold3 Hands-on",
+      "date": null
+    },
+    {
+      "id": "KgtP4b9K4s4",
+      "title": "2  Introduction to AlphaFold",
+      "date": null
+    },
+    {
+      "id": "9KCwUrL95Mw",
+      "title": "1  Welcome",
+      "date": null
+    },
+    {
+      "id": "eFgbRDlkRhU",
+      "title": "4  Inspiring Talk, Poster Presentation Part 2 and Closing Ceremony",
+      "date": null
+    },
+    {
+      "id": "as5LJ5LAAD4",
+      "title": "3. Oral Talk Part 2, Infographic, Invited Talk, Industry Insight, Advisor Talk and   Keynote 2",
+      "date": null
+    },
+    {
+      "id": "3V6CN83i4rE",
+      "title": "2.  Poster Presentation Part 1 and Oral Presentation Part 1",
+      "date": null
+    }
+  ]
+}

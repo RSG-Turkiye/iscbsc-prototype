@@ -1,0 +1,238 @@
+{
+  "channel": "ISCB SC Webinars",
+  "url": "https://www.youtube.com/@ISCBSCWebinars",
+  "rsg": null,
+  "order": 0,
+  "videos": [
+    {
+      "id": "GraRxwyoqcI",
+      "title": "Synthesis & Study of Benzanilide Derivatives as EGFR kinase inhibitor",
+      "date": null
+    },
+    {
+      "id": "AwPol5Kz7Mw",
+      "title": "Engineering Novel Epitope-based Polyvalent Vaccine Against SARS-CoV-2",
+      "date": null
+    },
+    {
+      "id": "cpcXCdlG1F4",
+      "title": "Exploring and Discovering Antiparasitic Peptides using Network Science & Similarity Searching",
+      "date": null
+    },
+    {
+      "id": "8CowGkEX_7s",
+      "title": "Computational Studies on Cellulases",
+      "date": null
+    },
+    {
+      "id": "uRe1Jd4ob_g",
+      "title": "Benchmarking Structure-based Binding Affinity Predictors on Variant Spike-ACE2 Interaction Dataset",
+      "date": null
+    },
+    {
+      "id": "r3SgrkBgoaM",
+      "title": "Robust clustering of scRNA-seq data using reference component analysis",
+      "date": null
+    },
+    {
+      "id": "hRtQaw58qmA",
+      "title": "Genetic interactions of G-quadruplexes in humans",
+      "date": null
+    },
+    {
+      "id": "mjVDNO2J-rA",
+      "title": "Pathway Network Analysis of genes involved in Dominant Syndromes",
+      "date": null
+    },
+    {
+      "id": "vRJNrtzFiUs",
+      "title": "Statistical inference of protein-protein interactions with Y2H-SCORES",
+      "date": null
+    },
+    {
+      "id": "MumzRXl3ygI",
+      "title": "A new pipeline to explore retrotransposons without reference genome",
+      "date": null
+    },
+    {
+      "id": "6rCGmFUfDtA",
+      "title": "Enabling early detection of diseases by monitoring personal physiome via wearables",
+      "date": null
+    },
+    {
+      "id": "BaBBVpYepb8",
+      "title": "Pro-drug peptide and its metabolites disrupt amyloid fibrils",
+      "date": null
+    },
+    {
+      "id": "FWqC9C52xbo",
+      "title": "The pieces of the protein puzzle: tools for repeat proteins annotation",
+      "date": null
+    },
+    {
+      "id": "h3R5rs30RMc",
+      "title": "Virtual screening to identify novel inhibitors to impede IN-LEDGF/p75",
+      "date": null
+    },
+    {
+      "id": "3pBMGjPqqSM",
+      "title": "Curcumin against Beta Lactamase and L,D–Transpeptidase in Salmonella typhi",
+      "date": null
+    },
+    {
+      "id": "zofgOv9D25s",
+      "title": "Designing Epitope Based Vaccines Against Ebola Virus",
+      "date": null
+    },
+    {
+      "id": "tkJSx_7es_w",
+      "title": "Dysregulation of circRNA-miRNA Networks During Lytic Induction of KSHV",
+      "date": null
+    },
+    {
+      "id": "IzlHE8Qxju4",
+      "title": "Designing Novel Epitope Based Vaccine Against Epstein-Barr Virus",
+      "date": null
+    },
+    {
+      "id": "I1JvP1ECzEs",
+      "title": "Science Driven By Space Biology Omics Data Utilizing NASA’s GeneLab Platform",
+      "date": null
+    },
+    {
+      "id": "mS9S1BLg54U",
+      "title": "ExplorePipolin: a pipeline for identification of bacterial pipolins",
+      "date": null
+    },
+    {
+      "id": "ITwEzqhQnZU",
+      "title": "Predicting regulatory mechanisms in Alzheimer's disease progression",
+      "date": null
+    },
+    {
+      "id": "ZKGRn7QU_C4",
+      "title": "MutationalPatterns2: The one stop shop for mutational pattern analyses",
+      "date": null
+    },
+    {
+      "id": "Sj0AfwYW8ho",
+      "title": "In silico profiling of CBP1 as a potential antimalarial therapy target",
+      "date": null
+    },
+    {
+      "id": "eY-pQBKZvi0",
+      "title": "SKiM: A generalized LBD system for uncovering discoveries from PubMed",
+      "date": null
+    },
+    {
+      "id": "ifQl0LOi6So",
+      "title": "Comparative genomics of bacterial Non-homologous End Joining repair",
+      "date": null
+    },
+    {
+      "id": "_x71Ecx0Efk",
+      "title": "Towards a Multi-omics Graph-based Definition of Disease",
+      "date": null
+    },
+    {
+      "id": "wqwvHQtyzuY",
+      "title": "identification of differentially expressed genes (DEGs)",
+      "date": null
+    },
+    {
+      "id": "7cD5dBzkNpw",
+      "title": "Exploring the Herpesvirales:Core Genome and Evolutionary Relationships",
+      "date": null
+    },
+    {
+      "id": "HlhDhLIhSRk",
+      "title": "Clustering of phenotypic profiles in drug screens",
+      "date": null
+    },
+    {
+      "id": "mg0xMMdRFQg",
+      "title": "Exploring abasic sites in DNA at single-nucleotide resolution",
+      "date": null
+    },
+    {
+      "id": "BhZOrLM99gk",
+      "title": "The assembly of the Androctonus mauritanicus genome",
+      "date": null
+    },
+    {
+      "id": "prrAbEKTxq8",
+      "title": "Genomic Study of the Moroccan endemic plant: Argania spinosa - Abdellah IDRISSI AZAMI",
+      "date": null
+    },
+    {
+      "id": "prnMv82syOY",
+      "title": "#AI -based analysis for disease-target-drug discovery in diabetes #bioinformatics",
+      "date": null
+    },
+    {
+      "id": "uM27zbaaKBI",
+      "title": "Identification of Alzheimer’s disease using gene expression data - Shehan Shaman Perera",
+      "date": null
+    },
+    {
+      "id": "G2J2gb1SCts",
+      "title": "The Regressive Algorithm. An Accurate and Efficient Aligner Method",
+      "date": null
+    },
+    {
+      "id": "9NcI9wnAJIA",
+      "title": "MutPRIME: A web-tool for designing site-directed mutagenesis primers.",
+      "date": null
+    },
+    {
+      "id": "lka_QHXVqK8",
+      "title": "An accurate plant pre-microRNA classifier with feature impact analysis - Sandali Dewni Lokuge",
+      "date": null
+    },
+    {
+      "id": "bqV0ZJzHT1o",
+      "title": "GeNet: A python-based Web Application for Gene Expression Analysis - Kaveesha Dilshani",
+      "date": null
+    },
+    {
+      "id": "ThrQ0WE2mIU",
+      "title": "Understanding metabolic interactions in microbial communities - Aarthi Ravikrishnan",
+      "date": null
+    },
+    {
+      "id": "3ALOxMqR1EA",
+      "title": "Using alpha shapes to characterize protein flexibility - Pranav Khade",
+      "date": null
+    },
+    {
+      "id": "PtWvrASFzgg",
+      "title": "Enhancing prediction of adverse drug event using drug-gene interaction -",
+      "date": null
+    },
+    {
+      "id": "JEuAOEzI58Y",
+      "title": "In silico detection of horizontal gene transfer in S. clavuligerus",
+      "date": null
+    },
+    {
+      "id": "1KoaZzKBp_0",
+      "title": "Systems Neuroscience and Cell Diversity",
+      "date": null
+    },
+    {
+      "id": "KaZU0mpZ9Qc",
+      "title": "Ranking of peptides bound to MHC class II using scoring functions",
+      "date": null
+    },
+    {
+      "id": "E_awVylIWgk",
+      "title": "Gene regulatory networks for D. melanogaster based on epigenetics and the control of transcription",
+      "date": null
+    },
+    {
+      "id": "c6-C5rnpIt8",
+      "title": "ISCBSC Webinar - In silico investigation of Non-coding RNAs",
+      "date": null
+    }
+  ]
+}

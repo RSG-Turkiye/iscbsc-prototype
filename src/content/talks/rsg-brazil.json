@@ -1,0 +1,58 @@
+{
+  "channel": "RSG-Brazil",
+  "url": "https://www.youtube.com/channel/UCsh0xMKnkvudaKNKPFdonog",
+  "rsg": "brazil",
+  "order": 2,
+  "videos": [
+    {
+      "id": "vG8PPGUMHWQ",
+      "title": "Keynote Dr Deisy Gysi - SIG:DRUG-DESIGN",
+      "date": null
+    },
+    {
+      "id": "KZYjHTd0-S0",
+      "title": "Keynote Dr Daniele Parisi - SIG:DRUG-DESIGN",
+      "date": null
+    },
+    {
+      "id": "n1PJ7VkRwNI",
+      "title": "Sorteio de uma vaga em minicurso da “Semana da RSG-Brasil”.",
+      "date": null
+    },
+    {
+      "id": "4QByHIVI5oo",
+      "title": "Cenário atual da epidemiologia de Covid-19 no Brasil e modelos matemáticos",
+      "date": null
+    },
+    {
+      "id": "J71UYe189SE",
+      "title": "Genoma Humano: A Corrida do sequenciamento e consequências atuais, Dr. João Carlos Setubal",
+      "date": null
+    },
+    {
+      "id": "HBWfooJm-mE",
+      "title": "Mesa Redonda - Bioinformática Perspectivas e Desafios - Final",
+      "date": null
+    },
+    {
+      "id": "IHf1dwzbsgc",
+      "title": "Andre Fujita - Bioinformática: Perspectivas e Desafios - parte 4",
+      "date": null
+    },
+    {
+      "id": "PY2EDqj-NQk",
+      "title": "Guilherme Oliveira - Bioinformática Perspectivas e Desafios - Parte 3",
+      "date": null
+    },
+    {
+      "id": "EBKcbzfpWcs",
+      "title": "Dr. Sandro Souza - Bioinformática: Perspectivas e Desafios - Parte 2",
+      "date": null
+    },
+    {
+      "id": "ewBll8KdR6Y",
+      "title": "Francisco Lobo - Bioinformática: Perspectivas e Desafios - Parte 1",
+      "date": null
+    }
+  ]
+}

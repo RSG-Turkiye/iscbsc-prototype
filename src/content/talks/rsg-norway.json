@@ -1,0 +1,73 @@
+{
+  "channel": "RSG-Norway",
+  "url": "https://www.youtube.com/channel/UCy94PIIziV318QL1bF7Z8TA",
+  "rsg": "norway",
+  "order": 7,
+  "videos": [
+    {
+      "id": "kpQev6wnYRQ",
+      "title": "Genomic Intelligence by Ben Fishman",
+      "date": null
+    },
+    {
+      "id": "OGKzhch-7rc",
+      "title": "EpiTheraRx: Epitranscriptomic Regulation of Alternative Splicing for RNA by Antonio Federico",
+      "date": null
+    },
+    {
+      "id": "mHlib_jhbfg",
+      "title": "Learning Meaningful Representations from Biological Data: From Cells to Tissues by Mohammad Sanian",
+      "date": null
+    },
+    {
+      "id": "XQVuyCEe_Iw",
+      "title": "Computational approaches to immunogenomics and cellular models by Luca Mannino",
+      "date": null
+    },
+    {
+      "id": "khQvJxbmDT0",
+      "title": "Unsupervised Machine Learning for Adaptive Immune Receptors with immuneML by Milena Pavlovic",
+      "date": null
+    },
+    {
+      "id": "o8WcIc6mwAg",
+      "title": "Olink data ecosystem by Boxi Zhang (Olink)",
+      "date": null
+    },
+    {
+      "id": "3_0eIwvOg6k",
+      "title": "Introduction to RMarkdown by Dr. Jaime Castro Mondragón",
+      "date": null
+    },
+    {
+      "id": "LcrS-qCTe4c",
+      "title": "Methods for barcode analysis in optical DNA mapping by Albertas Dvirnas",
+      "date": null
+    },
+    {
+      "id": "WF9rY-vs3vA",
+      "title": "Analysis of Structural Variants Using Long Reads In the Icelandic Population by Doruk Beyter",
+      "date": null
+    },
+    {
+      "id": "Z5f2Z0g26S4",
+      "title": "Open resources and communities of ECRs for promoting open science by Dr  Aziz Khan",
+      "date": null
+    },
+    {
+      "id": "uKTjVWU5Kg4",
+      "title": "Building a Bioinformatics Platform immuneML by Lonneke Scheffer and Milena Pavlovic",
+      "date": null
+    },
+    {
+      "id": "TQQti42vdrw",
+      "title": "Next Generation Web Servers by Jeppe Hallgren",
+      "date": null
+    },
+    {
+      "id": "llL4_A3eALM",
+      "title": "A Primer on Sequence Motifs by Dr. Jaime Castro Mondragón",
+      "date": null
+    }
+  ]
+}

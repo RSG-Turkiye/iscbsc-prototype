@@ -1,4 +1,5 @@
 ---
+import ImageStrip from '../../components/ImageStrip.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -10,7 +11,9 @@ const r = facts.resources;
 const anyTpl = !!(r.slideTemplate || r.posterTemplate);
 ---
 <Layout title="Resources for RSGs">
-  <PageHeader title="Resources for RSGs" lead="The names, logos, guides and templates a group needs in one place." />
+  <PageHeader title="Resources for RSGs" lead="The names, logos, guides and templates a group needs in one place.">
+    <ImageStrip items={["/images/rsgs/argentina.jpg", "/images/rsgs/australia.jpg", "/images/rsgs/bangladesh.jpg", "/images/rsgs/belgium.svg", "/images/rsgs/brazil.png", "/images/rsgs/chile.jpg", "/images/rsgs/ecuador.jpg", "/images/rsgs/india.jpg", "/images/rsgs/iran.png"]} tile={true} />
+  </PageHeader>
   <SubNav items={RSG_SECTION} />
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
     <div>

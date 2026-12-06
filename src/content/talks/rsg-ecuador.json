@@ -1,0 +1,58 @@
+{
+  "channel": "RSG-Ecuador",
+  "url": "https://www.youtube.com/channel/UCb-lG2YeFN_UzbLsz19793w",
+  "rsg": "ecuador",
+  "order": 4,
+  "videos": [
+    {
+      "id": "CqYbFCHk654",
+      "title": "#0 ─ La Bioinformática en el Ecuador con Francisco Flores",
+      "date": null
+    },
+    {
+      "id": "qZNNuvlDD5s",
+      "title": "#2 - Compuestos de plantas andinas contra SARS-CoV-2, con F. Mosquera, N. López, y E. Moncayo",
+      "date": null
+    },
+    {
+      "id": "KyMs7RIMSiY",
+      "title": "Sesión 9: Condicionales e introducción a arreglos",
+      "date": null
+    },
+    {
+      "id": "xTG8EFt45aw",
+      "title": "#1─Perspectivas: Construyendo mi carrera en Bioinformática, de Ecuador a Dinamarca, con Karen Loaiza",
+      "date": null
+    },
+    {
+      "id": "N5M1QXhpdSA",
+      "title": "Sesión 7: Introducción a Bash: algebra, variables, formato .sh y redirección input/output",
+      "date": null
+    },
+    {
+      "id": "ZkyCtKk8NnE",
+      "title": "Sesión 5: Intorudcción a AWK",
+      "date": null
+    },
+    {
+      "id": "0IXG4u11Sgc",
+      "title": "Sesión 4: Wildcard *, pipes (|) y make",
+      "date": null
+    },
+    {
+      "id": "3U8OueKZOvY",
+      "title": "Sesion 3: Comandos para manejo de archivos y expresiones regulares",
+      "date": null
+    },
+    {
+      "id": "LCc8WWSFVIU",
+      "title": "Sesion 2: Comandos básicos de GNU/Linux para manipulación de archivos y directorios",
+      "date": null
+    },
+    {
+      "id": "OHF0Ir36Pwo",
+      "title": "Sesion 1: Qué es GNU/Linux y alternativas para acceder a un emulador de terminal de Bash",
+      "date": null
+    }
+  ]
+}

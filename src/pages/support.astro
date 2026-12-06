@@ -1,10 +1,13 @@
 ---
 import Figure from '../components/Figure.astro';
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Tbc from '../components/Tbc.astro';
 import { facts } from '../data/facts';
 const s = facts.support;
+const evs = await getCollection('events');
+const brochures = evs.flatMap((e) => e.data.resources.filter((r) => /sponsor/i.test(r.label)).map((r) => ({ ...r, event: e.data.title, year: e.data.year }))).sort((a, b) => b.year - a.year);
 const contact = s.contact ?? 'et@iscbsc.org';
 const anyTier = s.tiers.some((t) => t.name || t.amount || t.benefits);
 const funds = [
@@ -44,6 +47,11 @@ const funds = [
         </div>
       ))}
     </div>
+
+    <section class="mt-14 grid gap-6 lg:grid-cols-[1fr_2fr]">
+      <h2 class="font-bold text-h2">Past sponsorship brochures</h2>
+      <ul class="max-w-2xl border-t border-rule">{brochures.map((b) => <li class="py-2 border-b border-rule flex justify-between gap-4"><a class="link" href={b.url} rel="noopener">{b.event}</a><span class="text-small text-muted">{b.label}</span></li>)}</ul>
+    </section>
 
     <section class="mt-14 grid gap-6 lg:grid-cols-[1fr_2fr]">
       <h2 class="font-bold text-h2">Get in touch</h2>

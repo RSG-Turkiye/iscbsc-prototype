@@ -1,0 +1,12 @@
+---
+// A restrained row of real images in a page header: logos on white tiles, or photographs. Decorative, so no alt text.
+interface Props { items: string[]; tile?: boolean }
+const { items, tile = false } = Astro.props;
+---
+<ul class="mt-6 flex flex-wrap gap-2" aria-hidden="true">
+  {items.map((src) => (
+    <li class:list={['overflow-hidden rounded-sm', tile ? 'bg-white p-1.5 size-16 sm:size-20' : 'h-16 sm:h-20 w-24 sm:w-32']}>
+      <img src={src} alt="" loading="lazy" decoding="async" class:list={['size-full', tile ? 'object-contain' : 'object-cover']} />
+    </li>
+  ))}
+</ul>

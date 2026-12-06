@@ -303,7 +303,7 @@ collections:
         widget: "string"
         required: false
       - name: "deadlines"
-        label: "Key deadlines"
+        label: "Key dates and deadlines"
         widget: "list"
         required: false
         fields:
@@ -314,6 +314,88 @@ collections:
           - name: "date"
             label: "Date"
             required: true
+            widget: "datetime"
+            date_format: "YYYY-MM-DD"
+            time_format: false
+            format: "YYYY-MM-DD"
+            picker_utc: true
+          - name: "type"
+            label: "type"
+            widget: "select"
+            required: false
+            options:
+              - "deadline"
+              - "date"
+            default: "deadline"
+      - name: "people"
+        label: "Speakers and committees"
+        widget: "list"
+        required: false
+        fields:
+          - name: "group"
+            label: "group"
+            widget: "string"
+            required: true
+            hint: "For example Keynote speakers, Panel, Organising committee"
+          - name: "name"
+            label: "name"
+            widget: "string"
+            required: true
+          - name: "detail"
+            label: "detail"
+            widget: "string"
+            required: false
+          - name: "talk"
+            label: "talk"
+            widget: "string"
+            required: false
+      - name: "resources"
+        label: "Links and documents"
+        widget: "list"
+        required: false
+        fields:
+          - name: "label"
+            label: "label"
+            widget: "string"
+            required: true
+          - name: "url"
+            label: "url"
+            widget: "string"
+            required: true
+      - name: "social"
+        label: "Social accounts"
+        widget: "list"
+        required: false
+        fields:
+          - name: "label"
+            label: "label"
+            widget: "string"
+            required: true
+          - name: "url"
+            label: "url"
+            widget: "string"
+            required: true
+      - name: "conferenceDates"
+        label: "Conference this symposium accompanies"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - name: "name"
+            label: "name"
+            widget: "string"
+            required: false
+          - name: "start"
+            label: "Start"
+            required: false
+            widget: "datetime"
+            date_format: "YYYY-MM-DD"
+            time_format: false
+            format: "YYYY-MM-DD"
+            picker_utc: true
+          - name: "end"
+            label: "End"
+            required: false
             widget: "datetime"
             date_format: "YYYY-MM-DD"
             time_format: false
@@ -495,6 +577,14 @@ collections:
         required: false
         value_type: "int"
         hint: "Display order on the Organisation page."
+      - name: "bio"
+        label: "bio"
+        widget: "markdown"
+        required: false
+      - name: "pastTitle"
+        label: "Title in an earlier executive team"
+        widget: "string"
+        required: false
   - name: "committees"
     label: "Committees"
     label_singular: "Committee"
@@ -563,6 +653,10 @@ collections:
             required: true
       - name: "note"
         label: "note"
+        widget: "text"
+        required: false
+      - name: "call"
+        label: "Call for new members"
         widget: "text"
         required: false
   - name: "podcast"
@@ -714,6 +808,161 @@ collections:
         widget: "string"
         required: false
         default: "Details"
+  - name: "conferences"
+    label: "Conferences"
+    label_singular: "Conference"
+    folder: "src/content/conferences"
+    extension: "json"
+    format: "json"
+    create: true
+    identifier_field: "name"
+    fields:
+      - name: "name"
+        label: "name"
+        widget: "string"
+        required: true
+      - name: "start"
+        label: "Start"
+        required: true
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - name: "end"
+        label: "End"
+        required: true
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - name: "place"
+        label: "place"
+        widget: "string"
+        required: false
+      - name: "url"
+        label: "url"
+        widget: "string"
+        required: true
+      - name: "student"
+        label: "Student programme or Student Council Symposium"
+        widget: "text"
+        required: false
+      - name: "deadlines"
+        label: "deadlines"
+        widget: "list"
+        required: false
+        fields:
+          - name: "label"
+            label: "label"
+            widget: "string"
+            required: true
+          - name: "date"
+            label: "Date"
+            required: true
+            widget: "datetime"
+            date_format: "YYYY-MM-DD"
+            time_format: false
+            format: "YYYY-MM-DD"
+            picker_utc: true
+          - name: "url"
+            label: "url"
+            widget: "string"
+            required: false
+      - name: "note"
+        label: "note"
+        widget: "text"
+        required: false
+      - name: "source"
+        label: "source"
+        widget: "string"
+        required: false
+  - name: "talks"
+    label: "Talks (video channels)"
+    label_singular: "Channel"
+    folder: "src/content/talks"
+    extension: "json"
+    format: "json"
+    create: true
+    identifier_field: "channel"
+    fields:
+      - name: "channel"
+        label: "channel"
+        widget: "string"
+        required: true
+      - name: "url"
+        label: "Channel address"
+        widget: "string"
+        required: true
+      - name: "rsg"
+        label: "RSG (empty for the Student Council)"
+        widget: "relation"
+        required: false
+        collection: "rsgs"
+        search_fields:
+          - "name"
+        value_field: "{{slug}}"
+        display_fields:
+          - "name"
+      - name: "order"
+        label: "order"
+        widget: "number"
+        required: false
+        value_type: "int"
+      - name: "videos"
+        label: "videos"
+        widget: "list"
+        required: false
+        fields:
+          - name: "id"
+            label: "YouTube video id"
+            widget: "string"
+            required: true
+          - name: "title"
+            label: "title"
+            widget: "string"
+            required: true
+          - name: "date"
+            label: "Upload date"
+            required: false
+            widget: "datetime"
+            date_format: "YYYY-MM-DD"
+            time_format: false
+            format: "YYYY-MM-DD"
+            picker_utc: true
+  - name: "testimonials"
+    label: "Quotes from the team"
+    label_singular: "Quote"
+    folder: "src/content/testimonials"
+    extension: "json"
+    format: "json"
+    create: true
+    identifier_field: "person"
+    fields:
+      - name: "quote"
+        label: "quote"
+        widget: "text"
+        required: true
+      - name: "person"
+        label: "person"
+        widget: "relation"
+        required: true
+        collection: "people"
+        search_fields:
+          - "name"
+        value_field: "{{slug}}"
+        display_fields:
+          - "name"
+      - name: "role"
+        label: "role"
+        widget: "string"
+        required: true
+      - name: "order"
+        label: "order"
+        widget: "number"
+        required: false
+        value_type: "int"
   - name: "tasks"
     label: "Volunteer tasks"
     label_singular: "Task"

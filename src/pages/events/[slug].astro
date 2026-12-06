@@ -28,10 +28,28 @@ const rows = [
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
     <article>
       {d.hero && <img src={d.hero} alt={`${d.title} banner`} class="w-full rounded border border-rule" loading="eager" />}
+      {isPast(event) && <p class="callout text-small mt-6">The text below comes from the original announcement of {d.title} and was written before the event. See Key dates and Links for the final details.</p>}
       <div class="prose-sc mt-6"><Content /></div>
       {d.gallery.length > 0 && (
         <section class="mt-10"><h2 class="text-h2 font-bold">Photos</h2>
           <ul class="mt-3 grid gap-4 sm:grid-cols-2">{d.gallery.map((g) => <li><Figure src={g.src} alt={g.alt} caption={g.caption} width={g.width} height={g.height} /></li>)}</ul>
+        </section>
+      )}
+      {d.people.length > 0 && [...new Set(d.people.map((x) => x.group))].map((g) => (
+        <section class="mt-10"><h2 class="text-h2 font-bold">{g}</h2>
+          <ul class="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">{d.people.filter((x) => x.group === g).map((x) => (
+            <li><span class="font-semibold">{x.name}</span>{x.detail && <span class="block text-small text-muted">{x.detail}</span>}{x.talk && <span class="block text-small">{x.talk}</span>}</li>
+          ))}</ul>
+        </section>
+      ))}
+      {d.resources.length > 0 && (
+        <section class="mt-10"><h2 class="text-h2 font-bold">Links and documents</h2>
+          <ul class="mt-3 border-t border-rule max-w-2xl">{d.resources.map((r) => <li class="py-2 border-b border-rule"><a class="link" href={r.url} rel="noopener">{r.label}</a></li>)}</ul>
+        </section>
+      )}
+      {d.social.length > 0 && (
+        <section class="mt-10"><h2 class="text-h2 font-bold">Follow this series</h2>
+          <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1">{d.social.map((r) => <li><a class="link" href={r.url} rel="noopener">{r.label}</a></li>)}</ul>
         </section>
       )}
       {d.deadlines.length > 0 && (
@@ -49,7 +67,7 @@ const rows = [
           </>
         )}
       </section>
-      <p class="mt-8 text-small text-muted">Text from the original page: <a class="link" href={d.sourcePost} rel="noopener">{d.sourcePost}</a>. Programme, speakers and registration details are on the original page.</p>
+      <p class="mt-8 text-small text-muted">Text from the original page: <a class="link" href={d.sourcePost} rel="noopener">{d.sourcePost}</a>.</p>
     </article>
     <Sidebar related={[{ label: 'All symposia', href: '/events/' }, { label: 'Shared calendar', href: '/calendar/' }, { label: 'Deadlines', href: '/deadlines/' }, { label: 'Organise a symposium', href: '/events/organise/' }]}>
       <h2 class="font-bold text-body">Details</h2>

@@ -6,7 +6,7 @@ export interface CalItem {
   title: string;
   start: string; // YYYY-MM-DD
   end: string; // YYYY-MM-DD, inclusive
-  kind: 'Symposium' | 'RSG event';
+  kind: 'Symposium' | 'RSG event' | 'Conference';
   group: string; // series (SCS, ESCS...) or RSG name
   rsgId: string | null;
   region: string;
@@ -31,10 +31,17 @@ export async function getCalendar() {
   const items: CalItem[] = [];
   let undated = 0;
   for (const e of events) {
-    if (!e.data.date) { undated++; continue; }
+    const cd = e.data.conferenceDates;
+    if (!e.data.date && !cd) { undated++; continue; }
     items.push({
-      id: `sc-${e.id}`, title: e.data.title, start: e.data.date, end: e.data.date, kind: 'Symposium', group: e.data.series,
+      id: `sc-${e.id}`, title: cd && !e.data.date ? `${e.data.title} (alongside ${cd.name})` : e.data.title, start: (e.data.date ?? cd!.start), end: (e.data.date ?? cd!.end), kind: 'Symposium', group: e.data.series,
       rsgId: null, region: SERIES_REGION[e.data.series], place: e.data.place, description: null, precision: 'day', image: null, href: `/events/${e.id}/`, external: false,
+    });
+  }
+  for (const c of await getCollection('conferences')) {
+    items.push({
+      id: `conf-${c.id}`, title: c.data.name, start: c.data.start, end: c.data.end, kind: 'Conference', group: 'ISCB conferences', rsgId: null, region: 'International',
+      place: c.data.place, description: c.data.student, precision: 'day', image: null, href: c.data.url, external: true,
     });
   }
   for (const e of rsgEvents) {

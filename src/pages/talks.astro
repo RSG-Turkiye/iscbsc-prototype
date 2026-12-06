@@ -1,51 +1,80 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { getPodcast } from '../lib/data';
 const eps = await getPodcast();
-const items = [
-  { kind: 'Webinar', region: 'Global', title: 'ISCB SC Webinars', by: 'ISCB Student Council', note: 'The Student Council’s webinar recordings are on its YouTube channel. The old site links to the channel, not to single recordings.', href: 'https://www.youtube.com/@ISCBSCWebinars', label: 'Watch on YouTube' },
-  ...eps.map((p) => ({ kind: 'Podcast', region: 'Global', title: p.data.title ? `Episode ${p.data.episode}: ${p.data.title}` : `Episode ${p.data.episode}`, by: 'Bioinfo Bridges', note: '', href: p.data.spotify, label: 'Listen on Spotify' })),
-  ...eps.filter((p) => p.data.video).map((p) => ({ kind: 'Video', region: 'Global', title: `Episode ${p.data.episode}: video`, by: 'Bioinfo Bridges', note: '', href: p.data.video!, label: 'Watch the video' })),
+const channels = (await getCollection('talks')).sort((a, b) => a.data.order - b.data.order);
+const rsgs = new Map((await getCollection('rsgs')).map((r) => [r.id, r]));
+const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+type Item = { kind: string; channel: string; region: string; title: string; href: string; label: string; img: string | null; alt: string };
+const items: Item[] = [
+  ...channels.flatMap((c) => c.data.videos.map((v) => ({
+    kind: c.data.rsg ? 'RSG video' : 'SC webinar', channel: c.data.channel, region: c.data.rsg ? (rsgs.get(c.data.rsg)?.data.region ?? 'International') : 'Global',
+    title: v.title, href: watch(v.id), label: 'Watch on YouTube', img: thumb(v.id), alt: `Thumbnail of the video: ${v.title}`,
+  }))),
+  ...eps.map((p) => ({ kind: 'Podcast', channel: 'Bioinfo Bridges', region: 'Global', title: p.data.title ? `Episode ${p.data.episode}: ${p.data.title}` : `Episode ${p.data.episode}`, href: p.data.spotify, label: 'Listen on Spotify', img: p.data.image, alt: p.data.imageAlt ?? '' })),
 ];
 const kinds = [...new Set(items.map((i) => i.kind))];
+const chans = [...new Set(items.map((i) => i.channel))];
 const regions = [...new Set(items.map((i) => i.region))];
+const strip = items.filter((i) => i.kind === 'SC webinar').slice(0, 6);
 ---
 <Layout title="Talks archive">
-  <PageHeader title="Talks archive" lead="Webinars, podcast episodes and talks from the Student Council community, with a link to each recording." />
+  <PageHeader title="Talks archive" lead="Webinars, podcast episodes and talks from the Student Council community, with a link to each recording.">
+    <ul class="mt-5 grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-3xl" aria-hidden="true">
+      {strip.map((i) => <li><img src={i.img!} alt="" width="320" height="180" loading="lazy" class="w-full h-auto rounded-sm" /></li>)}
+    </ul>
+  </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10">
-    <form id="filters" class="grid gap-4 sm:grid-cols-2 max-w-2xl" aria-label="Filter talks">
+    <form id="filters" class="grid gap-4 sm:grid-cols-3" aria-label="Filter talks">
       <label class="block text-small font-medium">Kind<select data-f="kind" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3"><option value="">All</option>{kinds.map((k) => <option>{k}</option>)}</select></label>
+      <label class="block text-small font-medium">Channel<select data-f="channel" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3"><option value="">All</option>{chans.map((k) => <option>{k}</option>)}</select></label>
       <label class="block text-small font-medium">Region<select data-f="region" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3"><option value="">All</option>{regions.map((k) => <option>{k}</option>)}</select></label>
     </form>
-    <p class="mt-4 text-muted"><span id="count">{items.length}</span> recordings.</p>
+    <p class="mt-4 text-muted"><span id="count">{items.length}</span> recordings. Video thumbnails load from YouTube. Upload dates are not shown because they were not retrieved.</p>
     <ul class="mt-2 border-t border-rule">
       {items.map((i) => (
-        <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[8rem_1fr_auto] md:gap-8 md:items-baseline" data-item data-kind={i.kind} data-region={i.region}>
-          <span class="text-small font-semibold text-brand-600">{i.kind}</span>
-          <span class="min-w-0"><span class="font-semibold">{i.title}</span><span class="block text-small text-muted">{i.by}</span>{i.note && <span class="block text-small text-muted mt-1">{i.note}</span>}</span>
-          <a class="link" href={i.href} rel="noopener">{i.label}</a>
+        <li class="grid grid-cols-[6.5rem_1fr] gap-4 py-3 border-b border-rule md:grid-cols-[9rem_9rem_1fr_auto] md:gap-6 md:items-center" data-item data-kind={i.kind} data-channel={i.channel} data-region={i.region}>
+          {i.img ? <img src={i.img} alt={i.alt} width="320" height="180" loading="lazy" class="w-full h-auto rounded-sm border border-rule bg-brand-50 aspect-video object-cover" /> : <span></span>}
+          <span class="hidden md:block text-small text-muted"><span class="block font-semibold text-brand-600">{i.kind}</span>{i.channel}</span>
+          <span class="min-w-0"><a class="link font-medium" href={i.href} rel="noopener">{i.title}</a><span class="block text-small text-muted md:hidden">{i.kind} · {i.channel}</span></span>
+          <a class="hidden md:inline link text-small" href={i.href} rel="noopener">{i.label}</a>
         </li>
       ))}
     </ul>
     <p id="none" hidden class="mt-4 border-l-4 border-brand-400 pl-4 py-1">No recordings match these filters.</p>
     <section class="mt-12 border-t border-rule pt-8 max-w-2xl">
-      <h2 class="font-bold text-h2">Talks by Regional Student Groups</h2>
-      <p class="mt-2 text-muted leading-relaxed">No RSG talk with a recording link was found on the groups' websites. When a group publishes a recording, add it here with a link and it will be filterable by region. Groups with regular talk series, such as a journal club, are listed on the <a class="link" href="/calendar/">calendar</a>.</p>
+      <h2 class="text-h3 font-bold">More from the RSGs</h2>
+      <p class="mt-2 text-muted">Eight Regional Student Groups publish videos on their own YouTube channels: Bangladesh, Brazil, Chile, Ecuador, France, India, Norway and Spain. Groups with regular talk series, such as a journal club, are also on the <a class="link" href="/calendar/">calendar</a>.</p>
     </section>
   </div>
   <script is:inline>
     (function () {
-      var f = document.getElementById('filters');
-      f.addEventListener('change', function () {
+      var f = document.getElementById('filters'), LIMIT = 30, limited = true;
+      var items = [].slice.call(document.querySelectorAll('[data-item]'));
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'btn btn-outline mt-6';
+      more.addEventListener('click', function () { limited = false; apply(); });
+      document.getElementById('none').insertAdjacentElement('afterend', more);
+      function apply() {
         var v = {}; f.querySelectorAll('select').forEach(function (s) { v[s.getAttribute('data-f')] = s.value; });
-        var n = 0;
-        document.querySelectorAll('[data-item]').forEach(function (li) {
-          var ok = (!v.kind || li.dataset.kind === v.kind) && (!v.region || li.dataset.region === v.region);
-          li.hidden = !ok; if (ok) n++;
+        var filtered = !!(v.kind || v.channel || v.region), n = 0, shown = 0;
+        items.forEach(function (li) {
+          var ok = (!v.kind || li.dataset.kind === v.kind) && (!v.channel || li.dataset.channel === v.channel) && (!v.region || li.dataset.region === v.region);
+          if (ok) n++;
+          var show = ok && (filtered || !limited || shown < LIMIT);
+          if (show) shown++;
+          li.hidden = !show;
         });
         document.getElementById('count').textContent = n; document.getElementById('none').hidden = n > 0;
-      });
+        more.hidden = filtered || !limited;
+        more.textContent = 'Show all ' + items.length + ' recordings';
+      }
+      f.addEventListener('change', apply);
+      f.addEventListener('submit', function (e) { e.preventDefault(); });
+      apply();
     })();
   </script>
 </Layout>

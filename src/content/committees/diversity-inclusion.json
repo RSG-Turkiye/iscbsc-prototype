@@ -7,5 +7,6 @@
   "chairOpen": true,
   "openSlots": 2,
   "members": [],
-  "note": null
+  "note": null,
+  "call": null
 }

@@ -1,4 +1,5 @@
 ---
+import ImageStrip from '../components/ImageStrip.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { getNews, newsDate } from '../lib/news';
@@ -7,6 +8,7 @@ const { dated, undated } = await getNews();
 <Layout title="News">
   <PageHeader title="News" lead="Newsletters, symposia and podcast episodes in one feed.">
     <p class="mt-4"><a class="underline text-brand-100 hover:text-white" href="/rss.xml">RSS feed</a></p>
+    <ImageStrip items={["/images/podcast/episode-10.jpg", "/images/podcast/episode-09.jpg", "/images/podcast/episode-08.jpg", "/images/podcast/episode-07.jpg", "/images/podcast/episode-06.jpg", "/images/podcast/episode-05.jpg"]} tile={true} />
   </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10">
     <ul class="border-t border-rule">

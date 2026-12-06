@@ -1,4 +1,5 @@
 ---
+import ImageStrip from '../../components/ImageStrip.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -17,7 +18,9 @@ const docs = [
 ];
 ---
 <Layout title="Governance and transparency">
-  <PageHeader title="Governance and transparency" lead="How the Student Council is led, how leaders are chosen and where its documents are published." />
+  <PageHeader title="Governance and transparency" lead="How the Student Council is led, how leaders are chosen and where its documents are published.">
+    <ImageStrip items={["/images/people-pradeep-eranti.png", "/images/people-ana-castillo-orozco.png", "/images/people-wim-cuypers.png", "/images/people-sanjana-fatema-chowdhury.jpg", "/images/people-gabriel-olguin-orellana.png", "/images/people-adrian-garcia-moreno.png"]} tile={true} />
+  </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
   <div class="min-w-0">
     <section>

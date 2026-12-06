@@ -16,6 +16,7 @@ export const TODAY = new Date();
 export function isPast(e: Event): boolean {
   const d = e.data;
   if (d.date) return new Date(d.date + 'T23:59:59Z') < TODAY;
+  if (d.conferenceDates) return new Date(d.conferenceDates.end + 'T23:59:59Z') < TODAY;
   return d.year < TODAY.getUTCFullYear();
 }
 
@@ -25,11 +26,16 @@ export function dateLabel(e: Event, upcomingFallback = 'Date to be announced'): 
     return new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   }
   if (d.dateNote) return d.dateNote;
+  if (d.conferenceDates) {
+    const f = (x: string, o: Intl.DateTimeFormatOptions) => new Date(x + 'T12:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+    const a = d.conferenceDates;
+    return `Alongside ${a.name}, ${new Date(a.start + 'T12:00:00Z').getUTCDate()} to ${f(a.end, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  }
   return isPast(e) ? String(d.year) : upcomingFallback;
 }
 
 function sortKey(e: Event): string {
-  return e.data.date ?? `${e.data.year}-00-00`;
+  return e.data.date ?? e.data.conferenceDates?.start ?? `${e.data.year}-00-00`;
 }
 
 export async function getEvents() {
@@ -136,6 +142,7 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function inline(t: string): string {
   return esc(t)
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/&lt;(https?:\/\/[^&\s]+)&gt;/g, '<a href="$1" rel="noopener">$1</a>');
 }
 /** Tiny renderer for the plain Markdown the extract script writes: paragraphs, ## headings, - lists, links. */

@@ -1,4 +1,5 @@
 ---
+import ImageStrip from '../components/ImageStrip.astro';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
@@ -7,13 +8,15 @@ import { INVOLVED_SECTION } from '../lib/data';
 import { getEvents } from '../lib/data';
 const tasks = (await getCollection('tasks')).sort((a, b) => a.data.order - b.data.order);
 const { all } = await getEvents();
-const undated = all.filter((e) => !e.data.date).length;
+const undated = all.filter((e) => !e.data.date && !e.data.conferenceDates).length;
 const text = (t: (typeof tasks)[number]) => t.id === 'event-dates' ? `${t.data.what} Right now ${undated} of ${all.length} symposia have no confirmed date.` : t.data.what;
 const mail = (title: string) => `mailto:volunteers@iscbsc.org?subject=${encodeURIComponent('Volunteer task: ' + title)}&body=${encodeURIComponent('Hello,\n\nI would like to pick up this task. A bit about me and when I can start:\n')}`;
 const byCommittee = [...new Set(tasks.map((t) => t.data.committee))];
 ---
 <Layout title="Volunteer board">
-  <PageHeader title="Volunteer board" lead="Small, clearly scoped tasks you can pick up without joining a committee. Choose one, send one email, and someone will get back to you." />
+  <PageHeader title="Volunteer board" lead="Small, clearly scoped tasks you can pick up without joining a committee. Choose one, send one email, and someone will get back to you.">
+    <ImageStrip items={["/images/gallery/ascs-2024-2.jpg", "/images/gallery/ascs-2025-1.jpg", "/images/pages/photo-scs-2023.jpg", "/images/gallery/ascs-2024-1.jpg"]} tile={false} />
+  </PageHeader>
   <SubNav items={INVOLVED_SECTION} />
   <div class="mx-auto max-w-6xl px-4 py-10">
     <p class="max-w-3xl border-l-4 border-brand-400 pl-4 py-1">These {tasks.length} tasks are drawn from gaps visible on the current site: a committee with no description, a contact address that is missing, pages that are out of date. Each one says which gap it comes from. The Executive Team can add or remove tasks by editing files in <code>src/content/tasks</code>.</p>

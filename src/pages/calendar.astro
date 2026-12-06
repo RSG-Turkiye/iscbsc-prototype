@@ -1,4 +1,5 @@
 ---
+import ImageStrip from '../components/ImageStrip.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Tbc from '../components/Tbc.astro';
@@ -21,6 +22,7 @@ const byMonth = (list: typeof items) => {
       <a href="#add" class="btn border-[1.5px] border-brand-200 text-white hover:bg-brand-900">Add your RSG event</a>
       <a href="/deadlines/" class="btn border-[1.5px] border-brand-200 text-white hover:bg-brand-900">Deadlines</a>
     </div>
+    <ImageStrip items={["/images/rsg-events/meetup-izmir-2025.jpg", "/images/rsg-events/hackathon-nfcore-2026.jpg", "/images/rsg-events/meetup-bursa-2025.jpg", "/images/rsg-events/workshop-nextflow-symposium-2024.jpg"]} tile={false} />
   </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10">
     <form id="filters" class="grid gap-4 sm:grid-cols-3" aria-label="Filter the calendar">
@@ -38,7 +40,7 @@ const byMonth = (list: typeof items) => {
       </label>
       <label class="block text-small font-medium">Kind
         <select data-f="kind" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3">
-          <option value="">All</option><option>Symposium</option><option>RSG event</option>
+          <option value="">All</option><option>Symposium</option><option>RSG event</option><option>Conference</option>
         </select>
       </label>
     </form>
@@ -64,7 +66,7 @@ const byMonth = (list: typeof items) => {
         <ul>{list.map((i) => (
           <li class="py-3 border-b border-rule grid gap-1 md:grid-cols-[13rem_1fr_9rem] md:gap-6" data-item data-group={i.group} data-region={i.region} data-kind={i.kind}>
             <span class="text-small text-muted">{fmtRange(i)}</span>
-            <span class="min-w-0"><a class="font-semibold link" href={i.href} rel={i.external ? 'noopener' : undefined}>{i.title}</a>{i.place && <span class="block text-small">{i.place}</span>}</span>
+            <span class="min-w-0"><a class="font-semibold link" href={i.href} rel={i.external ? 'noopener' : undefined}>{i.title}</a>{i.place && <span class="block text-small">{i.place}</span>}{i.image && <img src={i.image.src} alt={i.image.alt} width={i.image.width} height={i.image.height} loading="lazy" class="mt-2 h-auto max-h-28 w-auto max-w-full rounded-sm border border-rule" />}</span>
             <span class="text-small text-muted">{i.group}</span>
           </li>))}</ul>
       </section>))}
