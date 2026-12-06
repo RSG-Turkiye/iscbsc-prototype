@@ -118,6 +118,8 @@ for slug, post in POST.items():
         fm.update({'date': '2024-07-12', 'place': 'Montréal, Canada', 'contact': 'iscb.scs@gmail.com'})
         body = ('The 20th-century tradition continues: ' if False else '') + body
         body = ('The Student Council Symposium 2024 took place on 12 July 2024 in Montréal, Canada, before ISMB 2024. Organising chairs: Ana Castillo and Miguel Fernandez.\n\n' + body)
+    if slug == 'scs-2026':
+        fm['contact'] = 'scs@iscbsc.org'  # printed on the symposium banner and contact section
     if slug == 'escs-2024':
         body = body + '\n\nThe January 2024 newsletter gave 16 September as a preliminary date; the event page gave 17 September 2024.'
     write(slug, fm, body)
