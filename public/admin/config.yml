@@ -218,7 +218,7 @@ collections:
         label: "logo"
         widget: "image"
         required: false
-        allow_multiple: false
+        multiple: false
       - name: "logoSource"
         label: "logoSource"
         widget: "string"

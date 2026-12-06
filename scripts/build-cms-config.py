@@ -68,7 +68,7 @@ collections = [
     f('siteChecked', hint='YYYY-MM-DD the site was last checked.'),
     f('websiteLink', hint='The ONLY address the site links. Leave empty if the site is dead, a placeholder, compromised or redirects to an unrelated site.'),
     f('sources', 'list', field={'name': 'source', 'label': 'Source address', 'widget': 'string'}),
-    f('logo', 'image', allow_multiple=False), f('logoSource'), f('logoOnDark', 'boolean', label='Logo is white on transparent (show on navy)', default=False),
+    f('logo', 'image', multiple=False), f('logoSource'), f('logoOnDark', 'boolean', label='Logo is white on transparent (show on navy)', default=False),
   ]},
  {'name': 'events', 'label': 'Symposia', 'label_singular': 'Symposium', 'folder': 'src/content/events', 'extension': 'md', 'format': 'frontmatter', 'create': True,
   'slug': '{{series}}-{{year}}', 'summary': '{{title}}', 'media_folder': '/public/images', 'public_folder': '/images',
