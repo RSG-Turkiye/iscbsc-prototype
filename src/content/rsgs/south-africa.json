@@ -4,5 +4,22 @@
   "region": "Africa",
   "website": "http://sasbistudents.weebly.com/",
   "contact": "rsg-chair@iscbsc.org",
-  "latestRecognised": 2021
+  "latestRecognised": 2021,
+  "description": "Site of the Student Council of the South African Society for Bioinformatics (SASBi), listing aims (education and internships, etc.), council pages and symposium info.",
+  "founded": 2014,
+  "hosts": [
+    "South African Society for Bioinformatics (SASBi)",
+    "Golden Gate Highlands National Park (2018 symposium venue)"
+  ],
+  "social": {},
+  "lastActivity": "2018-10-15",
+  "siteStatus": "live",
+  "sources": [
+    "http://sasbistudents.weebly.com/",
+    "http://sasbistudents.weebly.com/events.html",
+    "http://sasbistudents.weebly.com/news",
+    "http://sasbistudents.weebly.com/news--events.html"
+  ],
+  "logo": null,
+  "websiteLink": "http://sasbistudents.weebly.com/"
 }

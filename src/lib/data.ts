@@ -133,3 +133,28 @@ export function mdLite(src: string): string {
     return `<p>${inline(blk.replace(/\n/g, ' '))}</p>`;
   }).join('\n');
 }
+
+/** "Active · Nov 2026" when the latest dated activity is within a year of the build date, else "Last update 2023". */
+export function activityLabel(last: string | null): string {
+  if (!last) return 'No dated activity found';
+  const [y, m] = last.split('-').map(Number);
+  const fmt = m ? new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : String(y);
+  const monthsAgo = (TODAY.getUTCFullYear() - y) * 12 + (TODAY.getUTCMonth() + 1 - (m ?? 12));
+  return monthsAgo <= 12 ? `Active · ${fmt}` : `Last update ${fmt}`;
+}
+
+export const SOCIAL_LABEL: Record<string, string> = {
+  twitter: 'X (Twitter)', facebook: 'Facebook', facebook_group: 'Facebook group', instagram: 'Instagram', linkedin: 'LinkedIn',
+  youtube: 'YouTube', github: 'GitHub', slack: 'Slack', discord: 'Discord', telegram: 'Telegram', whatsapp: 'WhatsApp',
+  whatsapp_channel: 'WhatsApp channel', luma: 'Luma', linktree: 'Linktree', kakaotalk: 'KakaoTalk', email: 'Email',
+  bluesky: 'Bluesky', twitch: 'Twitch',
+};
+
+export const initials = (n: string) => n.replace(/^RSG-?\s*/, '').split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+
+export function activityDate(last: string | null): string {
+  if (!last) return 'No dated activity found';
+  const [y, m, d] = last.split('-').map(Number);
+  if (!m) return String(y);
+  return new Date(Date.UTC(y, m - 1, d ?? 15)).toLocaleDateString('en-GB', { ...(d ? { day: 'numeric' } : {}), month: 'long', year: 'numeric', timeZone: 'UTC' });
+}

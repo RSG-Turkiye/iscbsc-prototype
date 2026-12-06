@@ -4,5 +4,21 @@
   "region": "Middle East",
   "website": "http://rsg-iraq.iscbsc.org/",
   "contact": "rsg-iraq@iscbsc.org",
-  "latestRecognised": 2024
+  "latestRecognised": 2024,
+  "description": "Local community for bioinformatics and computational biology enthusiasts in Iraq, recognised by ISCB-SC; offers webinars, an archive of recorded events, a bioinformatics Python learners club and a membership form.",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "linktree": "http://linktr.ee/rsg_iraq",
+    "email": "mailto:rsg-iraq@iscbsc.org"
+  },
+  "lastActivity": "2024-10",
+  "siteStatus": "live",
+  "sources": [
+    "https://rsg-iraq.iscbsc.org/",
+    "https://rsg-iraq.iscbsc.org/archive/",
+    "https://rsg-iraq.iscbsc.org/rsg-iraq-membership/"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-iraq.iscbsc.org/"
 }

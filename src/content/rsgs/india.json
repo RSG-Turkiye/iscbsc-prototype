@@ -4,5 +4,30 @@
   "region": "Asia-Pacific",
   "website": "http://rsg-india.iscbsc.org/",
   "contact": "rsg-india@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "RSG-India is the ISCB-SC regional student group for India, a space uniting students in computational biology for networking, ideation and awareness; members from all over the country, with nodal chapters at universities.",
+  "founded": null,
+  "hosts": [
+    "Sri Ramachandra Institute of Higher Education & Research (TN Node)",
+    "Mahindra University, Hyderabad (Telangana Node)",
+    "IIT BHU (UP Node)",
+    "NIT Calicut (node)"
+  ],
+  "social": {
+    "whatsapp": "https://chat.whatsapp.com/DoOoXom3OBT6r63VyFQAiE",
+    "linkedin": "https://in.linkedin.com/in/rsgindia",
+    "twitter": "https://twitter.com/iscb_rsg_india",
+    "facebook": "https://www.facebook.com/iscb.rsg.india",
+    "youtube": "https://www.youtube.com/channel/UCBxuVXArL9TucugbtjuhXpQ/featured"
+  },
+  "lastActivity": "2026-04-04",
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-india.iscbsc.org/",
+    "https://rsg-india.iscbsc.org/nodal-events/",
+    "https://rsg-india.iscbsc.org/events-2/",
+    "https://rsg-india.iscbsc.org/events/"
+  ],
+  "logo": "/images/rsgs/india.png",
+  "websiteLink": "http://rsg-india.iscbsc.org/"
 }

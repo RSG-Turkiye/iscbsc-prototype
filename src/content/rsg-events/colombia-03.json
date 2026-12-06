@@ -1,0 +1,18 @@
+{
+  "title": "Tercer Simposio de Bioinformatica RSG-Colombia",
+  "rsg": "colombia",
+  "type": "other",
+  "start": "2021-08",
+  "end": null,
+  "precision": "month",
+  "when": "2021-08",
+  "location": "Virtual",
+  "description": null,
+  "links": [
+    {
+      "label": "Event page",
+      "url": "https://rsgcolombia.github.io/eventos.html"
+    }
+  ],
+  "source": "From the group's website, checked 6 Dec 2026"
+}

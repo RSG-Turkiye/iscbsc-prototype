@@ -4,5 +4,33 @@
   "region": "Europe",
   "website": "http://www.rsg-spain.iscbsc.org/",
   "contact": "rsg-spain@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Spain's ISCB Student Council regional group (est. 2010), a volunteer non-profit working on open, accessible bioinformatics; organises student symposia and runs local nodes across Spain, partnering with the SEBiBC.",
+  "founded": 2010,
+  "hosts": [
+    "SEBiBC (Sociedad Espanola de Bioinformatica y Biologia Computacional)",
+    "NEBiUM",
+    "CSIC HUB",
+    "CNB-CSIC",
+    "CNIO",
+    "INB/ELIXIR-ES",
+    "University of Malaga (JABI 2025)"
+  ],
+  "social": {
+    "slack": "https://join.slack.com/t/rsg-spain/shared_invite/zt-2cmn3lvf6-sd6zfW07Fg7bvxJdcg3gsw",
+    "twitter": "https://x.com/RSGSpain",
+    "instagram": "https://www.instagram.com/rsg_spain/",
+    "linkedin": "https://www.linkedin.com/company/rsg-spain",
+    "youtube": "https://www.youtube.com/@ISCBSC_RSG-Spain"
+  },
+  "lastActivity": "2026-11-11",
+  "siteStatus": "live",
+  "sources": [
+    "https://www.rsg-spain.iscbsc.org/",
+    "https://www.rsg-spain.iscbsc.org/evento/xi-iscb-sc-rsg-spain-student-symposium/",
+    "https://www.rsg-spain.iscbsc.org/quienes-somos/",
+    "https://www.rsg-spain.iscbsc.org/eventos/?ical=1"
+  ],
+  "logo": "/images/rsgs/spain.jpg",
+  "websiteLink": "http://www.rsg-spain.iscbsc.org/"
 }

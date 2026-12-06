@@ -4,5 +4,27 @@
   "region": "Latin America",
   "website": "https://rsg-ecuador.iscbsc.org/",
   "contact": "rsg-ecuador@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Aims to build a lasting community of students, professors and researchers in Ecuador who learn, teach and use bioinformatics and computational biology, and to motivate students from biology, computer science, physics and maths to join the field.",
+  "founded": null,
+  "hosts": [
+    "ISCB Student Council"
+  ],
+  "social": {
+    "facebook": "https://facebook.com/rsgecdr",
+    "github": "https://github.com/RSG-Ecuador",
+    "instagram": "https://instagram.com/rsgecdr",
+    "twitter": "https://twitter.com/rsgecdr",
+    "youtube": "https://www.youtube.com/channel/UCb-lG2YeFN_UzbLsz19793w"
+  },
+  "lastActivity": null,
+  "siteStatus": "live",
+  "sources": [
+    "https://rsg-ecuador.iscbsc.org/",
+    "https://rsg-ecuador.iscbsc.org/eventos/",
+    "https://rsg-ecuador.iscbsc.org/workshops/",
+    "https://rsg-ecuador.iscbsc.org/blog/"
+  ],
+  "logo": null,
+  "websiteLink": "https://rsg-ecuador.iscbsc.org/"
 }

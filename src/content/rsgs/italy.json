@@ -4,5 +4,22 @@
   "region": "Europe",
   "website": "http://rsg-italy.iscbsc.org/",
   "contact": "rsg-italy@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "Italian regional student group of the ISCB Student Council; aims to network bioinformatics students, connect them with senior scientists, and share tutorials, courses and career information (jobs, degree programmes, PhDs, internships).",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "facebook_group": "http://www.facebook.com/groups/220765348026590",
+    "telegram": "https://t.me/joinchat/N0BbT2deSP4wYmQ8",
+    "twitter": "https://twitter.com/RSGItOfficial",
+    "linkedin": "https://www.linkedin.com/company/iscb-rsg-italy/"
+  },
+  "lastActivity": null,
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-italy.iscbsc.org/",
+    "https://rsg-italy.iscbsc.org/about/"
+  ],
+  "logo": "/images/rsgs/italy.png",
+  "websiteLink": "http://rsg-italy.iscbsc.org/"
 }

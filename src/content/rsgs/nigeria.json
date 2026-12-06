@@ -4,5 +4,23 @@
   "region": "Africa",
   "website": "http://www.rsg-nigeria.iscbsc.org/",
   "contact": "rsg-nigeria@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "ISCB-SC Regional Student Group for Nigeria: brings together students and early-career researchers in computational biology, offering networking, idea sharing and awareness; aims to empower the next generation across Nigeria and Africa.",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "linkedin": "https://ng.linkedin.com/company/iscb-rsg-nigeria",
+    "instagram": "https://www.instagram.com/iscbrsgnigeria/",
+    "luma": "https://luma.com/user/iscb_sc_rsg_ng"
+  },
+  "lastActivity": "2025-10",
+  "siteStatus": "redirects",
+  "sources": [
+    "http://www.rsg-nigeria.iscbsc.org/",
+    "https://sites.google.com/view/rsg-nigeria-iscbsc",
+    "https://sites.google.com/view/rsg-nigeria-iscbsc/about",
+    "https://luma.com/user/iscb_sc_rsg_ng"
+  ],
+  "logo": null,
+  "websiteLink": "https://sites.google.com/view/rsg-nigeria-iscbsc"
 }

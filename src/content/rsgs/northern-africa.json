@@ -4,5 +4,21 @@
   "region": "Africa",
   "website": "http://rsg-northafrica.iscbsc.org/",
   "contact": "rsg-northernafrica@iscbsc.org",
-  "latestRecognised": 2023
+  "latestRecognised": 2023,
+  "description": "Non-profit community of early-career researchers, PhD candidates and students interested in computational biology across North African countries; member of the ISCB-SC RSG network.",
+  "founded": null,
+  "hosts": [
+    "Mohammed V University, Rabat (board member affiliation)",
+    "University of Tunis El Manar",
+    "University of Nouakchott"
+  ],
+  "social": {},
+  "lastActivity": "2022-04-27",
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-northafrica.iscbsc.org/",
+    "https://rsg-northafrica.iscbsc.org/2022/04/27/elect-board-members/"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-northafrica.iscbsc.org/"
 }

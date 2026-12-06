@@ -4,5 +4,25 @@
   "region": "Europe",
   "website": "http://rsg-sweden.iscbsc.org/",
   "contact": "rsg-chair@iscbsc.org",
-  "latestRecognised": 2021
+  "latestRecognised": 2021,
+  "description": "Non-profit for students and researchers promoting computational biology and bioinformatics across Sweden; part of Nordic Computational Biology and the ISCB Student Council, with local branches.",
+  "founded": 2018,
+  "hosts": [
+    "Lund University (first introduced there)",
+    "Nordic Computational Biology",
+    "Branches: Lund, Uppsala, Goteborg, Umea"
+  ],
+  "social": {
+    "slack": "https://rsg-sweden.slack.com/",
+    "facebook": "https://www.facebook.com/rsgsweden",
+    "twitter": "https://twitter.com/RSG_Sweden",
+    "email": "mailto:rsg-sweden@iscbsc.org"
+  },
+  "lastActivity": "2021-04-16",
+  "siteStatus": "live",
+  "sources": [
+    "https://rsg-sweden.iscbsc.org/"
+  ],
+  "logo": "/images/rsgs/sweden.png",
+  "websiteLink": "http://rsg-sweden.iscbsc.org/"
 }

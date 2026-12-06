@@ -4,5 +4,24 @@
   "region": "Europe",
   "website": "http://rsg-switzerland.iscbsc.org/",
   "contact": "rsg-chair@iscbsc.org",
-  "latestRecognised": null
+  "latestRecognised": null,
+  "description": "WordPress blog of the Swiss ISCB student council regional section group; hosts news, events and, in 2019, the call for abstracts for the 15th ISCB Student Council Symposium in Basel.",
+  "founded": null,
+  "hosts": [
+    "Bioscience network Lausanne (BSNL)",
+    "SIB Swiss Institute of Bioinformatics"
+  ],
+  "social": {
+    "twitter": "https://twitter.com/ISBSIB",
+    "facebook": "https://www.facebook.com/RSGSwiss/"
+  },
+  "lastActivity": "2019-03-05",
+  "siteStatus": "live",
+  "sources": [
+    "https://iscbrsgswitzerland.wordpress.com/",
+    "https://iscbrsgswitzerland.wordpress.com/events/",
+    "https://iscbrsgswitzerland.wordpress.com/2019/03/05/ismb-eccb-2019-iscb-student-council-symposium-call-for-abstracts-for-oral-poster-presentation/"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-switzerland.iscbsc.org/"
 }

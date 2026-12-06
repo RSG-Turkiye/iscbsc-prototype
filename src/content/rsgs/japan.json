@@ -4,5 +4,25 @@
   "region": "Asia-Pacific",
   "website": "http://rsg-japan.iscbsc.org/",
   "contact": "rsg-japan@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Japanese-language community for learning, connecting and sharing in computational biology; offers workshops, journal clubs, research exchange and mentoring for students and early-career researchers.",
+  "founded": 2025,
+  "hosts": [
+    "7 participating universities/institutions (not named on pages fetched)",
+    "IIBMP2025 (night session)"
+  ],
+  "social": {
+    "linkedin": "https://www.linkedin.com/company/rsg-japan",
+    "twitter": "https://x.com/ISCB_RSG_Japan"
+  },
+  "lastActivity": "2026-05-29",
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-japan.iscbsc.org/",
+    "https://rsg-japan.iscbsc.org/ja/events/",
+    "https://rsg-japan.iscbsc.org/ja/events/iscb-rsg-japan-has-been-officially-recognized-by-the-iscb-student-council/",
+    "https://rsg-japan.iscbsc.org/ja/events/ismb2026-late-breaking-poster-abstracts-are-now-open/"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-japan.iscbsc.org/"
 }

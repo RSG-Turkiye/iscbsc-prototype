@@ -4,5 +4,27 @@
   "region": "Latin America",
   "website": "http://rsg-brazil.iscbsc.org/",
   "contact": "rsg-brazil@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Community of bioinformatics students supported by ISCB-SC; a non-profit academic group committed to helping the professional development of students and enthusiasts in bioinformatics and computational biology.",
+  "founded": null,
+  "hosts": [
+    "X-Meeting (symposium co-located annually)",
+    "ISCB Student Council (supporter)"
+  ],
+  "social": {
+    "twitter": "https://twitter.com/RSGBrazil",
+    "facebook": "https://www.facebook.com/RSGBrazil/",
+    "instagram": "https://www.instagram.com/rsg_brazil/",
+    "youtube": "https://www.youtube.com/channel/UCsh0xMKnkvudaKNKPFdonog"
+  },
+  "lastActivity": "2026-06-09",
+  "siteStatus": "live",
+  "sources": [
+    "https://sites.google.com/view/rsg-brazil",
+    "https://sites.google.com/view/rsg-brazil/projects/brscs/10-br-scs-2026",
+    "https://sites.google.com/view/rsg-brazil/projects/brscs/9-br-scs-2025",
+    "https://sites.google.com/view/rsg-brazil/projects/brscs/8-br-scs-2024/imagens-do-evento"
+  ],
+  "logo": null,
+  "websiteLink": "https://sites.google.com/view/rsg-brazil"
 }

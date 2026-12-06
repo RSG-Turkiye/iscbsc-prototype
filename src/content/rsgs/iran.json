@@ -4,5 +4,24 @@
   "region": "Middle East",
   "website": "http://rsg-iran.iscbsc.org/",
   "contact": "rsg-iran@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "An initiative giving Iranian students a platform to train, network and work in computational biology and bioinformatics; a non-profit community of early-career researchers, member of the ISCB-SC RSG network.",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "instagram": "https://instagram.com/rsg.iran",
+    "telegram": "https://t.me/rsgiran",
+    "linkedin": "https://www.linkedin.com/company/rsg-iran/"
+  },
+  "lastActivity": "2026-10-24",
+  "siteStatus": "redirects",
+  "sources": [
+    "http://rsg-iran.iscbsc.org/",
+    "https://rsgiran.com/",
+    "https://rsgiran.com/event/cbtb-1/",
+    "https://rsgiran.com/event/39th_journal_club/",
+    "https://rsgiran.com/event/38th_journal_club/"
+  ],
+  "logo": null,
+  "websiteLink": "https://rsgiran.com/"
 }

@@ -4,5 +4,25 @@
   "region": "Asia-Pacific",
   "website": "http://rsg-pakistan.iscbsc.org/",
   "contact": "rsg-pakistan@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Student-led community affiliated with ISCB uniting students, researchers and professionals in Pakistan around bioinformatics and computational biology via workshops, seminars, hands-on training and hackathons.",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "twitter": "https://twitter.com/rsg_pak",
+    "whatsapp_channel": "https://whatsapp.com/channel/0029Vb1WrIUC1FuLa4WHdv2v",
+    "instagram": "https://www.instagram.com/rsgpakistan?igsh=em5wOHg3c2hlZGpi",
+    "linkedin": "https://www.linkedin.com/company/rsg-pakistan/",
+    "email": "mailto:rsg.pakistan.connect@gmail.com"
+  },
+  "lastActivity": "2026-04-25",
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-pakistan.iscbsc.org/",
+    "https://rsg-pakistan.iscbsc.org/our-events/",
+    "https://rsg-pakistan.iscbsc.org/about/",
+    "https://rsg-pakistan.iscbsc.org/events/?ical=1"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-pakistan.iscbsc.org/"
 }

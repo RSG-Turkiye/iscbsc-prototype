@@ -4,5 +4,26 @@
   "region": "Latin America",
   "website": "https://rsg-argentina.netlify.app/",
   "contact": "rsg-argentina@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "Non-profit academic group aiding young bioinformatics researchers via yearly conferences, hands-on workshops and career talks; also does science communication and Wikipedia hackathons.",
+  "founded": 2010,
+  "hosts": [
+    "UNNOBA (host of 11SAJIB 2026)",
+    "UNRaf (10SAJIB 2025)",
+    "ISCB Student Council (sponsor)",
+    "A2B2C (collaborator)"
+  ],
+  "social": {
+    "github": "https://github.com/rsg-argentina"
+  },
+  "lastActivity": "2026-10-30",
+  "siteStatus": "live",
+  "sources": [
+    "https://rsg-argentina.netlify.app/",
+    "https://rsg-argentina.netlify.app/workshops/",
+    "https://rsg-argentina.netlify.app/conferences/sajib2026/",
+    "https://rsg-argentina.netlify.app/post/talleres_2025/"
+  ],
+  "logo": null,
+  "websiteLink": "https://rsg-argentina.netlify.app/"
 }

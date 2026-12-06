@@ -1,0 +1,18 @@
+{
+  "title": "Cuarto Simposio de Bioinformatica RSG-Colombia",
+  "rsg": "colombia",
+  "type": "other",
+  "start": "2022-03-29",
+  "end": null,
+  "precision": "day",
+  "when": "2022-03-29",
+  "location": "Universidad de los Andes - Sede Caribe, Cartagena",
+  "description": null,
+  "links": [
+    {
+      "label": "Event page",
+      "url": "https://rsgcolombia.github.io/eventos.html"
+    }
+  ],
+  "source": "From the group's website, checked 6 Dec 2026"
+}

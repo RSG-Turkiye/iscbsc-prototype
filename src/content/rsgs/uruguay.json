@@ -4,5 +4,21 @@
   "region": "Latin America",
   "website": "https://rsg-uruguay.iscbsc.org/",
   "contact": "rsg-uruguay@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "Non-profit academic group gathering young researchers in bioinformatics and computational biology in Uruguay; plans seminars, yearly symposiums, hands-on workshops and career talks. Formed May 2023.",
+  "founded": 2023,
+  "hosts": [
+    "ISCB Student Council (sponsor)"
+  ],
+  "social": {
+    "email": "mailto:rsg-uruguay@iscbsc.org"
+  },
+  "lastActivity": "2023-07",
+  "siteStatus": "live",
+  "sources": [
+    "https://rsg-uruguay.iscbsc.org/",
+    "https://rsg-uruguay.iscbsc.org/symposium/"
+  ],
+  "logo": "/images/rsgs/uruguay.jpg",
+  "websiteLink": "https://rsg-uruguay.iscbsc.org/"
 }

@@ -4,5 +4,22 @@
   "region": "Latin America",
   "website": "http://rsg-mexico.iscbsc.org/",
   "contact": "rsg-mexico@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "Aims to support beginner and advanced students in chemical-biological and physical-mathematical sciences as the next generation of Mexican bioinformaticians, via scientific events, support networks and educational resources.",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=61553572910660&"
+  },
+  "lastActivity": "2025-02-20",
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-mexico.iscbsc.org/",
+    "https://rsg-mexico.iscbsc.org/eventos-2024/",
+    "https://rsg-mexico.iscbsc.org/proximos-eventos/",
+    "https://rsg-mexico.iscbsc.org/2025/02/20/journal-club/",
+    "https://rsg-mexico.iscbsc.org/wp-json/wp/v2/posts?per_page=6"
+  ],
+  "logo": "/images/rsgs/mexico.jpg",
+  "websiteLink": "http://rsg-mexico.iscbsc.org/"
 }

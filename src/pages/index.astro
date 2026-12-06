@@ -17,7 +17,8 @@ const seriesCount = new Set(events.map((e) => e.data.series)).size;
 const countries = new Set(rsgs.current.map((r) => r.data.country).filter(Boolean)).size;
 const cal = await getCalendar();
 const soon = cal.upcoming.slice().sort((a, b) => a.start.localeCompare(b.start)).slice(0, 4);
-const rsgRecent = cal.past.filter((i) => i.rsgId).slice(0, 4);
+const seen = new Set<string>();
+const rsgRecent = cal.past.filter((i) => i.rsgId && !seen.has(i.rsgId) && seen.add(i.rsgId)).slice(0, 6);
 const tasks = (await getCollection('tasks')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const recent = past.slice(0, 3);
 const photos = [

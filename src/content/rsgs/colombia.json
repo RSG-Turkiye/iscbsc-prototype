@@ -4,5 +4,26 @@
   "region": "Latin America",
   "website": "http://rsg-colombia.iscbsc.org/",
   "contact": "rsg-colombia@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "Official page of the Colombian regional student group of bioinformatics and computational biology; holds annual events alongside the Congreso Colombiano de Bioinformatica y Biologia Computacional and supports student training.",
+  "founded": null,
+  "hosts": [
+    "Universidad de los Andes - Sede Caribe, Cartagena (4th symposium 2022)",
+    "ISCB-LATAM SOIBIO CCBCOL 2024 (Medellin)"
+  ],
+  "social": {
+    "twitter": "https://twitter.com/rsgcolombia",
+    "facebook": "https://www.facebook.com/RSGCol",
+    "instagram": "https://www.instagram.com/rsg_colombia/"
+  },
+  "lastActivity": "2025",
+  "siteStatus": "redirects",
+  "sources": [
+    "http://rsg-colombia.iscbsc.org/",
+    "https://rsgcolombia.github.io/",
+    "https://rsgcolombia.github.io/eventos.html",
+    "https://rsgcolombia.github.io/nuestro-equipo.html"
+  ],
+  "logo": null,
+  "websiteLink": "https://rsgcolombia.github.io/"
 }

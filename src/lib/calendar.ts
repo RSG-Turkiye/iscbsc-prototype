@@ -12,6 +12,7 @@ export interface CalItem {
   region: string;
   place: string | null;
   description: string | null;
+  precision: 'day' | 'month';
   href: string;
   external: boolean;
 }
@@ -32,15 +33,18 @@ export async function getCalendar() {
     if (!e.data.date) { undated++; continue; }
     items.push({
       id: `sc-${e.id}`, title: e.data.title, start: e.data.date, end: e.data.date, kind: 'Symposium', group: e.data.series,
-      rsgId: null, region: SERIES_REGION[e.data.series], place: e.data.place, description: null, href: `/events/${e.id}/`, external: false,
+      rsgId: null, region: SERIES_REGION[e.data.series], place: e.data.place, description: null, precision: 'day', href: `/events/${e.id}/`, external: false,
     });
   }
   for (const e of rsgEvents) {
     const r = rsgs.get(e.data.rsg);
+    const month = e.data.precision === 'month';
+    const start = month ? `${e.data.start}-01` : e.data.start;
+    const end = month ? new Date(Date.UTC(+e.data.start.slice(0, 4), +e.data.start.slice(5, 7), 0)).toISOString().slice(0, 10) : (e.data.end ?? e.data.start);
     items.push({
-      id: `rsg-${e.id}`, title: e.data.title, start: e.data.start, end: e.data.end ?? e.data.start, kind: 'RSG event',
+      id: `rsg-${e.id}`, title: e.data.title, start, end, kind: 'RSG event',
       group: r?.data.name ?? e.data.rsg, rsgId: e.data.rsg, region: r?.data.region ?? 'International', place: e.data.location,
-      description: e.data.description, href: e.data.links[0]?.url ?? `/rsgs/${e.data.rsg}/`, external: !!e.data.links[0],
+      description: e.data.description, precision: e.data.precision, href: e.data.links[0]?.url ?? `/rsgs/${e.data.rsg}/`, external: !!e.data.links[0],
     });
   }
   items.sort((a, b) => a.start.localeCompare(b.start));
@@ -52,7 +56,8 @@ export async function getCalendar() {
   };
 }
 
-export function fmtRange(i: { start: string; end: string }): string {
+export function fmtRange(i: { start: string; end: string; precision?: 'day' | 'month' }): string {
+  if (i.precision === 'month') return new Date(i.start + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const f = (s: string, o: Intl.DateTimeFormatOptions) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
   if (i.start === i.end) return f(i.start, { day: 'numeric', month: 'long', year: 'numeric' });
   const a = new Date(i.start + 'T12:00:00Z'), b = new Date(i.end + 'T12:00:00Z');

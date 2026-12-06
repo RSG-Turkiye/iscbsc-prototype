@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import RsgRow from '../../components/RsgRow.astro';
 import SubNav from '../../components/SubNav.astro';
 import RsgMap from '../../components/RsgMap.astro';
 import { getRsgs, FORMS, RSG_SECTION } from '../../lib/data';
@@ -35,13 +36,7 @@ const { Content } = await render(prog);
         <h3 class="text-xl font-bold border-b-2 border-brand-500 pb-2">{g.region} <span class="text-muted font-normal">({g.items.length})</span></h3>
         <ul>
           {g.items.map((r) => (
-            <li class="grid gap-x-6 gap-y-1 py-3 border-b border-rule grid-cols-[1fr_auto] md:grid-cols-[2fr_1.2fr_auto] md:items-baseline">
-              {r.data.website
-                ? <a class="font-semibold text-brand-600 hover:underline" href={r.data.website} rel="noopener">{r.data.name}<span aria-hidden="true" class="text-muted text-xs"> ↗</span><span class="sr-only"> (opens the group's website)</span></a>
-                : <span class="font-semibold">{r.data.name}</span>}
-              <span class="text-muted md:col-start-2 col-start-1">{r.data.country ?? r.data.region}</span>
-              <span class="row-start-1 col-start-2 md:row-start-auto md:col-start-3 text-sm justify-self-end whitespace-nowrap"><a class="link" href={`/rsgs/${r.id}/`} aria-label={`${r.data.name} page`}>Page</a>{r.data.contact && <> <span aria-hidden="true" class="text-muted">·</span> <a class="link" href={`mailto:${r.data.contact}`} aria-label={`Email ${r.data.name}`}>Email</a></>}</span>
-            </li>
+            <RsgRow rsg={r} />
           ))}
         </ul>
       </section>
@@ -58,13 +53,7 @@ const { Content } = await render(prog);
               <summary class="font-semibold">{y ?? 'Recognised in the past'} <span class="text-muted font-normal">({list.length})</span></summary>
               <ul class="mt-2">
                 {list.map((r) => (
-                  <li class="grid gap-x-6 gap-y-1 py-2 grid-cols-[1fr_auto] md:grid-cols-[2fr_1.2fr_auto] md:items-baseline">
-              {r.data.website
-                ? <a class="font-semibold text-brand-600 hover:underline" href={r.data.website} rel="noopener">{r.data.name}<span aria-hidden="true" class="text-muted text-xs"> ↗</span><span class="sr-only"> (opens the group's website)</span></a>
-                : <span class="font-semibold">{r.data.name}</span>}
-              <span class="text-muted md:col-start-2 col-start-1">{r.data.country ?? r.data.region}</span>
-              <span class="row-start-1 col-start-2 md:row-start-auto md:col-start-3 text-sm justify-self-end whitespace-nowrap"><a class="link" href={`/rsgs/${r.id}/`} aria-label={`${r.data.name} page`}>Page</a>{r.data.contact && <> <span aria-hidden="true" class="text-muted">·</span> <a class="link" href={`mailto:${r.data.contact}`} aria-label={`Email ${r.data.name}`}>Email</a></>}</span>
-            </li>
+                  <RsgRow rsg={r} />
                 ))}
               </ul>
             </details>

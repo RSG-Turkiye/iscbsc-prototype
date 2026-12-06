@@ -4,5 +4,27 @@
   "region": "Latin America",
   "website": "http://rsg-chile.iscbsc.org/",
   "contact": "rsg-chile@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Student organisation affiliated with ISCB dedicated to boosting bioinformatics in Chile through workshops, talks and events that connect students and researchers.",
+  "founded": null,
+  "hosts": [
+    "Sociedad Chilena de Bioinformatica (co-organiser/partner)",
+    "Universidad Mayor / Universidad San Sebastian (affiliations of president)"
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/RSGChile/",
+    "facebook_group": "https://www.facebook.com/groups/ISCB.RSG.Chile/",
+    "instagram": "https://www.instagram.com/rsg.chile/",
+    "linkedin": "https://www.linkedin.com/company/iscb-rsg-chile/",
+    "youtube": "https://www.youtube.com/@rsgchile9919",
+    "twitter": "https://x.com/RSG_Chile"
+  },
+  "lastActivity": "2025",
+  "siteStatus": "live",
+  "sources": [
+    "https://rsg-chile.iscbsc.org/",
+    "https://rsg-chile.iscbsc.org/noticias/"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-chile.iscbsc.org/"
 }

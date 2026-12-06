@@ -4,5 +4,16 @@
   "region": "Latin America",
   "website": "http://rsg-costarica.iscbsc.org/",
   "contact": "rsg-costarica@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": null,
+  "founded": null,
+  "hosts": [
+    "ISCB Student Council (backing)"
+  ],
+  "social": {},
+  "lastActivity": "2019-02-15",
+  "siteStatus": "compromised",
+  "sources": [],
+  "logo": null,
+  "websiteLink": null
 }

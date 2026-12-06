@@ -4,5 +4,17 @@
   "region": "Latin America",
   "website": "http://www.rsg-venezuela.iscbsc.org/",
   "contact": "rsg-chair@iscbsc.org",
-  "latestRecognised": 2024
+  "latestRecognised": 2024,
+  "description": "Non-profit RSG to consolidate and formalise bioinformatics research by undergraduate and postgraduate students from institutions across Venezuela and to enable exchange with other RSGs.",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "instagram": "https://instagram.com/rsg.ve",
+    "twitter": "https://twitter.com/RSG_Venezuela"
+  },
+  "lastActivity": "2021-08",
+  "siteStatus": "placeholder",
+  "sources": [],
+  "logo": null,
+  "websiteLink": null
 }

@@ -4,5 +4,26 @@
   "region": "Europe",
   "website": "https://rsg-norway.iscbsc.org/",
   "contact": "rsg-norway@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "ISCB's official regional node in Norway; a non-profit platform for networking among students, early-career researchers and professionals in computational biology across Norwegian universities and industry. Part of Nordic Computational Biology.",
+  "founded": null,
+  "hosts": [
+    "Nordic Computational Biology (parent network)",
+    "NCMM, University of Oslo (president's affiliation)"
+  ],
+  "social": {
+    "twitter": "https://twitter.com/RSGNorway",
+    "github": "https://github.com/RSG-Norway/",
+    "linkedin": "http://linkedin.com/company/nordic-compbio/",
+    "slack": "https://join.slack.com/t/cbn-compbionorway/shared_invite/zt-1rem9p4av-iFIPvZsJCuoru_iXfWZYEg",
+    "youtube": "https://www.youtube.com/channel/UCy94PIIziV318QL1bF7Z8TA/"
+  },
+  "lastActivity": "2022-03-25",
+  "siteStatus": "live",
+  "sources": [
+    "https://rsg-norway.iscbsc.org/",
+    "https://rsg-norway.iscbsc.org/team.html"
+  ],
+  "logo": "/images/rsgs/norway.jpg",
+  "websiteLink": "https://rsg-norway.iscbsc.org/"
 }

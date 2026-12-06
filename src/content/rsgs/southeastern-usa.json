@@ -4,5 +4,25 @@
   "region": "North America",
   "website": "http://rsg-se-usa.iscbsc.org/",
   "contact": "rsg-chair@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "RSG for the south-east USA: nurtures communication, collaboration and academic fellowship among bioinformatics scholars of the region; offers networking, professional development and workshops.",
+  "founded": null,
+  "hosts": [
+    "Southeastern USA universities (not itemised)"
+  ],
+  "social": {
+    "twitter": "https://twitter.com/ISCB_RSG_SEUSA",
+    "facebook": "https://www.facebook.com/ISCBrsgSEUSA/",
+    "email": "mailto:rsg-se-usa@iscbsc.org"
+  },
+  "lastActivity": "2025-10-15",
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-se-usa.iscbsc.org/",
+    "https://rsg-se-usa.iscbsc.org/events/",
+    "https://rsg-se-usa.iscbsc.org/about/",
+    "https://rsg-se-usa.iscbsc.org/wp-json/wp/v2/posts?per_page=5"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-se-usa.iscbsc.org/"
 }

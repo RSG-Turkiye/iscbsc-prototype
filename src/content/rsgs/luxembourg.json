@@ -4,5 +4,22 @@
   "region": "Europe",
   "website": "http://www.rsg-luxembourg.iscbsc.org/",
   "contact": "rsg-luxembourg@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "Student-led, non-profit association based at the University of Luxembourg promoting research, interdisciplinary exchange and career development in bioinformatics; free membership.",
+  "founded": null,
+  "hosts": [
+    "University of Luxembourg (Esch-sur-Alzette)",
+    "Doctoral School (co-organises Pizza Club journal club)"
+  ],
+  "social": {},
+  "lastActivity": "2026-10-17",
+  "siteStatus": "live",
+  "sources": [
+    "http://www.rsg-luxembourg.iscbsc.org/",
+    "https://rsg-luxembourg.iscbsc.org/events/",
+    "https://rsg-luxembourg.iscbsc.org/news/",
+    "https://rsg-luxembourg.iscbsc.org/about/"
+  ],
+  "logo": "/images/rsgs/luxembourg.jpg",
+  "websiteLink": "http://www.rsg-luxembourg.iscbsc.org/"
 }

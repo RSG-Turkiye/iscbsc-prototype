@@ -4,5 +4,25 @@
   "region": "Asia-Pacific",
   "website": "http://rsg-bangladesh.iscbsc.org/",
   "contact": "rsg-bangladesh@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Regional student group bringing bioinformatics and computational biology students across Bangladesh together; stated aims include a national structure for bioinformatics and promoting Bangladeshi researchers internationally.",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "twitter": "https://twitter.com/RSGBangladesh",
+    "facebook": "https://www.facebook.com/ISCB-RSG-Bangladesh-103815768000664",
+    "linkedin": "https://www.linkedin.com/company/iscb-rsg-bangladesh",
+    "youtube": "https://www.youtube.com/channel/UChPltWjlzQVMGbloFFzT_9g",
+    "email": "mailto:rsg-bangladesh@iscbsc.org"
+  },
+  "lastActivity": "2026-10-01",
+  "siteStatus": "live",
+  "sources": [
+    "https://rsg-bangladesh.iscbsc.org/",
+    "https://rsg-bangladesh.iscbsc.org/activities",
+    "https://rsg-bangladesh.iscbsc.org/core-team-2026/",
+    "https://rsg-bangladesh.iscbsc.org/core-team-2023/"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-bangladesh.iscbsc.org/"
 }

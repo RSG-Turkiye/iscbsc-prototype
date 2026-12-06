@@ -4,5 +4,28 @@
   "region": "Europe",
   "website": "http://rsg-belgium.iscbsc.org/",
   "contact": "rsg-belgium@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Hub for bioinformatics and computational biology students in Belgium, connecting them through workshops, symposia and networking events (Beerformatics talk series, BioHackathon).",
+  "founded": null,
+  "hosts": [
+    "KU Leuven (Beerformatics Nov 2026 venue)",
+    "UAntwerp (team representative)",
+    "Bar.on (sponsor, Beerformatics)"
+  ],
+  "social": {
+    "discord": "https://rsg-belgium.org/discord",
+    "github": "https://github.com/RSGBelgium",
+    "linkedin": "https://www.linkedin.com/company/rsg-belgium-iscb"
+  },
+  "lastActivity": "2026-11-25",
+  "siteStatus": "redirects",
+  "sources": [
+    "http://rsg-belgium.iscbsc.org/",
+    "https://rsg-belgium.org/",
+    "https://rsg-belgium.org/news",
+    "https://rsg-belgium.org/news/2026-11-25-beerformatics-leuven-speakers",
+    "https://rsg-belgium.org/news/2026-05-15-sixth-beerformatics-speaker"
+  ],
+  "logo": null,
+  "websiteLink": "https://rsg-belgium.org/"
 }

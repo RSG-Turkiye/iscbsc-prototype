@@ -4,5 +4,27 @@
   "region": "Europe",
   "website": "https://www.rsg-france.iscbsc.org/",
   "contact": "rsg-france@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "JeBiF (Jeunes Bioinformaticiens de France) is the French young-bioinformaticians association, RSG-France; runs the annual JeBiF@JOBIM workshop, meetings, outreach activities and a Discord community.",
+  "founded": null,
+  "hosts": [
+    "Universite de Strasbourg (JeBiF@JOBIM 2026 venue)",
+    "JOBIM (conference)",
+    "GDR BIMMM (logo displayed)"
+  ],
+  "social": {
+    "linkedin": "http://www.linkedin.com/groups?gid=1806906",
+    "discord": "https://discord.gg/4eeptXAkcN",
+    "youtube": "https://www.youtube.com/@RSGFranceJeBiF"
+  },
+  "lastActivity": "2026-06-29",
+  "siteStatus": "redirects",
+  "sources": [
+    "http://www.rsg-france.iscbsc.org/",
+    "https://jebif.fr/",
+    "https://jebif.fr/article/workshop_jebifjobim_2026/",
+    "https://jebif.fr/vulgarisation/activites_periscolaires/"
+  ],
+  "logo": "/images/rsgs/france.png",
+  "websiteLink": "https://jebif.fr/"
 }

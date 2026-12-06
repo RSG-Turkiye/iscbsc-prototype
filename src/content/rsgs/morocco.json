@@ -4,5 +4,16 @@
   "region": "Africa",
   "website": "https://twitter.com/rsg_morocco",
   "contact": "rsg-chair@iscbsc.org",
-  "latestRecognised": 2022
+  "latestRecognised": 2022,
+  "description": null,
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "twitter": "https://x.com/rsg_morocco"
+  },
+  "lastActivity": null,
+  "siteStatus": "placeholder",
+  "sources": [],
+  "logo": null,
+  "websiteLink": null
 }

@@ -4,5 +4,31 @@
   "region": "Asia-Pacific",
   "website": "http://rsg-australia.iscbsc.org/",
   "contact": "rsg-australia@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "COMBINE is a student-run national society for computational biology and bioinformatics students; student subcommittee of ABACBS and the official ISCB RSG for Australia. Runs workshops, social events and a yearly symposium.",
+  "founded": null,
+  "hosts": [
+    "ABACBS (parent society)",
+    "Melbourne Bioinformatics",
+    "National Bioinformatics Training Cooperative (member)",
+    "RMIT University (Symposium 2026 venue)",
+    "Garvan Institute of Medical Research (DREAM 2026 host)"
+  ],
+  "social": {
+    "slack": "https://combine-au.slack.com/",
+    "facebook": "https://www.facebook.com/combine.australia",
+    "instagram": "https://www.instagram.com/combineaustralia",
+    "linkedin": "https://www.linkedin.com/company/12890831"
+  },
+  "lastActivity": "2026-10-21",
+  "siteStatus": "redirects",
+  "sources": [
+    "http://rsg-australia.iscbsc.org/",
+    "https://www.combine.org.au/",
+    "https://www.combine.org.au/training-and-events/",
+    "https://www.combine.org.au/news/",
+    "https://www.combine.org.au/about-us/"
+  ],
+  "logo": null,
+  "websiteLink": "https://www.combine.org.au/"
 }

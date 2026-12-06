@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const origin = site?.origin ?? '';
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ISCB Student Council//Shared calendar//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:ISCB Student Council'];
-  for (const i of items) {
+  for (const i of items.filter((x) => x.precision === 'day')) { // month-only dates have no day to put in a calendar
     lines.push('BEGIN:VEVENT', `UID:${i.id}@iscbsc.org`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${compact(i.start)}`, `DTEND;VALUE=DATE:${compact(nextDay(i.end))}`,
       `SUMMARY:${esc(i.title)}`);

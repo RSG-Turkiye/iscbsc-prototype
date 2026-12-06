@@ -4,5 +4,24 @@
   "region": "Asia-Pacific",
   "website": "http://rsg-korea.iscbsc.org/",
   "contact": "rsg-korea@iscbsc.org",
-  "latestRecognised": 2026
+  "latestRecognised": 2026,
+  "description": "Official ISCB-SC regional node in Korea and, it says, the first RSG in Northeast Asia; non-profit connecting students, early-career researchers and professionals in computational biology through networking and mentorship.",
+  "founded": null,
+  "hosts": [
+    "Seoul National University (faculty adviser affiliation)",
+    "EMBL-EBI (EduSearch Series partner)"
+  ],
+  "social": {
+    "kakaotalk": "https://open.kakao.com/o/gGSb5Rui"
+  },
+  "lastActivity": "2026-06-26",
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-korea.iscbsc.org/",
+    "https://rsg-korea.iscbsc.org/events/?ical=1",
+    "https://rsg-korea.iscbsc.org/event/iscb-sc-x-embl-ebi-edusearch-series-with-pdbe-kb-episode-1/",
+    "https://rsg-korea.iscbsc.org/members/"
+  ],
+  "logo": null,
+  "websiteLink": "http://rsg-korea.iscbsc.org/"
 }

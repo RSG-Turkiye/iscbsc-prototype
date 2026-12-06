@@ -4,5 +4,21 @@
   "region": "Europe",
   "website": "http://rsg-uk.iscbsc.org/",
   "contact": "rsg-chair@iscbsc.org",
-  "latestRecognised": 2025
+  "latestRecognised": 2025,
+  "description": "No self-description visible in the served HTML (page body empty; only header, social links and a search widget).",
+  "founded": null,
+  "hosts": [],
+  "social": {
+    "discord": "https://discord.com/channels/1288845891423440967/1288845891423440970",
+    "linkedin": "https://www.linkedin.com/groups/13099635/",
+    "twitter": "https://x.com/rsg_uk_iscb"
+  },
+  "lastActivity": "2024-12",
+  "siteStatus": "live",
+  "sources": [
+    "http://rsg-uk.iscbsc.org/",
+    "https://rsg-uk.iscbsc.org/wp-json/wp/v2/pages"
+  ],
+  "logo": "/images/rsgs/united-kingdom.png",
+  "websiteLink": "http://rsg-uk.iscbsc.org/"
 }

@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { activityLabel, initials } from '../lib/data';
+interface Props { rsg: CollectionEntry<'rsgs'>; }
+const { rsg } = Astro.props;
+const d = rsg.data;
+---
+<li class="grid grid-cols-[2rem_1fr_auto] gap-x-3 gap-y-0.5 py-3 border-b border-rule md:grid-cols-[2rem_2fr_1.1fr_1.3fr_auto] md:items-center md:gap-x-6">
+  {d.logo
+    ? <img src={d.logo} alt="" width="28" height="28" loading="lazy" class="size-7 object-contain row-span-2 md:row-span-1" />
+    : <span aria-hidden="true" class="size-7 rounded bg-brand-100 text-brand-600 text-xs font-bold grid place-items-center row-span-2 md:row-span-1">{initials(d.name)}</span>}
+  <span class="min-w-0">
+    {d.websiteLink
+      ? <a class="font-semibold text-brand-600 hover:underline" href={d.websiteLink} rel="noopener">{d.name}<span aria-hidden="true" class="text-muted text-xs"> ↗</span><span class="sr-only"> (opens the group's website)</span></a>
+      : <span class="font-semibold">{d.name}</span>}
+    {!d.websiteLink && <span class="block text-sm text-muted">{d.website && d.siteStatus !== 'no-website' ? 'Website unavailable' : 'No website listed'}</span>}
+  </span>
+  <span class="row-start-1 col-start-3 md:row-start-auto md:col-start-auto text-sm justify-self-end whitespace-nowrap md:order-last"><a class="link" href={`/rsgs/${rsg.id}/`} aria-label={`${d.name} page`}>Page</a>{d.contact && <> <span aria-hidden="true" class="text-muted">·</span> <a class="link" href={`mailto:${d.contact}`} aria-label={`Email ${d.name}`}>Email</a></>}</span>
+  <span class="col-start-2 col-span-2 md:col-span-1 md:col-start-auto text-muted text-sm md:text-base">{d.country ?? d.region}<span class="md:hidden"> · {activityLabel(d.lastActivity)}</span></span>
+  <span class="hidden md:block text-sm text-muted">{activityLabel(d.lastActivity)}</span>
+</li>

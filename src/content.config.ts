@@ -16,6 +16,17 @@ const rsgs = defineCollection({
     // Year of the latest recognition table the RSG appears in; null = "recognised in the past".
     latestRecognised: z.number().int().nullable(),
     // Not on the source site; the RSG Committee can fill it in per file.
+    // From the 2026-12-06 research pass over each group's own website.
+    description: z.string().nullable().default(null),
+    founded: z.number().int().nullable().default(null),
+    hosts: z.array(z.string()).default([]),
+    social: z.record(z.string(), z.string()).default({}),
+    lastActivity: z.string().nullable().default(null), // YYYY, YYYY-MM or YYYY-MM-DD
+    siteStatus: z.enum(['live', 'redirects', 'dead', 'placeholder', 'compromised', 'no-website']).nullable().default(null),
+    sources: z.array(z.url()).default([]),
+    logo: z.string().nullable().default(null),
+    // The only address the UI may link: null for dead, placeholder, compromised or unrelated-redirect sites.
+    websiteLink: z.url().nullable().default(null),
     firstRecognised: z.number().int().nullable().default(null),
   }),
 });
@@ -109,11 +120,12 @@ const rsgEvents = defineCollection({
     title: z.string(),
     rsg: z.string(), // rsgs id, e.g. "turkey"
     type: z.enum(['symposium', 'workshop', 'hackathon', 'meetup', 'webinar', 'other']),
-    start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    start: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/),
     end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+    precision: z.enum(['day', 'month']).default('day'),
     when: z.string(),
-    location: z.string(),
-    description: z.string(),
+    location: z.string().nullable(),
+    description: z.string().nullable(),
     links: z.array(z.object({ label: z.string(), url: z.url() })),
     source: z.string(),
   }),
