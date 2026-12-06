@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+const phases = [
+  ['Planning', 'Agree the format (in person, hybrid or online), the host conference it follows and the organising team. Settle roles, a budget and how sponsors will be approached. Check with the Symposia Committee before announcing anything.', ['Organising team and chairs named', 'Host conference and venue confirmed', 'Budget and funding sources listed', 'Website and contact address set up']],
+  ['Call for abstracts', 'Publish the topics, the abstract format and the review criteria. Recruit reviewers and open submission.', ['Submission system ready', 'Guidelines published', 'Reviewers recruited', 'Deadlines announced']],
+  ['Programme', 'Review abstracts, notify authors, invite keynote speakers and panellists, and draft the schedule.', ['Reviews completed', 'Notifications sent', 'Keynotes invited', 'Schedule published']],
+  ['Registration', 'Open registration, usually through the host conference. Publish fees and any waivers for students from developing countries.', ['Registration link live', 'Fee rules published', 'Waiver process decided', 'Participant list tracked']],
+  ['Day of the event', 'Staff the registration desk, brief session chairs, record the sessions if participants agree and keep time.', ['Volunteers briefed', 'Technical check done', 'Photos and recordings consented', 'Contact person on site']],
+  ['Follow-up', 'Thank speakers, volunteers and sponsors, publish a short report with photos, add the recordings and hand notes to the next team.', ['Thank-you messages sent', 'Report published', 'Accounts closed', 'Hand-over notes written']],
+];
+const roles = [
+  ['Chairs', 'Lead the organising team and report to the Symposia Committee.'],
+  ['Programme lead', 'Runs the call for abstracts, reviewers and the schedule.'],
+  ['Sponsorship and finance lead', 'Approaches sponsors and keeps the accounts.'],
+  ['Communications lead', 'Website, social media and the mailing list.'],
+  ['Volunteers coordinator', 'Recruits and briefs the volunteers on the day.'],
+];
+---
+<Layout title="Organise a symposium">
+  <PageHeader title="Organise a symposium" lead="A draft structure for symposium teams, from the first meeting to the thank-you emails." />
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <p class="max-w-3xl border-l-4 border-brand-400 pl-4 py-1"><strong>Draft for the Symposia Committee.</strong> This is general practice for running a student symposium, not an official Student Council procedure. The committee should adapt it and replace it with its own rules. It contains no dates, amounts or deadlines.</p>
+    <h2 class="text-2xl font-bold mt-12">Six phases</h2>
+    <ol class="mt-4 border-t border-rule">
+      {phases.map(([t, x, list], i) => (
+        <li class="grid gap-3 py-6 border-b border-rule lg:grid-cols-[3rem_14rem_1fr_16rem] lg:gap-8">
+          <span class="text-brand-600 font-bold text-xl">{i + 1}</span>
+          <h3 class="font-semibold text-lg">{t}</h3>
+          <p class="text-muted leading-relaxed">{x}</p>
+          <ul class="text-sm space-y-1">{(list as string[]).map((c) => <li class="flex gap-2"><span aria-hidden="true">&#9744;</span><span>{c}</span></li>)}</ul>
+        </li>
+      ))}
+    </ol>
+    <h2 class="text-2xl font-bold mt-12">Roles</h2>
+    <dl class="mt-4 border-t border-rule">
+      {roles.map(([t, x]) => <div class="grid gap-1 py-3 border-b border-rule md:grid-cols-[16rem_1fr] md:gap-6"><dt class="font-semibold">{t}</dt><dd class="text-muted">{x}</dd></div>)}
+    </dl>
+    <p class="mt-8">Past editions to learn from: <a class="link" href="/events/">all symposia</a>. Want to help the committee? <a class="link" href="/volunteer/">See the volunteer board</a>.</p>
+  </div>
+</Layout>

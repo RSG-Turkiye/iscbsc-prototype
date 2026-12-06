@@ -15,7 +15,8 @@ export interface Facts {
     fellowshipCallUrl: string | null;
   };
   support: { tiers: { label: string; name: string | null; amount: string | null; benefits: string | null }[]; contact: string | null; brochureUrl: string | null };
-  forms: { addEvent: string | null; digest: string | null; mentoring: string | null; slack: string | null; mentorOffer: string | null };
+  forms: { addEvent: string | null; digest: string | null; mentoring: string | null; slack: string | null; mentorOffer: string | null; submitOpportunity: string | null };
+  resources: { logoPsd: string | null; logoSvg: string | null; slideTemplate: string | null; posterTemplate: string | null };
 }
 
 export const facts: Facts = {
@@ -41,5 +42,6 @@ export const facts: Facts = {
     contact: null,
     brochureUrl: null,
   },
-  forms: { addEvent: null, digest: null, mentoring: null, slack: null, mentorOffer: null },
+  forms: { addEvent: null, digest: null, mentoring: null, slack: null, mentorOffer: null, submitOpportunity: null },
+  resources: { logoPsd: null, logoSvg: null, slideTemplate: null, posterTemplate: null },
 };

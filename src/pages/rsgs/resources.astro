@@ -1,0 +1,61 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SubNav from '../../components/SubNav.astro';
+import Tbc from '../../components/Tbc.astro';
+import { RSG_SECTION } from '../../lib/data';
+import { facts } from '../../data/facts';
+const r = facts.resources;
+---
+<Layout title="Resources for RSGs">
+  <PageHeader title="Resources for RSGs" lead="The names, logos, guides and templates a group needs in one place." />
+  <SubNav items={RSG_SECTION} />
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
+    <div>
+      <section id="naming">
+        <h2 class="text-2xl font-bold">Naming and branding</h2>
+        <ul class="mt-4 prose-sc !max-w-none list-disc pl-5">
+          <li>An RSG is part of the Student Council, which is part of ISCB, so the name always follows that chain: <strong>ISCB SC RSG-name</strong>, with the hyphen. Never "ISCB RSG" without the SC.</li>
+          <li>The brand is "RSG-" followed by the region of operation: a country, a continent, part of either, or another region relevant to the bioinformatics community. The RSG Committee approves the name.</li>
+          <li>The group name and logo appear prominently on its website, social media, posters and other official material. Groups may use the RSG Committee and Student Council logos next to their own.</li>
+          <li>A name in another language goes below the English one, never larger or in a stronger colour, and needs the RSG Committee's approval in advance, ideally at renewal.</li>
+          <li>A tagline needs the committee's approval and four weeks' notice before it is used.</li>
+          <li>Ask the Student Council before using its name or logo on publicity material.</li>
+        </ul>
+        <p class="mt-2 text-sm text-muted">From the RSG branding document of 2015 and the 2026 recognition guide.</p>
+      </section>
+
+      <section id="logos" class="mt-12">
+        <h2 class="text-2xl font-bold">Logo templates</h2>
+        <p class="mt-2 text-muted max-w-2xl">Add your region's flag or outline and the region name at the bottom. Groups design their own logo from the template and get it approved before use.</p>
+        <dl class="mt-4 border-t border-rule">
+          <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">rsg-logo.psd</dt><dd>{r.logoPsd ? <a class="link" href={r.logoPsd} rel="noopener">Download</a> : <Tbc what="logo template, editable in GIMP" />}</dd></div>
+          <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">rsg-logo.svg</dt><dd>{r.logoSvg ? <a class="link" href={r.logoSvg} rel="noopener">Download</a> : <Tbc what="logo template, editable in Inkscape" />}</dd></div>
+        </dl>
+      </section>
+
+      <section id="guides" class="mt-12">
+        <h2 class="text-2xl font-bold">Guides</h2>
+        <ul class="mt-4 border-t border-rule">
+          <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><a class="link font-semibold" href="/rsgs/start/">Start an RSG</a><span class="text-muted">Who can start a group, the five steps, leadership roles and the rules.</span></li>
+          <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><a class="link font-semibold" href="/rsgs/renewal/">Renew your recognition</a><span class="text-muted">The cover letter, the plan and the form.</span></li>
+          <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><a class="link font-semibold" href="/funding/">Funding</a><span class="text-muted">RSG funding program, fellowship and how to claim.</span></li>
+          <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><a class="link font-semibold" href="/rsgs/mentoring/">Mentoring</a><span class="text-muted">Learn from an experienced group.</span></li>
+        </ul>
+      </section>
+
+      <section id="templates" class="mt-12">
+        <h2 class="text-2xl font-bold">Slide and poster templates</h2>
+        <dl class="mt-4 border-t border-rule">
+          <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">Slide template</dt><dd>{r.slideTemplate ? <a class="link" href={r.slideTemplate} rel="noopener">Download</a> : <Tbc what="slide template" />}</dd></div>
+          <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">Poster template</dt><dd>{r.posterTemplate ? <a class="link" href={r.posterTemplate} rel="noopener">Download</a> : <Tbc what="poster template" />}</dd></div>
+        </dl>
+      </section>
+    </div>
+    <aside class="lg:border-l lg:border-rule lg:pl-8 self-start">
+      <h2 class="font-bold text-lg">Ask a fellow RSG</h2>
+      <p class="mt-2 text-muted">Questions about recognition get the quickest answers in the <strong>#recognitions</strong> channel of the RSG community Slack.</p>
+      <p class="mt-4 text-muted">Or write to <a class="link" href="mailto:rsg-chair@iscbsc.org">rsg-chair@iscbsc.org</a> or <a class="link" href="mailto:rsg@iscbsc.org">rsg@iscbsc.org</a>.</p>
+    </aside>
+  </div>
+</Layout>

@@ -85,23 +85,34 @@ export const FORMS = {
 
 export interface NavItem { label: string; href: string; children?: { label: string; href: string }[] }
 export const NAV: NavItem[] = [
-  { label: 'About', href: '/about/' },
+  { label: 'About', href: '/about/', children: [
+    { label: 'About the Student Council', href: '/about/' },
+    { label: 'History and impact', href: '/about/history/' },
+    { label: 'FAQ', href: '/faq/' },
+  ] },
   { label: 'Organisation', href: '/organisation/' },
   { label: 'RSGs', href: '/rsgs/', children: [
     { label: 'Directory and map', href: '/rsgs/' },
     { label: 'Start an RSG', href: '/rsgs/start/' },
     { label: 'Renewal', href: '/rsgs/renewal/' },
     { label: 'Mentoring', href: '/rsgs/mentoring/' },
+    { label: 'Resources', href: '/rsgs/resources/' },
+    { label: 'Website status', href: '/rsgs/status/' },
   ] },
   { label: 'Events', href: '/events/', children: [
     { label: 'Symposia', href: '/events/' },
     { label: 'Shared calendar', href: '/calendar/' },
+    { label: 'Organise a symposium', href: '/events/organise/' },
   ] },
-  { label: 'Funding', href: '/funding/' },
+  { label: 'Funding', href: '/funding/', children: [
+    { label: 'Funding programmes', href: '/funding/' },
+    { label: 'Opportunities', href: '/opportunities/' },
+  ] },
   { label: 'Internships', href: '/internships/' },
   { label: 'News', href: '/newsletter/', children: [
     { label: 'Newsletter and digest', href: '/newsletter/' },
     { label: 'Podcast', href: '/podcast/' },
+    { label: 'Talks archive', href: '/talks/' },
   ] },
 ];
 export const GET_INVOLVED = [
@@ -114,6 +125,8 @@ export const RSG_SECTION = [
   { label: 'Start an RSG', href: '/rsgs/start/' },
   { label: 'Renewal', href: '/rsgs/renewal/' },
   { label: 'Mentoring', href: '/rsgs/mentoring/' },
+  { label: 'Resources', href: '/rsgs/resources/' },
+  { label: 'Website status', href: '/rsgs/status/' },
 ];
 export const INVOLVED_SECTION = GET_INVOLVED;
 
@@ -139,7 +152,7 @@ export function activityLabel(last: string | null): string {
   if (!last) return 'No dated activity found';
   const [y, m] = last.split('-').map(Number);
   const fmt = m ? new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : String(y);
-  const monthsAgo = (TODAY.getUTCFullYear() - y) * 12 + (TODAY.getUTCMonth() + 1 - (m ?? 12));
+  const monthsAgo = (TODAY.getUTCFullYear() - y) * 12 + (TODAY.getUTCMonth() + 1 - (m ?? 6));
   return monthsAgo <= 12 ? `Active · ${fmt}` : `Last update ${fmt}`;
 }
 

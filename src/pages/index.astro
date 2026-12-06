@@ -50,6 +50,13 @@ const photos = [
       Today <a class="link" href="/rsgs/">{rsgs.current.length} Regional Student Groups in {countries} countries</a> are recognised for {rsgs.currentYear}. The Student Council has held <a class="link" href="/events/">{events.length} symposia in {seriesCount} series</a>, and its podcast <a class="link" href="/podcast/">Bioinfo Bridges</a> has {podcast.length} episodes.
     </p>
 
+    <section class="py-8 border-b border-rule" aria-labelledby="tools">
+      <h2 id="tools" class="text-2xl font-bold">Tools</h2>
+      <ul class="mt-4 flex flex-wrap gap-3">
+        {[['Search', '/search/'], ['Opportunities', '/opportunities/'], ['Shared calendar', '/calendar/'], ['Talks archive', '/talks/'], ['RSG website status', '/rsgs/status/']].map(([l, h]) => <li><a class="btn btn-outline" href={h}>{l}</a></li>)}
+      </ul>
+    </section>
+
     <section class="py-10 border-b border-rule" aria-labelledby="loop">
       <h2 id="loop" class="text-2xl font-bold">Stay in the loop</h2>
       <div class="mt-5 grid gap-6 md:grid-cols-3 md:divide-x md:divide-rule">

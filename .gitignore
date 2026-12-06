@@ -4,3 +4,4 @@ dist
 scrape/
 dl.py
 .DS_Store
+tools/reports/

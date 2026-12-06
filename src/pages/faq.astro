@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+// Every answer restates what the current site says; "source" is the page it comes from.
+const faq = [
+  ['How do I join the Student Council?', 'There are three ways to become a member: sign up with the form on the Get involved page, become an ISCB member (ISCB members join the Student Council for free), or join one of the affiliated Regional Student Groups. Whatever your status, you can follow the Student Council on social media.', '/get-involved/', 'Get involved'],
+  ['Do I need an ISCB membership?', 'No. If you are already an ISCB member you can join the Student Council for free, but there is an alternative that does not involve ISCB membership: become a member of a Regional Student Group.', '/get-involved/', 'Get involved'],
+  ['What is a Regional Student Group (RSG)?', 'A local chapter that connects students and early-career researchers within a country or region. RSGs run regional events and meetings, promote students’ professional development and act as a bridge between local industry and academia.', '/rsgs/', 'RSG directory'],
+  ['How do I find my local RSG?', 'Look for your country or region in the directory, which lists each group with its website and an email link.', '/rsgs/', 'RSG directory'],
+  ['How do I start an RSG?', 'Gather a president, a secretary and a faculty advisor, choose a name, write a proposal and submit it with the recognition application form. Contact rsg@iscbsc.org with questions.', '/rsgs/start/', 'Start an RSG'],
+  ['How do I renew my RSG’s recognition?', 'Write a one-page cover letter to the RSG Committee, complete the renewal document, export it to PDF and upload it at the end of the renewal Google Form. Write to rsg-chair@iscbsc.org with "RENEWAL" in the subject if you have questions.', '/rsgs/renewal/', 'RSG renewal'],
+  ['Can RSGs get funding?', 'Yes. Thanks to funds allocated by ISCB, the Student Council funds selected proposals for events or initiatives from RSGs, through 3 deadline-based calls a year. Contact rsg@iscbsc.org before submitting a proposal.', '/funding/', 'Funding'],
+  ['What is the RSG Leader’s Fellowship?', 'Two RSG leaders from developing countries are awarded a fellowship of up to 1000 USD to attend ISMB, the major annual meeting of ISCB.', '/funding/#fellowship', 'Funding'],
+  ['What is the Internship Program?', 'It places undergraduate and graduate students from developing nations in leading international research labs. It was established in 2009 and is coordinated by the Education & Internship Committee. Questions go to internships@iscbsc.org.', '/internships/', 'Internship Program'],
+  ['How does an internship work?', 'Host labs provide project details, the Education & Internships Committee advertises the position, students apply as the call describes, the committee forwards eligible applications to the host labs, and the host labs interview and select a candidate.', '/internships/', 'Internship Program'],
+  ['What is the Student Council Symposium?', 'The annual symposium organised by the Student Council alongside major conferences such as ISMB. Regional symposia run in Europe (ESCS), Asia (ASCS), Africa (AfSCS) and Latin America (LA-SCS).', '/events/', 'Symposia'],
+  ['How can I volunteer?', 'Pick a small task on the volunteer board, or write to volunteers@iscbsc.org. Committees with open places are listed on the Organisation page.', '/volunteer/', 'Volunteer board'],
+  ['Who leads the Student Council?', 'An Executive Team elected by the membership for a two-year term, supported by committees that each have their own tasks.', '/organisation/', 'Organisation'],
+  ['Is there a podcast?', 'Yes, Bioinfo Bridges, the Student Council’s podcast, run by the Education & Internship Committee. Episodes are on Spotify.', '/podcast/', 'Podcast'],
+  ['How do I contact the Student Council?', 'Pick the address that matches your question on the Contact page; each RSG also has its own address.', '/contact/', 'Contact'],
+];
+---
+<Layout title="FAQ">
+  <PageHeader title="Frequently asked questions" lead="Short answers, each with a link to the page that has the details." />
+  <div class="mx-auto max-w-4xl px-4 py-10">
+    <div class="border-t border-rule">
+      {faq.map(([q, a, href, label]) => (
+        <details class="border-b border-rule py-4">
+          <summary class="font-semibold text-lg">{q}</summary>
+          <p class="mt-2 leading-relaxed max-w-3xl">{a} <a class="link" href={href}>{label}</a></p>
+        </details>
+      ))}
+    </div>
+  </div>
+</Layout>

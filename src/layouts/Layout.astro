@@ -41,7 +41,10 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
               </div>
             );
           })}
-          <div class="relative group ml-2">
+          <a href="/search/" class="ml-1 grid size-10 place-items-center rounded hover:bg-brand-50 text-ink hover:text-brand-600" aria-label="Search the site">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+          </a>
+          <div class="relative group ml-1">
             <a href="/get-involved/" class="btn btn-primary">Get involved</a>
             <ul class="absolute right-0 top-full z-40 hidden min-w-56 rounded border border-rule bg-white py-1 shadow-lg group-hover:block group-focus-within:block">
               {GET_INVOLVED.map((c) => <li><a href={c.href} class="block px-4 py-2 text-[0.9375rem] hover:bg-brand-50 hover:text-brand-600">{c.label}</a></li>)}
@@ -52,6 +55,7 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
       </div>
       <nav id="menu" aria-label="Main (mobile)" class="lg:hidden hidden border-t border-rule bg-white">
         <ul class="mx-auto max-w-6xl px-4 py-2">
+          <li class="border-b border-rule"><a href="/search/" class="block py-3 font-medium">Search</a></li>
           {NAV.map((n) => (
             <li class="border-b border-rule">
               <a href={n.href} class="block py-3 font-medium">{n.label}</a>
@@ -69,7 +73,7 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
         </ul>
       </nav>
     </header>
-    <main id="main" class="flex-1"><slot /></main>
+    <main id="main" class="flex-1" data-pagefind-body><slot /></main>
     <footer class="bg-brand-900 text-brand-100 mt-16">
       <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
         <div>

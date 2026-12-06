@@ -27,6 +27,7 @@ const rsgs = defineCollection({
     logo: z.string().nullable().default(null),
     // The only address the UI may link: null for dead, placeholder, compromised or unrelated-redirect sites.
     websiteLink: z.url().nullable().default(null),
+    siteChecked: z.string().nullable().default(null), // date the site was last checked
     firstRecognised: z.number().int().nullable().default(null),
   }),
 });
@@ -144,4 +145,20 @@ const tasks = defineCollection({
   }),
 });
 
-export const collections = { rsgs, events, people, committees, podcast, newsletters, pages, 'rsg-events': rsgEvents, tasks };
+const opportunities = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/opportunities' }),
+  schema: z.object({
+    type: z.enum(['position', 'internship', 'fellowship', 'call']),
+    title: z.string(),
+    host: z.string(),
+    region: z.string(),
+    description: z.string(),
+    deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(), // null = To be confirmed
+    // For RSG funding calls the deadline lives in src/data/facts.ts (index into funding.calls).
+    callIndex: z.number().int().nullable().default(null),
+    link: z.string().nullable(),
+    linkLabel: z.string().default('Details'),
+  }),
+});
+
+export const collections = { opportunities, rsgs, events, people, committees, podcast, newsletters, pages, 'rsg-events': rsgEvents, tasks };

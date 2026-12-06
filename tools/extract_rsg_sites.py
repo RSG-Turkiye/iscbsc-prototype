@@ -76,9 +76,11 @@ for slug, r in rec.items():
         'sources': [u for u in (r.get('sources') or []) if u.startswith('http')] if safe else [],
         'logo': logo,
         'websiteLink': link,
+        'siteChecked': r.get('fetchDate') if status not in ('skipped', 'no-website') else None,
     })
-    if slug == 'turkey':
+    if slug == 'turkey':  # own site: latest event on its calendar
         d['description'] = None
+        d['lastActivity'] = '2026-10-11'
     json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2); open(p, 'a').write('\n')
 
     # Events: only with a stated date; skip news/post dates, inferred years and anything from an unsafe site.

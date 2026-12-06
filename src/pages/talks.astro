@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getPodcast } from '../lib/data';
+const eps = await getPodcast();
+const items = [
+  { kind: 'Webinar', region: 'Global', title: 'ISCB SC Webinars', by: 'ISCB Student Council', note: 'The Student Council’s webinar recordings are on its YouTube channel. The old site links to the channel, not to single recordings.', href: 'https://www.youtube.com/@ISCBSCWebinars', label: 'Watch on YouTube' },
+  ...eps.map((p) => ({ kind: 'Podcast', region: 'Global', title: p.data.title ? `Episode ${p.data.episode}: ${p.data.title}` : `Episode ${p.data.episode}`, by: 'Bioinfo Bridges', note: '', href: p.data.spotify, label: 'Listen on Spotify' })),
+  ...eps.filter((p) => p.data.video).map((p) => ({ kind: 'Video', region: 'Global', title: `Episode ${p.data.episode}: video`, by: 'Bioinfo Bridges', note: '', href: p.data.video!, label: 'Watch the video' })),
+];
+const kinds = [...new Set(items.map((i) => i.kind))];
+const regions = [...new Set(items.map((i) => i.region))];
+---
+<Layout title="Talks archive">
+  <PageHeader title="Talks archive" lead="Webinars, podcast episodes and talks from the Student Council community, with a link to each recording." />
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <form id="filters" class="grid gap-4 sm:grid-cols-2 max-w-2xl" aria-label="Filter talks">
+      <label class="block text-sm font-medium">Kind<select data-f="kind" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3"><option value="">All</option>{kinds.map((k) => <option>{k}</option>)}</select></label>
+      <label class="block text-sm font-medium">Region<select data-f="region" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3"><option value="">All</option>{regions.map((k) => <option>{k}</option>)}</select></label>
+    </form>
+    <p class="mt-4 text-muted"><span id="count">{items.length}</span> recordings.</p>
+    <ul class="mt-2 border-t border-rule">
+      {items.map((i) => (
+        <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[8rem_1fr_auto] md:gap-8 md:items-baseline" data-item data-kind={i.kind} data-region={i.region}>
+          <span class="text-sm font-semibold text-brand-600">{i.kind}</span>
+          <span class="min-w-0"><span class="font-semibold">{i.title}</span><span class="block text-sm text-muted">{i.by}</span>{i.note && <span class="block text-sm text-muted mt-1">{i.note}</span>}</span>
+          <a class="link" href={i.href} rel="noopener">{i.label}</a>
+        </li>
+      ))}
+    </ul>
+    <p id="none" hidden class="mt-4 border-l-4 border-brand-400 pl-4 py-1">No recordings match these filters.</p>
+    <section class="mt-12 border-t border-rule pt-8 max-w-2xl">
+      <h2 class="text-xl font-bold">Talks by Regional Student Groups</h2>
+      <p class="mt-2 text-muted leading-relaxed">No RSG talk with a recording link was found on the groups' websites. When a group publishes a recording, add it here with a link and it will be filterable by region. Groups with regular talk series, such as a journal club, are listed on the <a class="link" href="/calendar/">calendar</a>.</p>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('filters');
+      f.addEventListener('change', function () {
+        var v = {}; f.querySelectorAll('select').forEach(function (s) { v[s.getAttribute('data-f')] = s.value; });
+        var n = 0;
+        document.querySelectorAll('[data-item]').forEach(function (li) {
+          var ok = (!v.kind || li.dataset.kind === v.kind) && (!v.region || li.dataset.region === v.region);
+          li.hidden = !ok; if (ok) n++;
+        });
+        document.getElementById('count').textContent = n; document.getElementById('none').hidden = n > 0;
+      });
+    })();
+  </script>
+</Layout>

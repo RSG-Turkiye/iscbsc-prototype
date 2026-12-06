@@ -45,6 +45,19 @@ Built to answer the eight concerns on the SC's "Concerns from RSG and SC Committ
 - Newsletter page with e-mail digest block; "Stay in the loop" on the home page
 - RSG map (static SVG, built with d3-geo and world-atlas, no client JS) and one page per RSG at `/rsgs/<slug>/`
 
+## Round 3 and 4 additions
+
+- Site search (`/search/`, Pagefind): `npm run build` runs `astro build` and then `pagefind --site dist`. Search works on a built site (`npm run preview`), not in `npm run dev`.
+- RSG website status board (`/rsgs/status/`), opportunity board (`/opportunities/`, collection `src/content/opportunities`), talks archive (`/talks/`), RSG resources, history and impact (inline SVG charts with table fallback), FAQ (every answer links to its source page), and a draft symposium organiser's guide.
+- Per-RSG research data (`description`, `founded`, `hosts`, `social`, `lastActivity`, `siteStatus`, `sources`, `logo`) from `tools/extract_rsg_sites.py`; 10 logos were downloaded and resized to 160 px, groups without a usable logo (SVG or white-on-transparent files were skipped) get an initials tile.
+
+### Rechecking RSG websites
+
+    node tools/check-rsg-sites.mjs                 # all groups, one request at a time
+    node tools/check-rsg-sites.mjs --only=iran,belgium
+
+For every site it records the HTTP status, the final URL after redirects, whether the redirect leaves the original domain (`redirects-to-other-domain`, which also flags harmless moves such as Belgium, so a person decides) and spam words (casino, betting, slot gacor and similar) in the title or body. It writes `tools/reports/rsg-site-check-<date>.json` (git-ignored) and prints a table. The Web Committee could run it monthly from a scheduled GitHub Action or a cron job on any machine with Node 22 or newer, then update `siteStatus` and `websiteLink` in the RSG files for anything flagged. Run it rarely: it makes about one request per group.
+
 ## Facts the SC needs to supply
 
 All live in `src/data/facts.ts` (null renders as a dashed "To be confirmed by the Executive Team" block):
@@ -53,6 +66,9 @@ All live in `src/data/facts.ts` (null renders as a dashed "To be confirmed by th
 - RSG funding: dates for each of the 3 calls (opens, closes, decision); reimbursement rules; participant-fee rules; largest grant; funding application form URL; fellowship call URL
 - Sponsorship: tier names, contributions and benefits (3 tiers); a dedicated sponsorship contact (falls back to et@iscbsc.org); brochure URL
 - Google Form URLs: add-an-event, e-mail digest sign-up, mentoring request, mentor offer; Slack invite link
+- Opportunity submission form URL; logo templates (rsg-logo.psd and .svg), slide and poster templates for `/rsgs/resources/`
+- Opportunity deadlines (the three RSG funding calls take theirs from the funding call dates above; internship and fellowship deadlines are null until set in `src/content/opportunities`)
+- Symposium organiser's guide: the Symposia Committee should adopt, change or replace the draft
 - Mentoring: pairing length and who confirms matches; `firstRecognised` year per RSG (optional field in each `src/content/rsgs/*.json`, not on the old site)
 - Task owners agree time estimates with volunteers; task list itself is editable in `src/content/tasks`
 - Start-up kit summary dates from 2015; confirm it is still current
