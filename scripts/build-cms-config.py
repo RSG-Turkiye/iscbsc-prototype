@@ -166,6 +166,8 @@ collections = [
 cfg = {
  'backend': {'name': 'github', 'repo': 'RSG-Turkiye/iscbsc-prototype', 'branch': 'main'},
  'publish_mode': 'editorial_workflow',
+ # Don't write empty optional fields ("facebook": "") into the data files.
+ 'output': {'omit_empty_optional_fields': True},
  'media_folder': 'public/images/uploads', 'public_folder': '/images/uploads',
  'site_url': 'http://localhost:4400', 'locale': 'en',
  'collections': collections,

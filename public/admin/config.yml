@@ -6,6 +6,8 @@ backend:
   repo: "RSG-Turkiye/iscbsc-prototype"
   branch: "main"
 publish_mode: "editorial_workflow"
+output:
+  omit_empty_optional_fields: true
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 site_url: "http://localhost:4400"
