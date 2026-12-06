@@ -14,5 +14,7 @@
   "sources": [],
   "logo": null,
   "websiteLink": null,
-  "siteChecked": null
+  "siteChecked": null,
+  "logoSource": null,
+  "logoOnDark": false
 }

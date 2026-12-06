@@ -19,7 +19,9 @@
     "http://rsg-uk.iscbsc.org/",
     "https://rsg-uk.iscbsc.org/wp-json/wp/v2/pages"
   ],
-  "logo": "/images/rsgs/united-kingdom.png",
+  "logo": "/images/rsgs/united-kingdom.jpg",
   "websiteLink": "http://rsg-uk.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-uk.iscbsc.org/wp-content/uploads/2024/12/rsg-uk-logo.png",
+  "logoOnDark": false
 }

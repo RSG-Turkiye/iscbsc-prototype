@@ -23,7 +23,9 @@
     "https://rsg-bangladesh.iscbsc.org/core-team-2026/",
     "https://rsg-bangladesh.iscbsc.org/core-team-2023/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/bangladesh.jpg",
   "websiteLink": "http://rsg-bangladesh.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-bangladesh.iscbsc.org/wp-content/themes/iscb-rsg-theme/assets/logo_iscb_rsg_bd.jpg",
+  "logoOnDark": false
 }

@@ -23,7 +23,9 @@
     "https://rsg-japan.iscbsc.org/ja/events/iscb-rsg-japan-has-been-officially-recognized-by-the-iscb-student-council/",
     "https://rsg-japan.iscbsc.org/ja/events/ismb2026-late-breaking-poster-abstracts-are-now-open/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/japan.svg",
   "websiteLink": "http://rsg-japan.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-japan.iscbsc.org/images/rsg-japan-logo.svg",
+  "logoOnDark": false
 }

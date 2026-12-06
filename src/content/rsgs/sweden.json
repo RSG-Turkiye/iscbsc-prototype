@@ -23,7 +23,9 @@
   "sources": [
     "https://rsg-sweden.iscbsc.org/"
   ],
-  "logo": "/images/rsgs/sweden.png",
+  "logo": "/images/rsgs/sweden.jpg",
   "websiteLink": "http://rsg-sweden.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-sweden.iscbsc.org/img/logo.png",
+  "logoOnDark": false
 }

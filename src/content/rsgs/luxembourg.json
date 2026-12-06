@@ -22,5 +22,7 @@
   ],
   "logo": "/images/rsgs/luxembourg.jpg",
   "websiteLink": "http://www.rsg-luxembourg.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-luxembourg.iscbsc.org/wp-content/uploads/2026/06/logo_official_large-scaled.jpg",
+  "logoOnDark": false
 }

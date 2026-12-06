@@ -24,7 +24,9 @@
     "https://rsg-argentina.netlify.app/conferences/sajib2026/",
     "https://rsg-argentina.netlify.app/post/talleres_2025/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/argentina.jpg",
   "websiteLink": "https://rsg-argentina.netlify.app/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-argentina.netlify.app/images/icon_huf032463fff475adba9792d5fffdb9f56_70115_192x192_fill_lanczos_center_2.png",
+  "logoOnDark": false
 }

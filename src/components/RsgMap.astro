@@ -41,7 +41,7 @@ const dotsFixed = withCountry.map((r) => {
 }).filter((d) => d.xy).sort((a, b) => Number(a.current) - Number(b.current));
 ---
 <figure class="m-0">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-title" class="w-full h-auto block rounded border border-rule bg-white">
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby="map-title" class="w-full h-auto block rounded border border-rule bg-white">
     <title id="map-title">World map with one dot per Regional Student Group</title>
     <g stroke="white" stroke-width="0.4">
       {shapes.map((s) => <path d={s.d} fill={s.now ? 'oklch(0.72 0.09 254)' : s.has ? 'oklch(0.84 0.05 254)' : 'oklch(0.925 0.012 254)'}><title>{s.name}</title></path>)}

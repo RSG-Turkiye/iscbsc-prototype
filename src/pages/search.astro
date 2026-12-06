@@ -15,7 +15,7 @@ import PageHeader from '../components/PageHeader.astro';
       if (!window.PagefindUI) { document.getElementById('search').innerHTML = '<p>Search is built together with the site. Run <code>npm run build</code> and preview the result to try it.</p>'; return; }
       new PagefindUI({ element: '#search', showSubResults: false, showImages: false, resetStyles: false, translations: { placeholder: 'Search, for example "symposium"' } });
       var q = new URLSearchParams(location.search).get('q');
-      var i = document.querySelector('#search input'); if (i) { if (q) { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); } i.focus(); }
+      var i = document.querySelector('#search input'); if (i) { if (q) { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); } i.focus(); i.setAttribute('aria-label', 'Search the site'); }
     });
   </script>
 </Layout>

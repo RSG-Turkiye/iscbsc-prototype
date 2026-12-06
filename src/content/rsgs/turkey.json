@@ -12,7 +12,9 @@
   "lastActivity": "2026-10-11",
   "siteStatus": "live",
   "sources": [],
-  "logo": null,
+  "logo": "/images/rsgs/turkey.png",
   "websiteLink": "https://rsg-turkiye.iscbsc.org/",
-  "siteChecked": null
+  "siteChecked": null,
+  "logoSource": "https://rsg-turkiye.iscbsc.org/ (own logo file)",
+  "logoOnDark": false
 }

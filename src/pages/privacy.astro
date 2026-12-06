@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Tbc from '../components/Tbc.astro';
+---
+<Layout title="Privacy">
+  <PageHeader title="Privacy" lead="What this website does with your data, in plain words." />
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <div class="prose-sc">
+      <h2>This website</h2>
+      <p>This website does not set cookies and does not use analytics or advertising trackers. We do not keep a record of who reads which page. The site's hosting provider may keep ordinary server logs (such as IP addresses) for security and operation.</p>
+      <p>The pages load the Inter typeface from Google Fonts, so your browser contacts Google's servers when a page opens. Search runs in your browser on files stored with the site; your search words are not sent anywhere.</p>
+      <h2>Links to other sites</h2>
+      <p>The site links to Regional Student Group websites, Spotify, YouTube, social networks and other sites. They have their own privacy rules.</p>
+      <h2>Forms and sign-ups</h2>
+      <p>Joining the Student Council, volunteering, applying for recognition, submitting events and subscribing to the email digest use Google Forms. Google runs the forms and the Student Council receives and processes what you send, to answer you and to run the activity you asked about. Write only what the form asks for.</p>
+      <div class="not-prose"><Tbc block what="who is responsible for the data collected through the forms, how long answers are kept, and who can see them" /></div>
+      <h2>Your rights</h2>
+      <p>You can ask us what we hold about you, ask us to correct it, ask us to delete it, ask us to stop using it, and take back any consent you gave. If you are not happy with an answer, you can complain to the data protection authority in your country.</p>
+      <p>To make a request, write to <a href="mailto:et@iscbsc.org?subject=Data%20request">et@iscbsc.org</a>. <Tbc what="the address for data requests" /></p>
+    </div>
+  </div>
+</Layout>

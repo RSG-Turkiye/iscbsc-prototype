@@ -25,6 +25,8 @@ const rsgs = defineCollection({
     siteStatus: z.enum(['live', 'redirects', 'dead', 'placeholder', 'compromised', 'no-website']).nullable().default(null),
     sources: z.array(z.url()).default([]),
     logo: z.string().nullable().default(null),
+    logoSource: z.string().nullable().default(null), // where the logo file came from
+    logoOnDark: z.boolean().default(false), // white-on-transparent: show on a navy tile
     // The only address the UI may link: null for dead, placeholder, compromised or unrelated-redirect sites.
     websiteLink: z.url().nullable().default(null),
     siteChecked: z.string().nullable().default(null), // date the site was last checked

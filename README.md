@@ -28,6 +28,8 @@ Derived by us, not on the source site: each RSG's country and region (and "Unite
 - Podcast and newsletter dates: the site's post dates are batch-import dates (episode 6 is a 2025 kick-off posted in 2026), so they are not used.
 - RSG websites (research pass of 6 Dec 2026, `tools/extract_rsg_sites.py`): dead, placeholder and compromised sites are never linked and show "Website unavailable" (five dead domains, two placeholder pages, one site filled with injected spam). RSG-Denmark's listed domain now redirects to an unrelated online-casino affiliate page, so it is not linked either. Legitimate redirects link the final address: Australia (combine.org.au), Belgium (rsg-belgium.org), France (jebif.fr), Iran (rsgiran.com), Colombia (GitHub Pages), Nigeria (Google Sites) and Brazil (Google Sites). Morocco's listed "website" was an X profile; it is shown as a social link.
 - RSG events from group sites are added to the calendar only when the page states a date (month-only dates shown as a month). News-post dates, inferred years and events on unsafe sites were left out. "Active" in the directory means dated activity within 12 months of the build date.
+- Broken links from the old site: the Anna Tramontano Fellowship Fund link (404) now points to ISCB's current page, https://www.iscb.org/membership-details/support-iscb/anna-tramontano-fellowship-fund (internship text and Funding page); the malformed `http://https://www.hitseq.org/` in podcast episode 1 is `https://www.hitseq.org/`; the two `bioinformatics.ca/hub/...` links in episode 10 (404) are removed and the text says "page no longer online"; the dead `cabana.online` link in episode 4 is removed ("website no longer online"); `scs2023.iscbsc.org` (HTTP 500) is no longer linked and the SCS 2023 page says the site is no longer online. The PLOS article link on the internship page resolves with its full address, so it is unchanged.
+- Logos: `tools/hunt_logos.py` takes each group's logo from its own live website (header image, apple-touch-icon, og:image, icon) and records where in `logoSource`; RSG-Türkiye uses its own file. Generic ISCB or society logos, photos, stock icons and the WordPress logo were rejected by hand. Compromised or unrelated sites were never used. 24 of 39 groups have a logo; the other 15 (dead, placeholder, no website, or no usable image) show an initials tile.
 - Post-event "upcoming" labels: the site still lists the four 2026 symposia as upcoming; all have passed, so the prototype shows an empty state plus the most recent editions.
 
 ## Known gaps (null in data)
@@ -72,6 +74,11 @@ All live in `src/data/facts.ts` (null renders as a dashed "To be confirmed by th
 - Mentoring: pairing length and who confirms matches; `firstRecognised` year per RSG (optional field in each `src/content/rsgs/*.json`, not on the old site)
 - Task owners agree time estimates with volunteers; task list itself is editable in `src/content/tasks`
 - Start-up kit summary dates from 2015; confirm it is still current
+
+## For the SC
+
+- The RSG recognition application form (https://docs.google.com/forms/d/e/1FAIpQLSf_JHv7cVUVfxUfJGtMVQ_R6GYSf0BBXPU_57Qu3nGLoFLAUQ/viewform), linked from the RSGs page, Start an RSG page and the RSG programme text, answers HTTP 401 for visitors who are not signed in to Google. Check its sharing settings ("anyone with the link").
+- The site needs a public address for its RSS and calendar feeds: set `SITE_URL` when building.
 
 ## Next steps
 

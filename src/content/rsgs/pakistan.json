@@ -23,7 +23,9 @@
     "https://rsg-pakistan.iscbsc.org/about/",
     "https://rsg-pakistan.iscbsc.org/events/?ical=1"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/pakistan.jpg",
   "websiteLink": "http://rsg-pakistan.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-pakistan.iscbsc.org/wp-content/uploads/2026/04/RSG-Pakistan-Logo.png",
+  "logoOnDark": false
 }

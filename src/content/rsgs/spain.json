@@ -31,7 +31,9 @@
     "https://www.rsg-spain.iscbsc.org/quienes-somos/",
     "https://www.rsg-spain.iscbsc.org/eventos/?ical=1"
   ],
-  "logo": "/images/rsgs/spain.jpg",
+  "logo": "/images/rsgs/spain.svg",
   "websiteLink": "http://www.rsg-spain.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://www.rsg-spain.iscbsc.org/wp-content/uploads/2023/04/RSGSpainMargin-1.svg",
+  "logoOnDark": false
 }

@@ -85,8 +85,18 @@ EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]')
 INVIS = re.compile('[\u2060\u200b\u200c\u200d\ufeff]')
 
 
+LINK_FIXES = [  # broken links on the old site, fixed or dropped (see README)
+    (r'https://www\.iscb\.org/tramontano-fellowship-fund', 'https://www.iscb.org/membership-details/support-iscb/anna-tramontano-fellowship-fund'),
+    (r'http://https://', 'https://'),
+    (r':<https://bioinformatics\.ca/hub/(?:cbhc|about)/>', ' (page no longer online)'),
+    (r':<https://www\.cabana\.online>', ' (website no longer online)'),
+]
+
+
 def clean(txt):
     txt = INVIS.sub('', txt)
+    for a, b in LINK_FIXES:
+        txt = re.sub(a, b, txt)
     txt = re.sub(r'\[(https?://[^\]\s]+)\]\(\1/?\)', r'<\1>', txt)
     return txt.strip()
 
@@ -269,7 +279,7 @@ for i, (cid, name, desc, contact, chair, chair_open, slots, members, note) in en
 # ---------- events ----------
 EV = [  # slug, post, series, year, edition, date, dateNote, venue, city_country, format, hero(file,kind), website, contact
     ('scs-2023', 'scs', 'SCS', 2023, None, '2023-07-23', None, None, 'Lyon, France', 'Hybrid',
-     ('2023_04_saba-DRe_tIr5riw-unsplash-scaled.jpg', 'jpg'), 'https://www.scs2023.iscbsc.org/', None),
+     ('2023_04_saba-DRe_tIr5riw-unsplash-scaled.jpg', 'jpg'), None, None),  # scs2023.iscbsc.org returns HTTP 500 (README)
     ('scs-2024', 'scs2024', 'SCS', 2024, None, None, None, None, None, None, None, 'https://www.iscb.org/scs2024/home', 'iscb.scs@gmail.com'),
     ('scs-2025', 'scs2025', 'SCS', 2025, '21st', '2025-07-20', None, None, 'Liverpool, UK', None,
      ('2025_02_scs-2025-banner.png', 'jpg'), 'https://www.iscb.org/ismbeccb2025/home', None),
@@ -304,6 +314,8 @@ for slug, post, series, year, ed, date, dnote, venue, place, fmt, hero, web, con
         'venue': venue, 'place': place, 'format': fmt, 'hero': heroimg, 'website': web, 'contact': contact,
         'sourcePost': posts[post]['link'],
     }
+    if slug == 'scs-2023':
+        body += "\nThe symposium's own website (scs2023.iscbsc.org) is no longer online.\n"
     lines = ['---'] + [f'{k}: {json.dumps(v, ensure_ascii=False)}' for k, v in fm.items()] + ['---', '', body]
     write(f'{C}/events/{slug}.md', '\n'.join(lines))
 print('events', len(EV))

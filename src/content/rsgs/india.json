@@ -28,7 +28,9 @@
     "https://rsg-india.iscbsc.org/events-2/",
     "https://rsg-india.iscbsc.org/events/"
   ],
-  "logo": "/images/rsgs/india.png",
+  "logo": "/images/rsgs/india.jpg",
   "websiteLink": "http://rsg-india.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-india.iscbsc.org/wp-content/uploads/2021/02/RSG-India-Logo-295x300.png",
+  "logoOnDark": false
 }

@@ -21,5 +21,7 @@
   ],
   "logo": "/images/rsgs/uruguay.jpg",
   "websiteLink": "https://rsg-uruguay.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-uruguay.iscbsc.org/wp-content/uploads/2023/07/RSG-Uruguay_logo_small.jpg",
+  "logoOnDark": false
 }

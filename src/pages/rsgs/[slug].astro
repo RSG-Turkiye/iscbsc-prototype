@@ -18,12 +18,20 @@ const mine = items.filter((i) => i.rsgId === rsg.id).sort((a, b) => b.start.loca
 const next = mine.filter((i) => upcoming.includes(i)).reverse();
 const past = mine.filter((i) => !upcoming.includes(i));
 const status = d.latestRecognised === currentYear ? `Recognised for ${currentYear}` : d.latestRecognised ? `Latest recognition on record: ${d.latestRecognised}` : 'Recognised in the past';
+const sameRegion = (await getCollection('rsgs')).filter((r) => r.data.region === d.region && r.id !== rsg.id).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const REASON: Record<string, string> = {
+  dead: "The website listed for this group could not be reached when it was checked on 6 December 2026, so it is not linked.",
+  placeholder: "The listed website showed only a placeholder page when it was checked on 6 December 2026, so it is not linked.",
+  compromised: "The listed website had been taken over by unrelated content when it was checked on 6 December 2026, so it is not linked.",
+  'no-website': 'No website is listed for this group.',
+};
+const reason = d.siteStatus === 'redirects' && !d.websiteLink ? 'The listed address now leads to an unrelated site, so it is not linked.' : d.siteStatus ? REASON[d.siteStatus] : null;
 const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 <Layout title={d.name} description={`${d.name}, a Regional Student Group of the ISCB Student Council.`}>
   <PageHeader title={d.name} lead={[d.country, d.region].filter(Boolean).join(', ')}>
     {d.logo
-      ? <img src={d.logo} alt={`${d.name} logo`} width="64" height="64" class="mt-4 size-16 object-contain rounded bg-white p-1" />
+      ? <img src={d.logo} alt={`${d.name} logo`} width="64" height="64" class:list={['mt-4 size-16 object-contain rounded p-1', d.logoOnDark ? 'bg-brand-900 border border-brand-400' : 'bg-white']} />
       : <span aria-hidden="true" class="mt-4 size-16 rounded bg-brand-600 text-white text-xl font-bold grid place-items-center">{initials(d.name)}</span>}
   </PageHeader>
   <SubNav items={RSG_SECTION} />
@@ -37,6 +45,12 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/,
             <div class="mt-4"><h3 class="font-semibold">Hosts and partners named on its site</h3>
               <ul class="mt-1 list-disc pl-5 text-muted">{d.hosts.map((h) => <li>{h}</li>)}</ul></div>
           )}
+        </section>
+      )}
+      {reason && !d.websiteLink && (
+        <section class="mb-10 border-l-4 border-brand-400 pl-4 py-1 max-w-2xl">
+          <h2 class="font-semibold">Website status</h2>
+          <p class="mt-1 text-muted">{reason}</p>
         </section>
       )}
       <h2 class="text-2xl font-bold">Events</h2>
@@ -89,6 +103,17 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/,
           <p class="mt-2 text-muted">From the group's website, checked 6 Dec 2026.</p>
           <ul class="mt-1 space-y-1">{d.sources.map((u) => <li><a class="link" href={u} rel="noopener">{host(u)}</a></li>)}</ul>
         </details>
+      )}
+      <section class="mt-6 border-t border-rule pt-5">
+        <h2 class="font-bold">Is this your group?</h2>
+        <p class="mt-1 text-sm text-muted">Help us keep this page up to date: send a website, logo, description or event.</p>
+        <a class="link text-sm" href={`mailto:rsg@iscbsc.org?subject=${encodeURIComponent('Update the page for ' + d.name)}`}>Write to rsg@iscbsc.org</a>
+      </section>
+      {sameRegion.length > 0 && (
+        <section class="mt-6 border-t border-rule pt-5">
+          <h2 class="font-bold">Other groups in {d.region}</h2>
+          <ul class="mt-2 text-sm flex flex-wrap gap-x-4 gap-y-1">{sameRegion.map((r) => <li><a class="link" href={`/rsgs/${r.id}/`}>{r.data.name}</a></li>)}</ul>
+        </section>
       )}
       <p class="mt-5"><a class="link" href="/rsgs/">All Regional Student Groups</a></p>
     </aside>

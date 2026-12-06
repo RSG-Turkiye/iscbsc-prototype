@@ -29,7 +29,9 @@
     "https://www.combine.org.au/news/",
     "https://www.combine.org.au/about-us/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/australia.jpg",
   "websiteLink": "https://www.combine.org.au/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://www.combine.org.au/wp-content/uploads/2021/03/cropped-logo-180x180.png",
+  "logoOnDark": false
 }

@@ -19,7 +19,7 @@ Established in 2009, the Internship Program aims to address the disparity in res
 
 Since its inception, the program has successfully placed students from developing countries, including India, Brazil and Kenya, in prestigious research labs across developed countries in Europe and Australia. For an overview of our internship program, have a look at the [publication](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005802) summarising the program work and its impact (DOI:10.1371/journal.pcbi.1005802).
 
-ISCB supports the internship program through the [Anna Tramontano Fellowship Fund](https://www.iscb.org/tramontano-fellowship-fund) (visit the page to learn more about how to contribute to this).
+ISCB supports the internship program through the [Anna Tramontano Fellowship Fund](https://www.iscb.org/membership-details/support-iscb/anna-tramontano-fellowship-fund) (visit the page to learn more about how to contribute to this).
 
 ## Who benefits from the Program?
 

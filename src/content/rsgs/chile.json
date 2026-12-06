@@ -25,7 +25,9 @@
     "https://rsg-chile.iscbsc.org/",
     "https://rsg-chile.iscbsc.org/noticias/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/chile.jpg",
   "websiteLink": "http://rsg-chile.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-chile.iscbsc.org/wp-content/uploads/2024/07/cropped-descarga-e1719963117565.png",
+  "logoOnDark": false
 }

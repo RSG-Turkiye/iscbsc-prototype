@@ -22,7 +22,9 @@
     "https://rsgiran.com/event/39th_journal_club/",
     "https://rsgiran.com/event/38th_journal_club/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/iran.png",
   "websiteLink": "https://rsgiran.com/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsgiran.com/wp-content/uploads/2023/12/RSGtemplatewoshadow-300x300.png",
+  "logoOnDark": false
 }

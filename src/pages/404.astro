@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+const links = [['Regional Student Groups', '/rsgs/'], ['Symposia', '/events/'], ['Shared calendar', '/calendar/'], ['Funding', '/funding/'], ['Volunteer board', '/volunteer/'], ['FAQ', '/faq/'], ['Contact', '/contact/'], ['Home', '/']];
+---
+<Layout title="Page not found">
+  <PageHeader title="Page not found" lead="The page you asked for is not here. It may have moved when the site was rebuilt." />
+  <div class="mx-auto max-w-3xl px-4 py-10">
+    <form action="/search/" method="get" role="search" class="flex gap-3">
+      <label for="q" class="sr-only">Search the site</label>
+      <input id="q" name="q" type="search" placeholder="Search the site" class="flex-1 min-h-11 rounded border border-rule bg-white px-3" />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <h2 class="text-xl font-bold mt-10">Good places to start</h2>
+    <ul class="mt-3 grid sm:grid-cols-2 gap-x-8">
+      {links.map(([l, h]) => <li class="border-b border-rule"><a class="link block py-3" href={h}>{l}</a></li>)}
+    </ul>
+  </div>
+</Layout>

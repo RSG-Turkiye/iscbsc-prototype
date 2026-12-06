@@ -22,7 +22,9 @@
     "https://rsg-korea.iscbsc.org/event/iscb-sc-x-embl-ebi-edusearch-series-with-pdbe-kb-episode-1/",
     "https://rsg-korea.iscbsc.org/members/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/korea.png",
   "websiteLink": "http://rsg-korea.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-korea.iscbsc.org/wp-content/uploads/2025/05/cropped-Screenshot_2025-04-24_204003-removebg-preview.png",
+  "logoOnDark": false
 }

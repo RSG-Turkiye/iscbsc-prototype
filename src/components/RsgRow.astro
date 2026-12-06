@@ -7,7 +7,7 @@ const d = rsg.data;
 ---
 <li class="grid grid-cols-[2rem_1fr_auto] gap-x-3 gap-y-0.5 py-3 border-b border-rule md:grid-cols-[2rem_2fr_1.1fr_1.3fr_auto] md:items-center md:gap-x-6">
   {d.logo
-    ? <img src={d.logo} alt="" width="28" height="28" loading="lazy" class="size-7 object-contain row-span-2 md:row-span-1" />
+    ? <img src={d.logo} alt="" width="28" height="28" loading="lazy" class:list={['size-7 object-contain row-span-2 md:row-span-1 rounded-sm', d.logoOnDark && 'bg-brand-800 p-0.5']} />
     : <span aria-hidden="true" class="size-7 rounded bg-brand-100 text-brand-600 text-xs font-bold grid place-items-center row-span-2 md:row-span-1">{initials(d.name)}</span>}
   <span class="min-w-0">
     {d.websiteLink

@@ -19,7 +19,9 @@
     "https://rsg-iraq.iscbsc.org/archive/",
     "https://rsg-iraq.iscbsc.org/rsg-iraq-membership/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/iraq.jpg",
   "websiteLink": "http://rsg-iraq.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-iraq.iscbsc.org/wp-content/uploads/2024/10/Iraq-3.png",
+  "logoOnDark": false
 }

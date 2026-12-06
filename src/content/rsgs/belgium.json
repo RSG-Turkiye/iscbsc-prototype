@@ -26,7 +26,9 @@
     "https://rsg-belgium.org/news/2026-11-25-beerformatics-leuven-speakers",
     "https://rsg-belgium.org/news/2026-05-15-sixth-beerformatics-speaker"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/belgium.svg",
   "websiteLink": "https://rsg-belgium.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-belgium.org/images/logo/rsgBe.svg",
+  "logoOnDark": false
 }

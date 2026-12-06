@@ -25,7 +25,9 @@
     "https://sites.google.com/view/rsg-brazil/projects/brscs/9-br-scs-2025",
     "https://sites.google.com/view/rsg-brazil/projects/brscs/8-br-scs-2024/imagens-do-evento"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/brazil.png",
   "websiteLink": "https://sites.google.com/view/rsg-brazil",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://sites.google.com/sitesv-images-rt/APXyLQf20rvV6GRHqWKCKu7WdaocsWs3cQTwhn7hzSo-Cq4mh7OfS6ypj7KF4v0jiKaGF9Rz80W2rMxADFxPC4JwYtsplAw-bkavEbI9Y2cjxsknCEc7BycrMX75ARjvpSVw7fdDoaBVgPMtjCXDopn-G_7rTsKItWP_GSc-KgM4qBXeFXyzr5WNr888Igu9TuI=w16383",
+  "logoOnDark": false
 }

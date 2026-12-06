@@ -25,7 +25,9 @@
     "https://rsg-ecuador.iscbsc.org/workshops/",
     "https://rsg-ecuador.iscbsc.org/blog/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/ecuador.jpg",
   "websiteLink": "https://rsg-ecuador.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-ecuador.iscbsc.org/wp-content/uploads/2020/12/cropped-flag-180x180.png",
+  "logoOnDark": false
 }

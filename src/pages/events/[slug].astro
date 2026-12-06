@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 const { event } = Astro.props;
 const d = event.data;
 const { Content } = await render(event);
+const others = (await getCollection('events')).filter((e) => e.data.series === d.series && e.id !== event.id).sort((a, b) => b.data.year - a.data.year);
 const rows = [
   ['Date', dateLabel(event)],
   ['Place', d.place],
@@ -26,6 +27,16 @@ const rows = [
     <article>
       {d.hero && <img src={d.hero} alt={`${d.title} banner`} class="w-full rounded border border-rule" loading="eager" />}
       <div class="prose-sc mt-6"><Content /></div>
+      <section class="mt-10 border-t border-rule pt-6">
+        <h2 class="text-xl font-bold">About the {d.series} series</h2>
+        <p class="mt-2 max-w-2xl text-muted leading-relaxed">{SERIES[d.series].name}. {SERIES[d.series].blurb}</p>
+        {others.length > 0 && (
+          <>
+            <h3 class="mt-5 font-semibold">Other editions</h3>
+            <ul class="mt-1 flex flex-wrap gap-x-5 gap-y-1">{others.map((o) => <li><a class="link" href={`/events/${o.id}/`}>{o.data.title}</a></li>)}</ul>
+          </>
+        )}
+      </section>
       <p class="mt-8 text-sm text-muted">Text from the original page: <a class="link" href={d.sourcePost} rel="noopener">{d.sourcePost}</a>. Programme, speakers and registration details are on the original page.</p>
     </article>
     <aside class="lg:border-l lg:border-rule lg:pl-8">

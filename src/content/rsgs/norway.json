@@ -26,5 +26,7 @@
   ],
   "logo": "/images/rsgs/norway.jpg",
   "websiteLink": "https://rsg-norway.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-norway.iscbsc.org/img/logo.jpg",
+  "logoOnDark": false
 }

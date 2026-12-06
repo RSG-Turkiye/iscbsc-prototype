@@ -2,12 +2,12 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Event = CollectionEntry<'events'>;
 
-export const SERIES: Record<string, { name: string; short: string }> = {
-  SCS: { name: 'Student Council Symposium', short: 'SCS' },
-  ESCS: { name: 'European Student Council Symposium', short: 'ESCS' },
-  ASCS: { name: 'Asian Student Council Symposium', short: 'ASCS' },
-  AfSCS: { name: 'African Student Council Symposium', short: 'AfSCS' },
-  'LA-SCS': { name: 'Latin American Student Council Symposium', short: 'LA-SCS' },
+export const SERIES: Record<string, { name: string; short: string; blurb: string }> = {
+  SCS: { name: 'Student Council Symposium', short: 'SCS', blurb: 'An annual symposium organised by the ISCB Student Council, held alongside major conferences such as ISMB and ISMB/ECCB.' },
+  ESCS: { name: 'European Student Council Symposium', short: 'ESCS', blurb: 'A regional symposium for students and early-career researchers in Europe. It precedes ECCB.' },
+  ASCS: { name: 'Asian Student Council Symposium', short: 'ASCS', blurb: 'A regional event for the Asian computational biology community.' },
+  AfSCS: { name: 'African Student Council Symposium', short: 'AfSCS', blurb: 'A symposium dedicated to students and researchers in Africa.' },
+  'LA-SCS': { name: 'Latin American Student Council Symposium', short: 'LA-SCS', blurb: 'A regional event for the Latin American computational biology community.' },
 };
 
 /** Build date. Upcoming/past is derived from it; nothing is hand-labelled. */
@@ -110,6 +110,7 @@ export const NAV: NavItem[] = [
   ] },
   { label: 'Internships', href: '/internships/' },
   { label: 'News', href: '/newsletter/', children: [
+    { label: 'Latest news', href: '/news/' },
     { label: 'Newsletter and digest', href: '/newsletter/' },
     { label: 'Podcast', href: '/podcast/' },
     { label: 'Talks archive', href: '/talks/' },

@@ -22,5 +22,7 @@
   ],
   "logo": "/images/rsgs/mexico.jpg",
   "websiteLink": "http://rsg-mexico.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-mexico.iscbsc.org/wp-content/uploads/2024/01/cropped-LogoRSG-MX.jpg",
+  "logoOnDark": false
 }

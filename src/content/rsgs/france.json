@@ -25,7 +25,9 @@
     "https://jebif.fr/article/workshop_jebifjobim_2026/",
     "https://jebif.fr/vulgarisation/activites_periscolaires/"
   ],
-  "logo": "/images/rsgs/france.png",
+  "logo": null,
   "websiteLink": "https://jebif.fr/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": null,
+  "logoOnDark": false
 }

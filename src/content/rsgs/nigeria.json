@@ -21,7 +21,9 @@
     "https://sites.google.com/view/rsg-nigeria-iscbsc/about",
     "https://luma.com/user/iscb_sc_rsg_ng"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/nigeria.jpg",
   "websiteLink": "https://sites.google.com/view/rsg-nigeria-iscbsc",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://sites.google.com/sitesv-images-rt/APXyLQfhOjk9fSfmo3xzt0Vt7_qdWYBdQchaqJBqfWQVVrVpXMh9ld-XMxoCtjDBWy2hsFVU7VXoYGYaQmbNE4EUbTvP8C2xn5iTMwzOnNSDP34WbDBxTE_837cqBlN55zo7UsYzQeRS6A-LFXSmJEcZwhQw0t1973cAa4WdoJInVett5B6qb1cDeH28wLOJ=w16383",
+  "logoOnDark": false
 }

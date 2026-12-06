@@ -19,7 +19,9 @@
     "http://rsg-northafrica.iscbsc.org/",
     "https://rsg-northafrica.iscbsc.org/2022/04/27/elect-board-members/"
   ],
-  "logo": null,
+  "logo": "/images/rsgs/northern-africa.jpg",
   "websiteLink": "http://rsg-northafrica.iscbsc.org/",
-  "siteChecked": "2026-12-06"
+  "siteChecked": "2026-12-06",
+  "logoSource": "https://rsg-northafrica.iscbsc.org/wp-content/uploads/2022/04/cropped-Northern-Africa-180x180.png",
+  "logoOnDark": false
 }
