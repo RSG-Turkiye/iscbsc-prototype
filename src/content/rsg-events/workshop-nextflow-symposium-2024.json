@@ -1,0 +1,21 @@
+{
+  "title": "Nextflow & nf-core Workshop (11th Symposium)",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2024-11-15",
+  "end": null,
+  "when": "15 November 2024",
+  "location": "Mehmet Akif Ersoy Culture and Art Center, Pendik, Istanbul",
+  "description": "A hands-on session at the 11th Student Symposium with Dr. Kübra Narcı on building reproducible pipelines with Nextflow and nf-core.",
+  "links": [
+    {
+      "label": "Recording",
+      "url": "https://www.youtube.com/watch?v=rj6gTkhWDj0"
+    },
+    {
+      "label": "Symposium programme",
+      "url": "https://symposium.rsg-turkiye.iscbsc.org/editions/2024/"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

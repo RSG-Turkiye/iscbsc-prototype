@@ -1,0 +1,17 @@
+{
+  "title": "Command Line Tools Workshop (8th Symposium)",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2021-09-12",
+  "end": "2021-09-13",
+  "when": "12 – 13 September 2021",
+  "location": "Online",
+  "description": "Linux for computational biology: the command line, sed, awk and grep, and git, then practicals on de novo genome assembly and the first steps of RNA-seq analysis.",
+  "links": [
+    {
+      "label": "Workshop materials",
+      "url": "https://github.com/RSG-Turkiye/Workshop2021"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

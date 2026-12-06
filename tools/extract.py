@@ -388,4 +388,8 @@ page_md('rsg-programmes', {
     'applyForm': 'https://docs.google.com/forms/d/e/1FAIpQLSf_JHv7cVUVfxUfJGtMVQ_R6GYSf0BBXPU_57Qu3nGLoFLAUQ/viewform?usp=dialog',
     'stale': 'Left out on purpose: "26 RSGs", "more than 1500 members", "11 proposals ... first call of 2016", the Spotlight RSGs paragraph ("Spotlight RSGs of the year 2015") and the Community Board link.',
 }, RSG_TEXT)
+# Group photos from the SC's own symposium pages (home page and section headers)
+img('2025_04_IMG_20230723_175158-scaled.jpg', 'photo-scs-2023', 1400, 'jpg')
+img('2025_08_ASCS2024_1-scaled.jpg', 'photo-ascs-2024', 1400, 'jpg')
+img('2026_07_IMG_7621-scaled.jpg', 'photo-ascs-2025', 1400, 'jpg')
 print('used images', len(used))

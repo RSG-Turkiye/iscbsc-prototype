@@ -15,6 +15,8 @@ const rsgs = defineCollection({
     contact: z.email().nullable(),
     // Year of the latest recognition table the RSG appears in; null = "recognised in the past".
     latestRecognised: z.number().int().nullable(),
+    // Not on the source site; the RSG Committee can fill it in per file.
+    firstRecognised: z.number().int().nullable().default(null),
   }),
 });
 
@@ -101,4 +103,33 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { rsgs, events, people, committees, podcast, newsletters, pages };
+const rsgEvents = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/rsg-events' }),
+  schema: z.object({
+    title: z.string(),
+    rsg: z.string(), // rsgs id, e.g. "turkey"
+    type: z.enum(['symposium', 'workshop', 'hackathon', 'meetup', 'webinar', 'other']),
+    start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+    when: z.string(),
+    location: z.string(),
+    description: z.string(),
+    links: z.array(z.object({ label: z.string(), url: z.url() })),
+    source: z.string(),
+  }),
+});
+
+const tasks = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/tasks' }),
+  schema: z.object({
+    committee: z.string(),
+    title: z.string(),
+    what: z.string(),
+    skills: z.string(),
+    effort: z.enum(['One-off', 'Recurring', 'Ongoing']),
+    gap: z.string(), // the visible gap in the site data this task comes from
+    order: z.number().int(),
+  }),
+});
+
+export const collections = { rsgs, events, people, committees, podcast, newsletters, pages, 'rsg-events': rsgEvents, tasks };

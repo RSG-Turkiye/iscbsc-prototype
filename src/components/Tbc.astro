@@ -1,0 +1,7 @@
+---
+interface Props { what?: string; block?: boolean }
+const { what, block = false } = Astro.props;
+---
+{block
+  ? <div class="tbc-block"><p class="font-semibold text-brand-800">To be confirmed by the Executive Team</p>{what && <p class="mt-1 text-sm">{what}</p>}<slot /></div>
+  : <span class="tbc">To be confirmed by the Executive Team{what ? `: ${what}` : ''}</span>}

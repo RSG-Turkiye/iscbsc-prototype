@@ -1,0 +1,21 @@
+{
+  "title": "Single-cell RNA-seq Hackathon with RSG-Australia (COMBINE)",
+  "rsg": "turkey",
+  "type": "hackathon",
+  "start": "2024-09-23",
+  "end": "2024-09-25",
+  "when": "23 – 25 September 2024",
+  "location": "Hybrid and online",
+  "description": "A joint event with RSG-Australia (COMBINE): a Seurat workshop day, an online hackathon day, and a joint presentation and awards session.",
+  "links": [
+    {
+      "label": "Seurat workshop recording",
+      "url": "https://www.youtube.com/watch?v=Q3HJGraN7D8"
+    },
+    {
+      "label": "Workshop materials",
+      "url": "https://github.com/RSG-Turkiye/RSG-Single-Cell-Workshop2024"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Workshops of the 12th Symposium (HIBIT 2025)",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2025-10-30",
+  "end": null,
+  "when": "30 October 2025",
+  "location": "Istanbul Medipol University, Istanbul",
+  "description": "The workshop day of the 12th Student Symposium, held with HIBIT 2025: transcriptome analysis with Selcen Arı Yuka, and variant filtering with GenNext with Özkan Özdemir.",
+  "links": [
+    {
+      "label": "Symposium programme",
+      "url": "https://symposium.rsg-turkiye.iscbsc.org/editions/2025/"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Reproducibility in Bioinformatics Analyses: Nextflow and nf-core",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2024-03-16",
+  "end": null,
+  "when": "16 March 2024",
+  "location": "Online",
+  "description": "A hands-on workshop with Dr. Kübra Narcı on standardising bioinformatics workflows: community best practices, containerised environments with Docker and Singularity, and running pipelines in the cloud.",
+  "links": [
+    {
+      "label": "Recording",
+      "url": "https://www.youtube.com/watch?v=AqNmIkoQrNo"
+    },
+    {
+      "label": "Seqera blog: Nextflow in Türkiye",
+      "url": "https://seqera.io/blog/bioinformatics-growth-in-turkiye/"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

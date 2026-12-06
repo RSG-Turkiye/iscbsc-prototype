@@ -1,0 +1,17 @@
+{
+  "title": "R, Machine Learning and ggplot2 (7th Symposium workshops)",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2020-10-24",
+  "end": "2020-10-25",
+  "when": "24 – 25 October 2020",
+  "location": "Online",
+  "description": "The workshop sessions of the 7th Student Symposium: an introduction to R programming, machine learning in R, and data visualisation with ggplot2.",
+  "links": [
+    {
+      "label": "Workshop materials",
+      "url": "https://github.com/RSG-Turkiye/Workshop2020"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

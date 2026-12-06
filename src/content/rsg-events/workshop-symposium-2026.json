@@ -1,0 +1,17 @@
+{
+  "title": "Hands-on Workshop: Tumour Immune Transcriptomics with TCGEx",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2026-10-11",
+  "end": null,
+  "when": "11 October 2026, 13:00–15:45",
+  "location": "METU Biological Sciences Building, Room Z7, Ankara",
+  "description": "Workshop on the second day of the 13th RSG-Türkiye Student Symposium, led by Asst. Prof. Atakan Ekiz in two sessions (13:00–14:15 and 14:30–15:45): tumour immune transcriptomics analysis with TCGEx.",
+  "links": [
+    {
+      "label": "Symposium schedule",
+      "url": "https://symposium.rsg-turkiye.iscbsc.org/schedule/"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Tbc from '../components/Tbc.astro';
+import { getCalendar, fmtRange, monthKey } from '../lib/calendar';
+import { facts } from '../data/facts';
+const { items, upcoming, past, undated } = await getCalendar();
+const regions = [...new Set(items.map((i) => i.region))].sort();
+const rsgNames = [...new Set(items.filter((i) => i.rsgId).map((i) => i.group))].sort();
+const seriesNames = [...new Set(items.filter((i) => i.kind === 'Symposium').map((i) => i.group))];
+const byMonth = (list: typeof items) => {
+  const m = new Map<string, typeof items>();
+  for (const i of list) { const k = monthKey(i.start); m.set(k, [...(m.get(k) ?? []), i]); }
+  return [...m.entries()];
+};
+---
+<Layout title="Shared calendar">
+  <PageHeader title="Shared calendar" lead="Student Council symposia and events run by Regional Student Groups, in one place.">
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/calendar.ics" class="btn btn-light">Subscribe (iCalendar feed)</a>
+      <a href="#add" class="btn border-[1.5px] border-brand-200 text-white hover:bg-brand-900">Add your RSG event</a>
+    </div>
+  </PageHeader>
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <form id="filters" class="grid gap-4 sm:grid-cols-3" aria-label="Filter the calendar">
+      <label class="block text-sm font-medium">Type or series
+        <select data-f="group" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3">
+          <option value="">All</option>
+          <optgroup label="Symposium series">{seriesNames.map((g) => <option value={g}>{g}</option>)}</optgroup>
+          <optgroup label="Regional Student Group">{rsgNames.map((g) => <option value={g}>{g}</option>)}</optgroup>
+        </select>
+      </label>
+      <label class="block text-sm font-medium">Region
+        <select data-f="region" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3">
+          <option value="">All</option>{regions.map((g) => <option value={g}>{g}</option>)}
+        </select>
+      </label>
+      <label class="block text-sm font-medium">Kind
+        <select data-f="kind" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3">
+          <option value="">All</option><option>Symposium</option><option>RSG event</option>
+        </select>
+      </label>
+    </form>
+
+    <h2 class="text-2xl font-bold mt-10">Upcoming</h2>
+    {upcoming.length === 0
+      ? <p class="mt-3 border-l-4 border-brand-400 pl-4 py-1 max-w-2xl">Nothing is scheduled yet. Symposium dates and RSG events appear here as soon as they are added.</p>
+      : byMonth(upcoming.slice().sort((a, b) => a.start.localeCompare(b.start))).map(([m, list]) => (
+        <section class="mt-6" data-month><h3 class="font-bold border-b-2 border-brand-500 pb-1">{m}</h3>
+          <ul>{list.map((i) => (
+            <li class="py-3 border-b border-rule grid gap-1 md:grid-cols-[13rem_1fr_9rem] md:gap-6" data-item data-group={i.group} data-region={i.region} data-kind={i.kind}>
+              <span class="text-sm text-muted">{fmtRange(i)}</span>
+              <span class="min-w-0"><a class="font-semibold link" href={i.href}>{i.title}</a>{i.place && <span class="block text-sm">{i.place}</span>}</span>
+              <span class="text-sm text-muted">{i.group}</span>
+            </li>))}</ul>
+        </section>))}
+
+    <h2 class="text-2xl font-bold mt-12">Past events</h2>
+    <p class="mt-1 text-muted">{past.length} events, most recent first.</p>
+    {byMonth(past).map(([m, list]) => (
+      <section class="mt-6" data-month>
+        <h3 class="font-bold border-b-2 border-brand-500 pb-1">{m}</h3>
+        <ul>{list.map((i) => (
+          <li class="py-3 border-b border-rule grid gap-1 md:grid-cols-[13rem_1fr_9rem] md:gap-6" data-item data-group={i.group} data-region={i.region} data-kind={i.kind}>
+            <span class="text-sm text-muted">{fmtRange(i)}</span>
+            <span class="min-w-0"><a class="font-semibold link" href={i.href} rel={i.external ? 'noopener' : undefined}>{i.title}</a>{i.place && <span class="block text-sm">{i.place}</span>}</span>
+            <span class="text-sm text-muted">{i.group}</span>
+          </li>))}</ul>
+      </section>))}
+    <p id="none" hidden class="mt-6 border-l-4 border-brand-400 pl-4 py-1">No events match these filters.</p>
+    {undated > 0 && <p class="mt-8 text-sm text-muted">{undated} symposia are not shown because their dates are not confirmed. <a class="link" href="/volunteer/">Help fill in the gaps</a>.</p>}
+
+    <section id="add" class="mt-14 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr] scroll-mt-6">
+      <h2 class="text-2xl font-bold">Add your RSG event</h2>
+      <div class="max-w-2xl">
+        <p class="leading-relaxed">Webinars, workshops, hackathons, meetups, symposia: if your Regional Student Group is running it, tell us the title, date, place and a link. It will appear here, on your group's page and in the calendar feed.</p>
+        <div class="mt-4">{facts.forms.addEvent ? <a class="btn btn-primary" href={facts.forms.addEvent} rel="noopener">Add an event (Google Form)</a> : <Tbc what="event submission form link" />}</div>
+        <p class="mt-3 text-muted">Meanwhile, send the details to <a class="link" href="mailto:rsg@iscbsc.org?subject=Calendar%3A%20new%20event">rsg@iscbsc.org</a>.</p>
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('filters');
+      function apply() {
+        var v = {}; form.querySelectorAll('select').forEach(function (s) { v[s.getAttribute('data-f')] = s.value; });
+        var shown = 0;
+        document.querySelectorAll('[data-item]').forEach(function (li) {
+          var ok = (!v.group || li.dataset.group === v.group) && (!v.region || li.dataset.region === v.region) && (!v.kind || li.dataset.kind === v.kind);
+          li.hidden = !ok; if (ok) shown++;
+        });
+        document.querySelectorAll('[data-month]').forEach(function (m) { m.hidden = !m.querySelector('[data-item]:not([hidden])'); });
+        document.getElementById('none').hidden = shown > 0;
+      }
+      form.addEventListener('change', apply);
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+    })();
+  </script>
+</Layout>

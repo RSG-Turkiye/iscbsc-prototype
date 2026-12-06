@@ -1,19 +1,27 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Layout from '../layouts/Layout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import { getRsgs, FORMS } from '../lib/data';
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SubNav from '../../components/SubNav.astro';
+import RsgMap from '../../components/RsgMap.astro';
+import { getRsgs, FORMS, RSG_SECTION } from '../../lib/data';
 
 const { all, current, earlier, currentYear } = await getRsgs();
 const REGIONS = ['Africa', 'Asia-Pacific', 'Europe', 'Latin America', 'Middle East', 'North America'] as const;
 const byRegion = REGIONS.map((r) => ({ region: r, items: current.filter((x) => x.data.region === r) })).filter((g) => g.items.length);
 const years = [...new Set(earlier.map((r) => r.data.latestRecognised))].sort((a, b) => (b ?? 0) - (a ?? 0));
+const byRegionCount = Object.fromEntries(byRegion.map((g) => [g.region, g.items.length]));
 const prog = (await getCollection('pages')).find((p) => p.id === 'rsg-programmes')!;
 const { Content } = await render(prog);
 ---
 <Layout title="Regional Student Groups">
   <PageHeader title="Regional Student Groups" lead={`${current.length} groups are recognised for ${currentYear}; ${all.length} are listed in total.`} />
+  <SubNav items={RSG_SECTION} />
   <div class="mx-auto max-w-6xl px-4 py-10">
+    <section aria-label="Map" class="mb-12">
+      <RsgMap />
+      <p class="mt-3 text-muted max-w-3xl">{Object.entries(byRegionCount).map(([r, n]) => `${r} ${n}`).join(' · ')}. Select a dot for the group's page.</p>
+    </section>
     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by region" id="filters">
       <button type="button" data-region="all" aria-pressed="true" class="btn btn-outline !min-h-10 aria-pressed:bg-brand-500 aria-pressed:text-white">All regions ({current.length})</button>
       {byRegion.map((g) => (
@@ -27,12 +35,12 @@ const { Content } = await render(prog);
         <h3 class="text-xl font-bold border-b-2 border-brand-500 pb-2">{g.region} <span class="text-muted font-normal">({g.items.length})</span></h3>
         <ul>
           {g.items.map((r) => (
-            <li class="grid gap-x-6 gap-y-1 py-3 border-b border-rule grid-cols-[1fr_3.5rem] md:grid-cols-[2fr_1.2fr_3.5rem] md:items-baseline">
+            <li class="grid gap-x-6 gap-y-1 py-3 border-b border-rule grid-cols-[1fr_auto] md:grid-cols-[2fr_1.2fr_auto] md:items-baseline">
               {r.data.website
                 ? <a class="font-semibold text-brand-600 hover:underline" href={r.data.website} rel="noopener">{r.data.name}<span aria-hidden="true" class="text-muted text-xs"> ↗</span><span class="sr-only"> (opens the group's website)</span></a>
                 : <span class="font-semibold">{r.data.name}</span>}
               <span class="text-muted md:col-start-2 col-start-1">{r.data.country ?? r.data.region}</span>
-              <span class="row-start-1 col-start-2 md:row-start-auto md:col-start-3 text-sm justify-self-end">{r.data.contact ? <a class="link" href={`mailto:${r.data.contact}`} aria-label={`Email ${r.data.name}`}>Email</a> : <span class="text-muted">No email</span>}</span>
+              <span class="row-start-1 col-start-2 md:row-start-auto md:col-start-3 text-sm justify-self-end whitespace-nowrap"><a class="link" href={`/rsgs/${r.id}/`} aria-label={`${r.data.name} page`}>Page</a>{r.data.contact && <> <span aria-hidden="true" class="text-muted">·</span> <a class="link" href={`mailto:${r.data.contact}`} aria-label={`Email ${r.data.name}`}>Email</a></>}</span>
             </li>
           ))}
         </ul>
@@ -50,12 +58,12 @@ const { Content } = await render(prog);
               <summary class="font-semibold">{y ?? 'Recognised in the past'} <span class="text-muted font-normal">({list.length})</span></summary>
               <ul class="mt-2">
                 {list.map((r) => (
-                  <li class="grid gap-x-6 gap-y-1 py-2 grid-cols-[1fr_3.5rem] md:grid-cols-[2fr_1.2fr_3.5rem] md:items-baseline">
+                  <li class="grid gap-x-6 gap-y-1 py-2 grid-cols-[1fr_auto] md:grid-cols-[2fr_1.2fr_auto] md:items-baseline">
               {r.data.website
                 ? <a class="font-semibold text-brand-600 hover:underline" href={r.data.website} rel="noopener">{r.data.name}<span aria-hidden="true" class="text-muted text-xs"> ↗</span><span class="sr-only"> (opens the group's website)</span></a>
                 : <span class="font-semibold">{r.data.name}</span>}
               <span class="text-muted md:col-start-2 col-start-1">{r.data.country ?? r.data.region}</span>
-              <span class="row-start-1 col-start-2 md:row-start-auto md:col-start-3 text-sm justify-self-end">{r.data.contact ? <a class="link" href={`mailto:${r.data.contact}`} aria-label={`Email ${r.data.name}`}>Email</a> : <span class="text-muted">No email</span>}</span>
+              <span class="row-start-1 col-start-2 md:row-start-auto md:col-start-3 text-sm justify-self-end whitespace-nowrap"><a class="link" href={`/rsgs/${r.id}/`} aria-label={`${r.data.name} page`}>Page</a>{r.data.contact && <> <span aria-hidden="true" class="text-muted">·</span> <a class="link" href={`mailto:${r.data.contact}`} aria-label={`Email ${r.data.name}`}>Email</a></>}</span>
             </li>
                 ))}
               </ul>
@@ -70,7 +78,8 @@ const { Content } = await render(prog);
       <aside class="lg:border-l lg:border-rule lg:pl-8">
         <h2 class="text-lg font-bold">Start an RSG</h2>
         <p class="mt-2 text-muted">Questions about RSGs: <a class="link" href="mailto:rsg@iscbsc.org">rsg@iscbsc.org</a></p>
-        <a class="btn btn-primary mt-4" href={FORMS.startRsg} rel="noopener">Recognition application form</a>
+        <a class="btn btn-primary mt-4" href="/rsgs/start/">How to start an RSG</a>
+        <a class="btn btn-outline mt-3" href={FORMS.startRsg} rel="noopener">Application form</a>
       </aside>
     </section>
   </div>

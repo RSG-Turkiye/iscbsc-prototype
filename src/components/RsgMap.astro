@@ -1,0 +1,64 @@
+---
+import { geoNaturalEarth1, geoPath, geoCentroid } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-50m.json';
+import type { Topology } from 'topojson-specification';
+import { getRsgs } from '../lib/data';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+
+const { all, currentYear } = await getRsgs();
+// World-atlas country names for the names the RSG files use.
+const ATLAS: Record<string, string> = { 'United States': 'United States of America', Korea: 'South Korea' };
+// Centroids of multi-part countries land in the sea (overseas territories), so a few are set by hand.
+const LATLON: Record<string, [number, number]> = {
+  France: [46.6, 2.4], Norway: [61, 9], 'United States': [39, -98], Netherlands: [52.2, 5.5], Spain: [40.2, -3.7],
+  Chile: [-33.5, -70.7], Denmark: [56, 9.5], Australia: [-25, 134],
+};
+const W = 960, H = 500;
+const topo = world as unknown as Topology;
+const fc = feature(topo, topo.objects.countries as never) as unknown as { features: any[] };
+const projection = geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], { type: 'Sphere' } as never);
+const path = geoPath(projection);
+
+const withCountry = all.filter((r) => r.data.country);
+const countryNames = new Set(withCountry.map((r) => ATLAS[r.data.country!] ?? r.data.country!));
+const currentCountries = new Set(withCountry.filter((r) => r.data.latestRecognised === currentYear).map((r) => ATLAS[r.data.country!] ?? r.data.country!));
+const shapes = fc.features.filter((f) => f.properties.name !== 'Antarctica').map((f) => ({
+  d: path(f) ?? '',
+  name: f.properties.name as string,
+  has: countryNames.has(f.properties.name),
+  now: currentCountries.has(f.properties.name),
+}));
+// LATLON is written [lat, lon]; d3 wants [lon, lat].
+const dotsFixed = withCountry.map((r) => {
+  const key = r.data.country!;
+  const f = fc.features.find((x) => x.properties.name === (ATLAS[key] ?? key));
+  const lonlat: [number, number] | null = LATLON[key] ? [LATLON[key][1], LATLON[key][0]] : f ? (geoCentroid(f) as [number, number]) : null;
+  const xy = lonlat ? projection(lonlat) : null;
+  return { r, xy, current: r.data.latestRecognised === currentYear };
+}).filter((d) => d.xy).sort((a, b) => Number(a.current) - Number(b.current));
+---
+<figure class="m-0">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-title" class="w-full h-auto block rounded border border-rule bg-white">
+    <title id="map-title">World map with one dot per Regional Student Group</title>
+    <g stroke="white" stroke-width="0.4">
+      {shapes.map((s) => <path d={s.d} fill={s.now ? 'oklch(0.72 0.09 254)' : s.has ? 'oklch(0.84 0.05 254)' : 'oklch(0.925 0.012 254)'}><title>{s.name}</title></path>)}
+    </g>
+    <g>
+      {dotsFixed.map((d) => (
+        <a href={`/rsgs/${d.r.id}/`} aria-label={`${d.r.data.name}, ${d.r.data.country}`}>
+          <circle cx={d.xy![0]} cy={d.xy![1]} r={compact ? 4 : 5} class={d.current ? 'fill-brand-600 stroke-white' : 'fill-white stroke-brand-500'} stroke-width="1.5">
+            <title>{d.r.data.name} ({d.current ? `recognised for ${currentYear}` : `latest recognition ${d.r.data.latestRecognised ?? 'in the past'}`})</title>
+          </circle>
+        </a>
+      ))}
+    </g>
+  </svg>
+  <figcaption class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
+    <span class="inline-flex items-center gap-2"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" class="fill-brand-600"/></svg> Recognised for {currentYear}</span>
+    <span class="inline-flex items-center gap-2"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" class="fill-white stroke-brand-500" stroke-width="1.5"/></svg> Recognised in an earlier year</span>
+    <span>RSG-Northern Africa covers several countries and is not marked.</span>
+  </figcaption>
+</figure>

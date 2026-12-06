@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Tbc from '../components/Tbc.astro';
+import { facts } from '../data/facts';
+const s = facts.support;
+const contact = s.contact ?? 'et@iscbsc.org';
+const funds = [
+  ['Symposia', 'Student-organised symposia in five series, held next to major ISCB conferences, where students and early-career researchers present their work to an international audience.', '/events/'],
+  ['Internships', 'Placements in international labs for students from developing nations. ISCB supports the program through the Anna Tramontano Fellowship Fund.', '/internships/'],
+  ['RSG funding', 'Money for events and initiatives run by Regional Student Groups in their own regions, and fellowships for RSG leaders from developing countries to attend ISMB.', '/funding/'],
+];
+---
+<Layout title="Support us">
+  <PageHeader title="Support the Student Council" lead="The Student Council is run by volunteers. Sponsors and donors pay for the things students cannot easily pay for themselves." />
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <section class="grid gap-6 lg:grid-cols-[1fr_2fr]">
+      <h2 class="text-2xl font-bold">Why support us</h2>
+      <p class="max-w-2xl leading-relaxed text-lg">The mission of the ISCB Student Council is to promote the development of the next generation of computational biologists, through scientific events, networking opportunities, trainings and workshops, educational resources and career advice.</p>
+    </section>
+
+    <h2 class="text-2xl font-bold mt-14">What support pays for</h2>
+    <ul class="mt-4 border-t border-rule">
+      {funds.map(([t, x, h]) => (
+        <li class="grid gap-2 py-5 border-b border-rule md:grid-cols-[12rem_1fr_auto] md:gap-8 md:items-baseline">
+          <span class="font-semibold">{t}</span><span class="text-muted leading-relaxed">{x}</span><a class="link" href={h}>Read more</a>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="text-2xl font-bold mt-14">Sponsorship tiers</h2>
+    <p class="mt-2 text-muted max-w-2xl">Symposium teams have prepared sponsorship brochures for some editions. The tiers below are the structure for a single, Student Council-wide offer.</p>
+    <div class="mt-4 border-t border-rule">
+      {s.tiers.map((t) => (
+        <div class="grid gap-3 py-5 border-b border-rule md:grid-cols-[8rem_1fr_1fr_2fr] md:gap-6">
+          <span class="font-semibold">{t.label}</span>
+          <span><span class="block text-sm text-muted">Name</span>{t.name ?? <Tbc />}</span>
+          <span><span class="block text-sm text-muted">Contribution</span>{t.amount ?? <Tbc />}</span>
+          <span><span class="block text-sm text-muted">What the sponsor receives</span>{t.benefits ?? <Tbc />}</span>
+        </div>
+      ))}
+    </div>
+
+    <section class="mt-14 grid gap-6 lg:grid-cols-[1fr_2fr]">
+      <h2 class="text-2xl font-bold">Get in touch</h2>
+      <div class="max-w-2xl">
+        <p class="leading-relaxed">Write to the Executive Team about sponsorship, donations or in-kind support.</p>
+        <a class="btn btn-primary mt-4" href={`mailto:${contact}?subject=Sponsorship`}>{contact}</a>
+        {!s.contact && <p class="mt-3"><Tbc what="a dedicated sponsorship contact" /></p>}
+        <p class="mt-4 text-muted">{s.brochureUrl ? <a class="link" href={s.brochureUrl}>Sponsorship brochure</a> : <>A single sponsorship brochure is not published yet.</>}</p>
+      </div>
+    </section>
+  </div>
+</Layout>

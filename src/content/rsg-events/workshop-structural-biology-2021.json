@@ -1,0 +1,21 @@
+{
+  "title": "Structural Biology Workshop",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2021-12-18",
+  "end": "2021-12-19",
+  "when": "18 – 19 December 2021",
+  "location": "Online",
+  "description": "An introduction to computational structural biology: protein structure determination, molecular docking with HADDOCK, SwissDock and PRISM, and molecular dynamics with NAMD.",
+  "links": [
+    {
+      "label": "Recordings (4 parts)",
+      "url": "https://www.youtube.com/watch?v=sy7dOi1tFhQ"
+    },
+    {
+      "label": "Workshop materials",
+      "url": "https://github.com/RSG-Turkiye/Computational_Structural_Biology_Workshop"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

@@ -32,6 +32,29 @@ Derived by us, not on the source site: each RSG's country and region (and "Unite
 
 SCS 2024 (date, place), AfSCS 2025 (exact date, format; only "the day before the ISCB Africa ASBCB Conference"), LA-SCS 2023 (day and place; "September 2023"), formats for several events, edition for SCS 2023/2024, venues for most events, Finland's website, Northern Africa's country, descriptions/members for the Symposia Committee and Webinars Initiative (named in the old menu only), the web committee contact, all podcast dates, the January 2024 newsletter link (text is in the post), photo for Mirko Treccani, Jose Abel Lovaco Flores and Emmanuel Adamolekun (not on source; placeholder images are not used).
 
+## Features added in round 2
+
+Built to answer the eight concerns on the SC's "Concerns from RSG and SC Committee Engagement" slide:
+
+- Volunteer board `/volunteer/` (tasks in `src/content/tasks`, each tied to a real gap in the data)
+- Support us `/support/`, Funding `/funding/`
+- RSG renewal `/rsgs/renewal/`, Start an RSG `/rsgs/start/`, Mentoring `/rsgs/mentoring/` (adapted from the 2026 recognition guide and the RSG Start-up Kit)
+- Shared calendar `/calendar/` and feed `/calendar.ics`: symposia from `events` plus `rsg-events` (seeded only with RSG-Türkiye's own public events via `tools/extract_rsg_events.py`)
+- Newsletter page with e-mail digest block; "Stay in the loop" on the home page
+- RSG map (static SVG, built with d3-geo and world-atlas, no client JS) and one page per RSG at `/rsgs/<slug>/`
+
+## Facts the SC needs to supply
+
+All live in `src/data/facts.ts` (null renders as a dashed "To be confirmed by the Executive Team" block):
+
+- Renewal deadline date (the days-left counter appears when set); renewal Google Form URL; DOCX template URL
+- RSG funding: dates for each of the 3 calls (opens, closes, decision); reimbursement rules; participant-fee rules; largest grant; funding application form URL; fellowship call URL
+- Sponsorship: tier names, contributions and benefits (3 tiers); a dedicated sponsorship contact (falls back to et@iscbsc.org); brochure URL
+- Google Form URLs: add-an-event, e-mail digest sign-up, mentoring request, mentor offer; Slack invite link
+- Mentoring: pairing length and who confirms matches; `firstRecognised` year per RSG (optional field in each `src/content/rsgs/*.json`, not on the old site)
+- Task owners agree time estimates with volunteers; task list itself is editable in `src/content/tasks`
+- Start-up kit summary dates from 2015; confirm it is still current
+
 ## Next steps
 
 An editing panel so volunteers can change the data files without code; Google Forms responses imported into the data (forms stay Google Forms); fuller event pages (programme, speakers) once the Committee agrees what to carry over; a design pass after review.

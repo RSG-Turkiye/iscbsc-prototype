@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SubNav from '../components/SubNav.astro';
+import { INVOLVED_SECTION } from '../lib/data';
+import { getEvents } from '../lib/data';
+const tasks = (await getCollection('tasks')).sort((a, b) => a.data.order - b.data.order);
+const { all } = await getEvents();
+const undated = all.filter((e) => !e.data.date).length;
+const text = (t: (typeof tasks)[number]) => t.id === 'event-dates' ? `${t.data.what} Right now ${undated} of ${all.length} symposia have no confirmed date.` : t.data.what;
+const mail = (title: string) => `mailto:volunteers@iscbsc.org?subject=${encodeURIComponent('Volunteer task: ' + title)}&body=${encodeURIComponent('Hello,\n\nI would like to pick up this task. A bit about me and when I can start:\n')}`;
+const byCommittee = [...new Set(tasks.map((t) => t.data.committee))];
+---
+<Layout title="Volunteer board">
+  <PageHeader title="Volunteer board" lead="Small, clearly scoped tasks you can pick up without joining a committee. Choose one, send one email, and someone will get back to you." />
+  <SubNav items={INVOLVED_SECTION} />
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <p class="max-w-3xl border-l-4 border-brand-400 pl-4 py-1">These {tasks.length} tasks are drawn from gaps visible on the current site: a committee with no description, a contact address that is missing, pages that are out of date. Each one says which gap it comes from. The Executive Team can add or remove tasks by editing files in <code>src/content/tasks</code>.</p>
+    {byCommittee.map((c) => (
+      <section class="mt-10">
+        <h2 class="text-xl font-bold border-b-2 border-brand-500 pb-2">{c}</h2>
+        <ul>
+          {tasks.filter((t) => t.data.committee === c).map((t) => (
+            <li class="grid gap-4 py-5 border-b border-rule lg:grid-cols-[1fr_16rem_auto] lg:gap-8 lg:items-start">
+              <div class="min-w-0">
+                <h3 class="font-semibold text-lg leading-snug">{t.data.title}</h3>
+                <p class="mt-1 leading-relaxed text-muted">{text(t)}</p>
+                <p class="mt-2 text-sm"><span class="text-muted">Gap in the data:</span> {t.data.gap}</p>
+              </div>
+              <dl class="text-sm grid grid-cols-[5rem_1fr] gap-y-1">
+                <dt class="text-muted">Type</dt><dd>{t.data.effort}</dd>
+                <dt class="text-muted">Skills</dt><dd>{t.data.skills}</dd>
+                <dt class="text-muted">Time</dt><dd>The task owner agrees it with you</dd>
+              </dl>
+              <a class="btn btn-primary" href={mail(t.data.title)}>Pick this up</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <section class="mt-12 grid gap-4 lg:grid-cols-[1fr_2fr]">
+      <h2 class="text-2xl font-bold">Something else?</h2>
+      <p class="max-w-2xl">If you have a skill that is not on the list, write to <a class="link" href="mailto:volunteers@iscbsc.org">volunteers@iscbsc.org</a> and say what you would like to do. Committee seats are listed on the <a class="link" href="/organisation/#volunteer-call">Organisation page</a>.</p>
+    </section>
+  </div>
+</Layout>

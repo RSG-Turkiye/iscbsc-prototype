@@ -54,3 +54,8 @@
 
 .link { color: var(--color-brand-600); text-decoration: underline; overflow-wrap: anywhere; }
 .link:hover { color: var(--color-brand-800); }
+
+/* A fact the Student Council still has to supply. Deliberately unlike normal text so it cannot be mistaken for content. */
+.tbc { display: inline-block; border: 1.5px dashed var(--color-brand-400); background: var(--color-brand-50); color: var(--color-brand-800);
+  padding: .15rem .6rem; border-radius: 4px; font-size: .875rem; font-weight: 500; }
+.tbc-block { border: 1.5px dashed var(--color-brand-400); background: var(--color-brand-50); padding: 1rem 1.25rem; border-radius: 6px; }

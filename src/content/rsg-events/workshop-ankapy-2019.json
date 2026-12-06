@@ -1,0 +1,17 @@
+{
+  "title": "AnkaPy: Python for Bioinformatics",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2019-11-25",
+  "end": "2019-11-29",
+  "when": "25 – 29 November 2019",
+  "location": "Hacettepe University, Ankara",
+  "description": "A five-day Python workshop with Hacettepe University, the University of Ostrava and SOVA: programming basics, Biopython for FASTA, BLAST and Entrez, and numpy, pandas and matplotlib for data analysis.",
+  "links": [
+    {
+      "label": "Workshop materials",
+      "url": "https://github.com/RSG-Turkiye/AnkaPy"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

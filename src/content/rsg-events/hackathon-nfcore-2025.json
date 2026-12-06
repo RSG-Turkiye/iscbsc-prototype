@@ -1,0 +1,17 @@
+{
+  "title": "nf-core Hackathon: RSG-Türkiye local site",
+  "rsg": "turkey",
+  "type": "hackathon",
+  "start": "2025-03-24",
+  "end": "2025-03-26",
+  "when": "24 – 26 March 2025",
+  "location": "Istanbul Kent University, Istanbul",
+  "description": "Our first official local site of the global nf-core hackathon, with two days of Nextflow training on site. The team led a project to improve nf-core/scdownstream: doublet detection with scDblFinder, cell-type annotation beyond human data, and documentation.",
+  "links": [
+    {
+      "label": "nf-co.re event page",
+      "url": "https://nf-co.re/events/2025/hackathon-march-2025/rsg-turkiye"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

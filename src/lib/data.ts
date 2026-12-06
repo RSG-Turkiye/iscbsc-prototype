@@ -83,15 +83,40 @@ export const FORMS = {
   internshipInterest: 'https://forms.gle/Rp1je2wXWv4JH86e6',
 };
 
-export const NAV = [
+export interface NavItem { label: string; href: string; children?: { label: string; href: string }[] }
+export const NAV: NavItem[] = [
   { label: 'About', href: '/about/' },
   { label: 'Organisation', href: '/organisation/' },
-  { label: 'RSGs', href: '/rsgs/' },
-  { label: 'Events', href: '/events/' },
+  { label: 'RSGs', href: '/rsgs/', children: [
+    { label: 'Directory and map', href: '/rsgs/' },
+    { label: 'Start an RSG', href: '/rsgs/start/' },
+    { label: 'Renewal', href: '/rsgs/renewal/' },
+    { label: 'Mentoring', href: '/rsgs/mentoring/' },
+  ] },
+  { label: 'Events', href: '/events/', children: [
+    { label: 'Symposia', href: '/events/' },
+    { label: 'Shared calendar', href: '/calendar/' },
+  ] },
+  { label: 'Funding', href: '/funding/' },
   { label: 'Internships', href: '/internships/' },
-  { label: 'Podcast', href: '/podcast/' },
-  { label: 'Newsletter', href: '/newsletter/' },
+  { label: 'News', href: '/newsletter/', children: [
+    { label: 'Newsletter and digest', href: '/newsletter/' },
+    { label: 'Podcast', href: '/podcast/' },
+  ] },
 ];
+export const GET_INVOLVED = [
+  { label: 'Join the Student Council', href: '/get-involved/' },
+  { label: 'Volunteer board', href: '/volunteer/' },
+  { label: 'Support us', href: '/support/' },
+];
+export const RSG_SECTION = [
+  { label: 'Directory and map', href: '/rsgs/' },
+  { label: 'Start an RSG', href: '/rsgs/start/' },
+  { label: 'Renewal', href: '/rsgs/renewal/' },
+  { label: 'Mentoring', href: '/rsgs/mentoring/' },
+];
+export const INVOLVED_SECTION = GET_INVOLVED;
+
 
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function inline(t: string): string {

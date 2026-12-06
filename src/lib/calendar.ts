@@ -1,0 +1,66 @@
+import { getCollection } from 'astro:content';
+import { TODAY } from './data';
+
+export interface CalItem {
+  id: string;
+  title: string;
+  start: string; // YYYY-MM-DD
+  end: string; // YYYY-MM-DD, inclusive
+  kind: 'Symposium' | 'RSG event';
+  group: string; // series (SCS, ESCS...) or RSG name
+  rsgId: string | null;
+  region: string;
+  place: string | null;
+  description: string | null;
+  href: string;
+  external: boolean;
+}
+
+const SERIES_REGION: Record<string, string> = {
+  SCS: 'International', ESCS: 'Europe', ASCS: 'Asia-Pacific', AfSCS: 'Africa', 'LA-SCS': 'Latin America',
+};
+
+export const todayIso = TODAY.toISOString().slice(0, 10);
+
+export async function getCalendar() {
+  const events = await getCollection('events');
+  const rsgEvents = await getCollection('rsg-events');
+  const rsgs = new Map((await getCollection('rsgs')).map((r) => [r.id, r]));
+  const items: CalItem[] = [];
+  let undated = 0;
+  for (const e of events) {
+    if (!e.data.date) { undated++; continue; }
+    items.push({
+      id: `sc-${e.id}`, title: e.data.title, start: e.data.date, end: e.data.date, kind: 'Symposium', group: e.data.series,
+      rsgId: null, region: SERIES_REGION[e.data.series], place: e.data.place, description: null, href: `/events/${e.id}/`, external: false,
+    });
+  }
+  for (const e of rsgEvents) {
+    const r = rsgs.get(e.data.rsg);
+    items.push({
+      id: `rsg-${e.id}`, title: e.data.title, start: e.data.start, end: e.data.end ?? e.data.start, kind: 'RSG event',
+      group: r?.data.name ?? e.data.rsg, rsgId: e.data.rsg, region: r?.data.region ?? 'International', place: e.data.location,
+      description: e.data.description, href: e.data.links[0]?.url ?? `/rsgs/${e.data.rsg}/`, external: !!e.data.links[0],
+    });
+  }
+  items.sort((a, b) => a.start.localeCompare(b.start));
+  return {
+    items,
+    undated,
+    upcoming: items.filter((i) => i.end >= todayIso),
+    past: items.filter((i) => i.end < todayIso).reverse(),
+  };
+}
+
+export function fmtRange(i: { start: string; end: string }): string {
+  const f = (s: string, o: Intl.DateTimeFormatOptions) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+  if (i.start === i.end) return f(i.start, { day: 'numeric', month: 'long', year: 'numeric' });
+  const a = new Date(i.start + 'T12:00:00Z'), b = new Date(i.end + 'T12:00:00Z');
+  if (a.getUTCMonth() === b.getUTCMonth() && a.getUTCFullYear() === b.getUTCFullYear())
+    return `${a.getUTCDate()} to ${f(i.end, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  return `${f(i.start, { day: 'numeric', month: 'long' })} to ${f(i.end, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+}
+
+export function monthKey(s: string): string {
+  return new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}

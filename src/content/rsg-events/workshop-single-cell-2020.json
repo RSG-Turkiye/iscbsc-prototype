@@ -1,0 +1,17 @@
+{
+  "title": "Introduction to Single-Cell Analysis",
+  "rsg": "turkey",
+  "type": "workshop",
+  "start": "2020-12-19",
+  "end": "2020-12-20",
+  "when": "19 – 20 December 2020",
+  "location": "Online",
+  "description": "Two days on single-cell sequencing: the theory of scRNA-seq, processing the data, and analysis with Seurat, then single-cell ATAC-seq.",
+  "links": [
+    {
+      "label": "Workshop materials",
+      "url": "https://github.com/RSG-Turkiye/Single-Cell-Workshop2020"
+    }
+  ],
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+}

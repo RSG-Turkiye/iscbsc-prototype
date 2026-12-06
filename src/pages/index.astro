@@ -2,84 +2,115 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import EventRow from '../components/EventRow.astro';
-import { getEvents, getRsgs, getPodcast } from '../lib/data';
+import RsgMap from '../components/RsgMap.astro';
+import Tbc from '../components/Tbc.astro';
+import { getEvents, getRsgs, getPodcast, SOCIAL } from '../lib/data';
+import { getCalendar, fmtRange } from '../lib/calendar';
+import { facts } from '../data/facts';
 
 const about = (await getCollection('pages')).find((p) => p.id === 'about')!;
-const { upcoming, past } = await getEvents();
+const { past } = await getEvents();
 const rsgs = await getRsgs();
 const podcast = await getPodcast();
 const events = await getCollection('events');
 const seriesCount = new Set(events.map((e) => e.data.series)).size;
-const recent = past.slice(0, 4);
-
-const facts = [
-  { n: rsgs.current.length, label: `Regional Student Groups recognised for ${rsgs.currentYear}`, href: '/rsgs/' },
-  { n: seriesCount, label: 'symposium series', href: '/events/' },
-  { n: podcast.length, label: 'podcast episodes', href: '/podcast/' },
-];
-const sections = [
-  { href: '/rsgs/', title: 'Regional Student Groups', text: 'Local chapters for students and early-career researchers, listed by region.' },
-  { href: '/events/', title: 'Symposia', text: 'Student Council symposia in five series, from Europe to Latin America.' },
-  { href: '/organisation/', title: 'Organisation', text: 'The executive team, the committees and where volunteers are needed.' },
-  { href: '/internships/', title: 'Internship program', text: 'Placements in international labs for students from developing nations.' },
-  { href: '/podcast/', title: 'Podcast', text: 'Bioinfo Bridges, interviews with people across computational biology.' },
-  { href: '/newsletter/', title: 'Newsletter', text: 'News from the Student Council and its groups.' },
+const countries = new Set(rsgs.current.map((r) => r.data.country).filter(Boolean)).size;
+const cal = await getCalendar();
+const soon = cal.upcoming.slice().sort((a, b) => a.start.localeCompare(b.start)).slice(0, 4);
+const rsgRecent = cal.past.filter((i) => i.rsgId).slice(0, 4);
+const tasks = (await getCollection('tasks')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const recent = past.slice(0, 3);
+const photos = [
+  { src: '/images/photo-scs-2023.jpg', cap: 'SCS 2023, Lyon', alt: 'Participants of the Student Council Symposium 2023 in front of the symposium banner' },
+  { src: '/images/photo-ascs-2024.jpg', cap: 'ASCS 2024, Okinawa', alt: 'Participants of the Asian Student Council Symposium 2024 in a conference room' },
+  { src: '/images/photo-ascs-2025.jpg', cap: 'ASCS 2025, Hong Kong', alt: 'Participants of the 4th Asian Student Council Symposium on the stage steps' },
 ];
 ---
 <Layout title="ISCB Student Council">
   <section class="bg-brand-800 text-white">
-    <div class="mx-auto max-w-6xl px-4 py-14 md:py-20">
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight leading-tight max-w-3xl">ISCB Student Council</h1>
-      <p class="mt-5 text-lg md:text-xl text-brand-100 max-w-3xl leading-relaxed">{about.data.summary![0]} {about.data.summary![1]}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/get-involved/" class="btn btn-light">Get involved</a>
-        <a href="/about/" class="btn border-[1.5px] border-brand-200 text-white hover:bg-brand-900">About the Student Council</a>
+    <div class="mx-auto max-w-6xl px-4 py-12 md:py-16 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight leading-tight">ISCB Student Council</h1>
+        <p class="mt-5 text-lg text-brand-100 leading-relaxed">{about.data.summary![0]} {about.data.summary![1]}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/get-involved/" class="btn btn-light">Get involved</a>
+          <a href="/about/" class="btn border-[1.5px] border-brand-200 text-white hover:bg-brand-900">About the Student Council</a>
+        </div>
       </div>
+      <figure class="m-0">
+        <img src={photos[1].src} alt={photos[1].alt} class="w-full rounded" width="1400" height="1050" fetchpriority="high" />
+        <figcaption class="mt-2 text-sm text-brand-200">{photos[1].cap}, 22 October 2024</figcaption>
+      </figure>
     </div>
   </section>
 
   <div class="mx-auto max-w-6xl px-4">
-    <section aria-label="Figures" class="py-8 border-b border-rule">
-      <dl class="grid gap-6 sm:grid-cols-3">
-        {facts.map((f) => (
-          <a href={f.href} class="group block">
-            <dt class="sr-only">{f.label}</dt>
-            <dd class="text-5xl font-bold text-brand-600 group-hover:text-brand-800">{f.n}</dd>
-            <dd class="mt-1 text-muted">{f.label}</dd>
-          </a>
-        ))}
-      </dl>
+    <p class="py-10 text-xl md:text-2xl leading-relaxed max-w-4xl border-b border-rule">
+      Today <a class="link" href="/rsgs/">{rsgs.current.length} Regional Student Groups in {countries} countries</a> are recognised for {rsgs.currentYear}. The Student Council has held <a class="link" href="/events/">{events.length} symposia in {seriesCount} series</a>, and its podcast <a class="link" href="/podcast/">Bioinfo Bridges</a> has {podcast.length} episodes.
+    </p>
+
+    <section class="py-10 border-b border-rule" aria-labelledby="loop">
+      <h2 id="loop" class="text-2xl font-bold">Stay in the loop</h2>
+      <div class="mt-5 grid gap-6 md:grid-cols-3 md:divide-x md:divide-rule">
+        <div class="md:pr-6"><h3 class="font-semibold">Slack</h3><p class="mt-1 text-muted">Day-to-day announcements and the RSG community.</p><p class="mt-3">{facts.forms.slack ? <a class="link" href={facts.forms.slack} rel="noopener">Join the Slack</a> : <Tbc what="Slack invite link" />}</p></div>
+        <div class="md:px-6"><h3 class="font-semibold">Monthly email digest</h3><p class="mt-1 text-muted">The same news, one email a month.</p><p class="mt-3"><a class="link" href="/newsletter/#digest">Subscribe</a></p></div>
+        <div class="md:pl-6"><h3 class="font-semibold">Social media</h3><ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">{SOCIAL.slice(0, 4).map((s) => <li><a class="link" href={s.href} rel="noopener">{s.name}</a></li>)}</ul></div>
+      </div>
     </section>
 
-    <section class="py-10 grid gap-8 lg:grid-cols-[1fr_2fr]">
+    <section class="py-10 grid gap-8 lg:grid-cols-[1fr_2fr] border-b border-rule" aria-labelledby="cal">
+      <div><h2 id="cal" class="text-2xl font-bold">Coming up</h2><p class="mt-2"><a class="link" href="/calendar/">Shared calendar</a></p></div>
       <div>
-        <h2 class="text-2xl font-bold">Symposia</h2>
-        <p class="mt-2 text-muted"><a class="link" href="/events/">All symposia</a></p>
-      </div>
-      <div>
-        {upcoming.length > 0 ? (
-          <>
-            <h3 class="font-semibold">Upcoming</h3>
-            <ul class="mt-2">{upcoming.map((e) => <EventRow event={e} />)}</ul>
-          </>
+        {soon.length > 0 ? (
+          <ul>{soon.map((i) => <li class="py-3 border-b border-rule grid gap-1 sm:grid-cols-[12rem_1fr] sm:gap-6"><span class="text-sm text-muted">{fmtRange(i)}</span><span><a class="font-semibold link" href={i.href}>{i.title}</a><span class="block text-sm text-muted">{i.group}</span></span></li>)}</ul>
         ) : (
-          <p class="border-l-4 border-brand-400 pl-4 py-1">No symposium is scheduled on this site right now. The next editions will be listed here once they are announced.</p>
+          <p class="border-l-4 border-brand-400 pl-4 py-1">No symposium or RSG event is scheduled right now. New dates appear here as soon as they are added.</p>
         )}
-        <h3 class="font-semibold mt-8">Most recent</h3>
-        <ul class="mt-2">{recent.map((e) => <EventRow event={e} />)}</ul>
+        <h3 class="font-semibold mt-8">Most recent symposia</h3>
+        <ul class="mt-1">{recent.map((e) => <EventRow event={e} />)}</ul>
       </div>
     </section>
 
-    <section class="py-10 border-t border-rule">
-      <h2 class="text-2xl font-bold">Explore</h2>
-      <ul class="mt-4 grid md:grid-cols-2 md:gap-x-12">
-        {sections.map((s) => (
-          <li class="border-b border-rule">
-            <a href={s.href} class="group block py-4">
-              <span class="font-semibold text-brand-600 group-hover:underline">{s.title}</span>
-              <span class="block text-muted">{s.text}</span>
-            </a>
+    <section class="py-10 grid gap-8 lg:grid-cols-[1fr_2fr] border-b border-rule" aria-labelledby="map">
+      <div>
+        <h2 id="map" class="text-2xl font-bold">Groups around the world</h2>
+        <p class="mt-3 text-muted leading-relaxed">Regional Student Groups bring students and early-career researchers together in their own country or region.</p>
+        <p class="mt-3"><a class="link" href="/rsgs/">Open the directory</a> · <a class="link" href="/rsgs/start/">Start a group</a></p>
+      </div>
+      <RsgMap compact />
+    </section>
+
+    <section class="py-10 border-b border-rule" aria-labelledby="fromrsg">
+      <div class="flex flex-wrap items-baseline justify-between gap-2"><h2 id="fromrsg" class="text-2xl font-bold">From the RSGs</h2><a class="link" href="/calendar/">All events</a></div>
+      <ul class="mt-3 grid md:grid-cols-2 md:gap-x-12">
+        {rsgRecent.map((i) => (
+          <li class="py-4 border-b border-rule">
+            <span class="text-sm text-muted">{fmtRange(i)}</span>
+            <a class="block font-semibold link" href={i.href} rel={i.external ? 'noopener' : undefined}>{i.title}</a>
+            <a class="text-sm text-muted hover:underline" href={`/rsgs/${i.rsgId}/`}>{i.group}</a>{i.place && <span class="text-sm text-muted">, {i.place}</span>}
           </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="py-10 grid gap-8 lg:grid-cols-[1fr_2fr] border-b border-rule" aria-labelledby="vol">
+      <div>
+        <h2 id="vol" class="text-2xl font-bold">Volunteer, one task at a time</h2>
+        <p class="mt-3 text-muted leading-relaxed">You do not need a committee seat to help. Pick a small task and send one email.</p>
+        <p class="mt-3"><a class="link" href="/volunteer/">See all open tasks</a></p>
+      </div>
+      <ul>
+        {tasks.map((t) => (
+          <li class="py-3 border-b border-rule"><span class="font-semibold">{t.data.title}</span><span class="block text-sm text-muted">{t.data.committee} · {t.data.effort}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="py-10 grid gap-8 lg:grid-cols-[1fr_2fr]" aria-labelledby="pod">
+      <div><h2 id="pod" class="text-2xl font-bold">Latest on the podcast</h2><p class="mt-2"><a class="link" href="/podcast/">All episodes</a></p></div>
+      <ul>
+        {podcast.slice(0, 2).map((p) => (
+          <li class="py-3 border-b border-rule"><span class="text-sm text-muted">Episode {p.data.episode}</span><span class="block font-semibold">{p.data.title ?? `Episode ${p.data.episode}`}</span><a class="link text-sm" href={p.data.spotify} rel="noopener">Listen on Spotify</a></li>
         ))}
       </ul>
     </section>
