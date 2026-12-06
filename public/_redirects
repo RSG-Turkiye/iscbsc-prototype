@@ -99,3 +99,6 @@
 /comments/feed /rss.xml 301
 /comments/feed/ /rss.xml 301
 /author/* / 301
+
+/rsgs/turkey/ /rsgs/turkiye/ 301
+/rsgs/turkey /rsgs/turkiye/ 301

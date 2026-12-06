@@ -10,7 +10,7 @@ const { compact = false } = Astro.props;
 
 const { all, currentYear } = await getRsgs();
 // World-atlas country names for the names the RSG files use.
-const ATLAS: Record<string, string> = { 'United States': 'United States of America', Korea: 'South Korea' };
+const ATLAS: Record<string, string> = { 'United States': 'United States of America', Korea: 'South Korea', 'Türkiye': 'Turkey' };
 // Centroids of multi-part countries land in the sea (overseas territories), so a few are set by hand.
 const LATLON: Record<string, [number, number]> = {
   France: [46.6, 2.4], Norway: [61, 9], 'United States': [39, -98], Netherlands: [52.2, 5.5], Spain: [40.2, -3.7],

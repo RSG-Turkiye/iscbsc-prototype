@@ -18,7 +18,7 @@ Derived by us, not on the source site: each RSG's country and region (and "Unite
 
 ## What the prototype fixes
 
-- RSG-Turkey's website is `https://rsg-turkiye.iscbsc.org/` (the live site links `rsgturkey.com`).
+- RSG-Türkiye: the old site still says "RSG-Turkey" and links `rsgturkey.com` (dead). The group has been RSG-Türkiye since the country's name change (2022); name, country and URL (`/rsgs/turkiye/`, redirect from `/rsgs/turkey/`) updated, website `https://rsg-turkiye.iscbsc.org/`. The contact alias `rsg-turkey@iscbsc.org` is unchanged (it is the real address).
 - Podcast titles like "Copy of Copy of Podcast Episode 10" become "Episode 10: How to Make the Most of a Bioinformatic Conference. A chat with Michelle Brazas", taken from the post body. Episode 1 has no title in its body, so it is shown as "Episode 1". Episodes 4 and 5 both carry "S1.04" on the source; kept in data as `sourceCode`, not shown, not renumbered. Spotify links are built from the embeds.
 - "26 RSGs" on the RSGs page vs 14 listed: the UI shows computed numbers (14 recognised for 2026, 39 listed). "More than 1500 members" is dropped (unverifiable).
 - Empty Contact page: replaced by real aliases found on the site, each with where it was found.

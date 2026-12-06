@@ -132,7 +132,7 @@ const rsgEvents = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/rsg-events' }),
   schema: z.object({
     title: z.string(),
-    rsg: z.string(), // rsgs id, e.g. "turkey"
+    rsg: z.string(), // rsgs id, e.g. "turkiye"
     type: z.enum(['symposium', 'workshop', 'hackathon', 'meetup', 'webinar', 'other']),
     start: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/),
     end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().default(null),

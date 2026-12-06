@@ -1,6 +1,6 @@
 {
-  "name": "RSG-Turkey",
-  "country": "Turkey",
+  "name": "RSG-Türkiye",
+  "country": "Türkiye",
   "region": "Europe",
   "website": "https://rsg-turkiye.iscbsc.org/",
   "contact": "rsg-turkey@iscbsc.org",
@@ -12,7 +12,7 @@
   "lastActivity": "2026-10-11",
   "siteStatus": "live",
   "sources": [],
-  "logo": "/images/rsgs/turkey.png",
+  "logo": "/images/rsgs/turkiye.png",
   "websiteLink": "https://rsg-turkiye.iscbsc.org/",
   "siteChecked": null,
   "logoSource": "https://rsg-turkiye.iscbsc.org/ (own logo file)",
