@@ -1,4 +1,6 @@
 ---
+import Figure from '../components/Figure.astro';
+import Sidebar from '../components/Sidebar.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Tbc from '../components/Tbc.astro';
@@ -30,12 +32,13 @@ const faq = [
 ---
 <Layout title="Funding">
   <PageHeader title="Funding" lead="What the Student Council can fund, who can apply, when the calls open and how the money reaches you." />
-  <div class="mx-auto max-w-6xl px-4 py-10">
-    <h2 class="text-2xl font-bold">What is funded</h2>
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
+  <div class="min-w-0">
+    <h2 class="font-bold text-h2">What is funded</h2>
     <ul class="mt-4 border-t border-rule">
       {programmes.map((p) => (
         <li class="grid gap-3 py-6 border-b border-rule lg:grid-cols-[18rem_1fr] lg:gap-10" id={p.id}>
-          <div><h3 class="text-lg font-bold">{p.title}</h3><p class="text-sm text-muted mt-1">For: {p.who}</p></div>
+          <div><h3 class="font-bold text-h3">{p.title}</h3><p class="text-small text-muted mt-1">For: {p.who}</p></div>
           <div class="max-w-3xl"><p class="leading-relaxed">{p.text}</p>{p.note && <p class="mt-2 text-muted">{p.note}</p>}
             {p.id === 'internship' && <p class="mt-2"><a class="link" href="/internships/">About the internship program</a> · <a class="link" href="https://www.iscb.org/membership-details/support-iscb/anna-tramontano-fellowship-fund" rel="noopener">Anna Tramontano Fellowship Fund</a></p>}
             {p.id === 'rsg' && <div class="mt-3">{f.applicationFormUrl ? <a class="btn btn-primary" href={f.applicationFormUrl} rel="noopener">Funding application</a> : <Tbc what="funding application form link" />}</div>}
@@ -45,30 +48,31 @@ const faq = [
       ))}
     </ul>
 
-    <h2 class="text-2xl font-bold mt-14">Calls this year</h2>
+    <Figure class="mt-10 max-w-3xl" src="/images/gallery/ascs-2025-1.jpg" alt="Participants of the Asian Student Council Symposium 2025 on the steps of the stage" caption="ASCS 2025, Hong Kong" width={1400} height={934} />
+    <h2 class="font-bold mt-14 text-h2">Calls this year</h2>
     <p class="mt-2 text-muted max-w-2xl">Three deadline-based calls for RSG funding.{!anyCall && <span class="no-review"> The dates will be published here.</span>}</p>
     <ol class:list={['mt-4 border-t border-rule', !anyCall && 'review-only']}>
       {f.calls.map((c) => (
         <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[8rem_1fr_1fr_1fr] md:gap-6">
           <span class="font-semibold">{c.label}</span>
-          <span><span class="block text-sm text-muted">Opens</span>{day(c.opens) ?? <Tbc />}</span>
-          <span><span class="block text-sm text-muted">Closes</span>{day(c.closes) ?? <Tbc />}</span>
-          <span><span class="block text-sm text-muted">Decision</span>{day(c.decision) ?? <Tbc />}</span>
+          <span><span class="block text-small text-muted">Opens</span>{day(c.opens) ?? <Tbc />}</span>
+          <span><span class="block text-small text-muted">Closes</span>{day(c.closes) ?? <Tbc />}</span>
+          <span><span class="block text-small text-muted">Decision</span>{day(c.decision) ?? <Tbc />}</span>
         </li>
       ))}
     </ol>
 
-    <h2 class="text-2xl font-bold mt-14">From idea to reimbursement</h2>
+    <h2 class="font-bold mt-14 text-h2">From idea to reimbursement</h2>
     <ol class="mt-4 border-t border-rule">
       {flow.map(([t, x], i) => (
         <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[3rem_14rem_1fr] md:gap-6">
-          <span class="text-brand-600 font-bold text-xl">{i + 1}</span><span class="font-semibold">{t}</span><span class="text-muted">{x}</span>
+          <span class="text-brand-600 font-bold text-h3">{i + 1}</span><span class="font-semibold">{t}</span><span class="text-muted">{x}</span>
         </li>
       ))}
     </ol>
-    <p class="mt-3 text-sm text-muted">The steps are the proposed flow. The rules behind steps 4 and 5 are below.</p>
+    <p class="callout mt-4">The steps are the proposed flow. RSGs may not solicit or collect funds in the name of ISCB or the Student Council.</p>
 
-    <h2 class:list={['text-2xl font-bold mt-14', !anyRule && 'review-only']}>Rules</h2>
+    <h2 class:list={['text-h2 font-bold mt-14', !anyRule && 'review-only']}>Rules</h2>
     {!anyRule && <p class="no-review mt-14 text-muted max-w-2xl">Reimbursement and fee rules will be published here once confirmed. Until then, ask rsg@iscbsc.org before you commit to costs.</p>}
     <dl class:list={['mt-4 border-t border-rule', !anyRule && 'review-only']}>
       <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">Reimbursement</dt><dd>{f.reimbursementRules ?? <Tbc block what="what can be reimbursed, which receipts are needed, how fast and in which currency" />}</dd></div>
@@ -76,15 +80,26 @@ const faq = [
       <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">Largest grant</dt><dd>{f.maxPerEvent ?? <Tbc block what="maximum amount per event or per group" />}</dd></div>
     </dl>
 
-    <h2 class="text-2xl font-bold mt-14">Questions</h2>
+    <h2 class="font-bold mt-14 text-h2">Questions</h2>
     <div class="mt-4 border-t border-rule max-w-3xl">
       {faq.map(([q, a, link]) => (
         <details class:list={['border-b border-rule py-3', !a && 'review-only']}>
-          <summary class="font-semibold">{q}</summary>
+          <summary class="font-semibold text-body">{q}</summary>
           <div class="mt-2 text-muted">{a ?? <Tbc block />}{link && <> <a class="link" href={link}>More</a></>}</div>
         </details>
       ))}
     </div>
     <p class="mt-8">More questions? <a class="link" href="mailto:rsg@iscbsc.org?subject=Funding">rsg@iscbsc.org</a></p>
+  </div>
+  <Sidebar related={[{ label: 'Opportunities', href: '/opportunities/' }, { label: 'RSG renewal', href: '/rsgs/renewal/' }, { label: 'Internship Program', href: '/internships/' }, { label: 'Support us', href: '/support/' }]} contact={{ email: 'rsg@iscbsc.org', subject: 'Funding' }}>
+    <section>
+      <h2 class="font-bold">At a glance</h2>
+      <dl class="mt-2 divide-y divide-rule text-small">
+        <div class="py-2"><dt class="text-muted">RSG funding program</dt><dd class="font-medium">3 deadline-based calls a year</dd></div>
+        <div class="py-2"><dt class="text-muted">RSG Leader's Fellowship</dt><dd class="font-medium">2 fellowships, up to 1000 USD each</dd></div>
+        <div class="py-2"><dt class="text-muted">Who applies</dt><dd class="font-medium">Recognised RSGs and their leaders</dd></div>
+      </dl>
+    </section>
+  </Sidebar>
   </div>
 </Layout>

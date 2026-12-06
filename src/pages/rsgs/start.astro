@@ -1,4 +1,6 @@
 ---
+import Figure from '../../components/Figure.astro';
+import Sidebar from '../../components/Sidebar.astro';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SubNav from '../../components/SubNav.astro';
@@ -22,18 +24,19 @@ const roles = [
   <SubNav items={RSG_SECTION} />
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
     <div>
-      <h2 class="text-2xl font-bold">Five steps</h2>
+      <h2 class="font-bold text-h2">Five steps</h2>
       <ol class="mt-4 border-t border-rule">
         {steps.map(([t, x], i) => (
           <li class="grid gap-2 py-5 border-b border-rule md:grid-cols-[3rem_14rem_1fr] md:gap-6">
-            <span class="text-brand-600 font-bold text-xl">{i + 1}</span>
+            <span class="text-brand-600 font-bold text-h3">{i + 1}</span>
             <span class="font-semibold">{t}</span>
             <span class="text-muted leading-relaxed">{x}</span>
           </li>
         ))}
       </ol>
 
-      <h2 class="text-2xl font-bold mt-14">Who does what</h2>
+      <Figure class="mt-10 max-w-3xl" src="/images/gallery/ascs-2024-1.jpg" alt="Participants of the Asian Student Council Symposium 2024 in a conference room" caption="ASCS 2024, Okinawa, Japan" width={1400} height={1050} />
+      <h2 class="font-bold mt-14 text-h2">Who does what</h2>
       <dl class="mt-4 border-t border-rule">
         {roles.map(([t, x]) => (
           <div class="grid gap-1 py-4 border-b border-rule md:grid-cols-[12rem_1fr] md:gap-6"><dt class="font-semibold">{t}</dt><dd class="text-muted leading-relaxed">{x}</dd></div>
@@ -41,7 +44,7 @@ const roles = [
       </dl>
       <p class="mt-3 text-muted">Groups are free to add other leadership positions. Plan the tenure of the leadership and agree a way to nominate or elect the next one.</p>
 
-      <h2 class="text-2xl font-bold mt-14">What you get</h2>
+      <h2 class="font-bold mt-14 text-h2">What you get</h2>
       <ul class="mt-4 prose-sc !max-w-none list-disc pl-5">
         <li>A network across institutions, and connections with regional and international institutions.</li>
         <li>Leadership roles, access to the Student Council network, collaboration tools, support with event planning and help with marketing.</li>
@@ -49,7 +52,7 @@ const roles = [
         <li>Two-monthly meetings with the RSG Committee, where groups share their activities and hear what others are doing.</li>
       </ul>
 
-      <h2 class="text-2xl font-bold mt-14">Rules to know</h2>
+      <h2 class="font-bold mt-14 text-h2">Rules to know</h2>
       <ul class="mt-4 prose-sc !max-w-none list-disc pl-5">
         <li>RSGs may not solicit or collect funds in the name of ISCB or the Student Council.</li>
         <li>Membership of an RSG is not membership of ISCB. Members who want ISCB membership register with ISCB.</li>
@@ -58,14 +61,14 @@ const roles = [
         <li>An RSG operates in the region it was approved for. To work in another RSG's territory, get that RSG's agreement or cooperate with it, and inform the RSG Committee.</li>
         <li>Write the name as the Student Council's hierarchy implies: "ISCB SC RSG-name", never "ISCB RSG".</li>
       </ul>
-      <p class="mt-3 text-sm text-muted">Summarised from the RSG Start-up Kit and branding document. The kit dates from 2015; the Executive Team should confirm each point is still current.</p>
+      <p class="mt-3 text-small text-muted">Summarised from the RSG Start-up Kit and branding document. The kit dates from 2015; the Executive Team should confirm each point is still current.</p>
     </div>
-    <aside class="lg:border-l lg:border-rule lg:pl-8 self-start">
-      <h2 class="font-bold text-lg">Ready to apply?</h2>
+    <Sidebar related={[{ label: 'Renewal', href: '/rsgs/renewal/' }, { label: 'Resources', href: '/rsgs/resources/' }, { label: 'Mentoring', href: '/rsgs/mentoring/' }, { label: 'Funding', href: '/funding/' }]}>
+      <h2 class="font-bold text-body">Ready to apply?</h2>
       <p class="mt-2 text-muted">{all.length} groups have been recognised so far. The application is a Google Form.</p>
       <a class="btn btn-primary mt-4" href={FORMS.startRsg} rel="noopener">Application form</a>
       <p class="mt-5 text-muted">Questions: <a class="link" href="mailto:rsg@iscbsc.org?subject=ESTABLISHMENT">rsg@iscbsc.org</a>, with "ESTABLISHMENT" in the subject.</p>
       <p class="mt-5"><a class="link" href="/rsgs/mentoring/">Ask an experienced RSG to mentor you</a></p>
-    </aside>
+    </Sidebar>
   </div>
 </Layout>

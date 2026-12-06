@@ -1,4 +1,5 @@
 ---
+import Sidebar from '../../components/Sidebar.astro';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SubNav from '../../components/SubNav.astro';
@@ -25,50 +26,50 @@ const parts = [
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_21rem]">
     <div>
       <section aria-labelledby="dl" class="border-l-4 border-brand-400 pl-5 py-1">
-        <h2 id="dl" class="text-xl font-bold">Deadline</h2>
+        <h2 id="dl" class="font-bold text-h2">Deadline</h2>
         {deadline ? (
-          <p class="mt-2 text-lg"><strong>{fmt}</strong> <span id="days" data-date={deadline} class="text-muted">{left! >= 0 ? `(${left} days left)` : '(passed)'}</span></p>
+          <p class="mt-2"><strong>{fmt}</strong> <span id="days" data-date={deadline} class="text-muted">{left! >= 0 ? `(${left} days left)` : '(passed)'}</span></p>
         ) : (
           <div class="mt-2"><Tbc neutral="The deadline date will be published here." what="renewal deadline date" /><p class="mt-2 text-muted review-only">Once the date is set here, this block counts the days left.</p></div>
         )}
       </section>
 
-      <h2 class="text-2xl font-bold mt-12">What to prepare</h2>
+      <h2 class="font-bold mt-12 text-h2">What to prepare</h2>
       <p class="mt-2 text-muted max-w-2xl">A DOCX template keeps applications consistent. Delete the guidance text in italics, fill in the sections and export to PDF.</p>
       <ol class="mt-4 border-t border-rule">
         {parts.map(([t, x], i) => (
           <li class="grid gap-2 py-5 border-b border-rule md:grid-cols-[3rem_14rem_1fr] md:gap-6">
-            <span class="text-brand-600 font-bold text-xl">{i + 1}</span>
+            <span class="text-brand-600 font-bold text-h3">{i + 1}</span>
             <span class="font-semibold">{t}</span>
             <span class="text-muted leading-relaxed">{x}</span>
           </li>
         ))}
       </ol>
-      <p class="mt-4 max-w-2xl">Small, well-documented, feasible goals beat ambitious projects that burn the team out and make it hard to keep the RSG going.</p>
+      <p class="callout mt-6">Small, well-documented, feasible goals beat ambitious projects that burn the team out and make it hard to keep the RSG going.</p>
 
-      <h2 class="text-2xl font-bold mt-12">Reuse last year's answers</h2>
+      <h2 class="font-bold mt-12 text-h2">Reuse last year's answers</h2>
       <p class="mt-2 max-w-2xl text-muted">The template says it plainly: reuse elements from last year's application wherever you can. Your cover letter, organisation chart and transition plan usually change little, so start from the old file and update it.</p>
 
-      <h2 class="text-2xl font-bold mt-12">The name rule</h2>
+      <h2 class="font-bold mt-12 text-h2">The name rule</h2>
       <p class="mt-2 max-w-2xl">An RSG is part of the Student Council, and the Student Council is part of ISCB, so the name always follows that chain: <strong>ISCB SC RSG-name</strong>, with the hyphen. Do not write "ISCB RSG" without the SC.</p>
 
-      <h2 class="text-2xl font-bold mt-12">Groups due for renewal</h2>
+      <h2 class="font-bold mt-12 text-h2">Groups due for renewal</h2>
       <p class="mt-2 max-w-2xl text-muted">{current.length} groups are recognised for {currentYear}. {waiting.length} more have {currentYear - 1} as their latest recognition on the list and have not been renewed yet:</p>
       <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1">
         {waiting.map((r) => <li><a class="link" href={`/rsgs/${r.id}/`}>{r.data.name}</a></li>)}
       </ul>
     </div>
-    <aside class="lg:border-l lg:border-rule lg:pl-8 self-start">
-      <h2 class="font-bold text-lg">Submit</h2>
+    <Sidebar related={[{ label: 'Start an RSG', href: '/rsgs/start/' }, { label: 'Resources', href: '/rsgs/resources/' }, { label: 'Mentoring', href: '/rsgs/mentoring/' }, { label: 'Funding', href: '/funding/' }]}>
+      <h2 class="font-bold text-body">Submit</h2>
       <p class="mt-2 text-muted">Export the finished document to PDF and upload it at the end of the renewal Google Form.</p>
       <div class="mt-3">{facts.renewal.formUrl ? <a class="btn btn-primary" href={facts.renewal.formUrl} rel="noopener">Renewal form</a> : <Tbc what="renewal form link" />}</div>
       <div class="mt-2">{facts.renewal.templateUrl ? <a class="btn btn-outline mt-2" href={facts.renewal.templateUrl} rel="noopener">DOCX template</a> : <Tbc what="template download link" />}</div>
-      <h2 class="font-bold text-lg mt-8">Questions</h2>
+      <h2 class="font-bold mt-8 text-body">Questions</h2>
       <ul class="mt-2 space-y-2 text-muted">
         <li>Write to <a class="link" href="mailto:rsg-chair@iscbsc.org?subject=RENEWAL">rsg-chair@iscbsc.org</a> with "RENEWAL" in the subject (or "ESTABLISHMENT" for a new group).</li>
         <li>Faster: ask fellow RSGs in the <strong>#recognitions</strong> channel of the RSG community Slack.</li>
       </ul>
-    </aside>
+    </Sidebar>
   </div>
   <script is:inline>
     (function () {

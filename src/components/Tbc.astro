@@ -6,6 +6,6 @@ const { what, block = false, neutral } = Astro.props;
 const n = neutral ?? (block ? 'Published here once available.' : '');
 ---
 {block
-  ? <div class="tbc-block review-only" data-pagefind-ignore><p class="font-semibold text-brand-800">To be confirmed by the Executive Team</p>{what && <p class="mt-1 text-sm">{what}</p>}<slot /></div>
+  ? <div class="tbc-block review-only" data-pagefind-ignore><p class="font-semibold text-brand-800">To be confirmed by the Executive Team</p>{what && <p class="mt-1 text-small">{what}</p>}<slot /></div>
   : <span class="tbc review-only" data-pagefind-ignore>To be confirmed by the Executive Team{what ? `: ${what}` : ''}</span>}
 {n && <span class="no-review">{n}</span>}

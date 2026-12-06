@@ -13,5 +13,10 @@
       "url": "https://nf-co.re/events/2025/hackathon-march-2025/rsg-turkiye"
     }
   ],
-  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)",
+  "image": "/images/rsg-events/hackathon-nfcore-2025.jpg",
+  "imageAlt": "The team at the nf-core hackathon local site in Istanbul, March 2025",
+  "imageWidth": 1100,
+  "imageHeight": 825,
+  "imageSource": "https://rsg-turkiye.iscbsc.org/api/images/b9570e40-a9fa-4807-9928-092242b1ad3f.jpg"
 }

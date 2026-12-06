@@ -6,5 +6,7 @@
   "video": null,
   "date": null,
   "summary": "Kick-off 2025 with an inspiring episode as we chat with Dr. Augustin Luna, a Mexican-American first-generation college graduate and tenure-track investigator at the National Library of Medicine and the National Cancer Institute.\n\nDr. Luna’s research uses network biology and machine learning to improve clinical outcomes by studying how biological systems respond to changes, like treatments or diseases. His groundbreaking work has also helped to standardize how we organize and share biological data, making it easier to combine and analyze, especially in cancer research.\n\nPlease tune in for an engaging conversation that explores Dr. Augustin Luna’s career and his vision for the future of clinical research!\n\nEpisode Art Cover: Image from [“netboxr: Automated discovery of biological process modules by network analysis in R”](https://pubmed.ncbi.nlm.nih.gov/33137091/)",
-  "sourcePost": "https://iscbsc.org/podcast-6/"
+  "sourcePost": "https://iscbsc.org/podcast-6/",
+  "image": "/images/podcast/episode-06.jpg",
+  "imageAlt": "Artwork of Bioinfo Bridges episode 6"
 }

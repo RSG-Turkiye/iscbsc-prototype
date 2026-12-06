@@ -15,18 +15,18 @@ const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB'
   <PageHeader title="Opportunities" lead="Internships, fellowships, calls and positions run by the Student Council and its groups." />
   <div class="mx-auto max-w-6xl px-4 py-10">
     <form id="filters" class="grid gap-4 sm:grid-cols-2 max-w-2xl" aria-label="Filter opportunities">
-      <label class="block text-sm font-medium">Type
+      <label class="block text-small font-medium">Type
         <select data-f="type" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3"><option value="">All</option>{types.map((t) => <option value={t}>{TYPE[t]}</option>)}</select></label>
-      <label class="block text-sm font-medium">Region
+      <label class="block text-small font-medium">Region
         <select data-f="region" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3"><option value="">All</option>{regions.map((t) => <option value={t}>{t}</option>)}</select></label>
     </form>
     <p class="mt-4 text-muted"><span id="count">{items.length}</span> opportunities listed.</p>
     <ul class="mt-2 border-t border-rule">
       {items.map((o) => (
         <li class="grid gap-3 py-5 border-b border-rule lg:grid-cols-[9rem_1fr_16rem_auto] lg:gap-8 lg:items-start" data-item data-type={o.data.type} data-region={o.data.region}>
-          <span class="text-sm font-semibold text-brand-600">{TYPE[o.data.type]}</span>
-          <div class="min-w-0"><h2 class="font-semibold text-lg leading-snug">{o.data.title}</h2><p class="text-sm text-muted">{o.data.host} · {o.data.region}</p><p class="mt-1 text-muted leading-relaxed">{o.data.description}</p></div>
-          <div class="text-sm"><span class="block text-muted">Deadline</span>{deadline(o) ? day(deadline(o)!) : <Tbc neutral="To be announced" />}</div>
+          <span class="text-small font-semibold text-brand-600">{TYPE[o.data.type]}</span>
+          <div class="min-w-0"><h2 class="font-semibold text-body">{o.data.title}</h2><p class="text-small text-muted">{o.data.host} · {o.data.region}</p><p class="mt-1 text-muted leading-relaxed">{o.data.description}</p></div>
+          <div class="text-small"><span class="block text-muted">Deadline</span>{deadline(o) ? day(deadline(o)!) : <Tbc neutral="To be announced" />}</div>
           {o.data.link && <a class="link self-center" href={o.data.link}>{o.data.linkLabel}</a>}
         </li>
       ))}
@@ -34,7 +34,7 @@ const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB'
     <p id="none" hidden class="mt-4 border-l-4 border-brand-400 pl-4 py-1">No opportunities match these filters.</p>
 
     <section class="mt-14 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr]">
-      <h2 class="text-2xl font-bold">Submit an opportunity</h2>
+      <h2 class="font-bold text-h2">Submit an opportunity</h2>
       <div class="max-w-2xl">
         <p class="leading-relaxed">Running a call, a position or a fellowship? Send it to us. Submissions are reviewed by the Student Council before they appear on this page.</p>
         <div class="mt-4">{facts.forms.submitOpportunity ? <a class="btn btn-primary" href={facts.forms.submitOpportunity} rel="noopener">Submit an opportunity (Google Form)</a> : <Tbc what="submission form link" />}</div>

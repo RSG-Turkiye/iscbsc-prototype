@@ -13,5 +13,10 @@
       "url": "https://github.com/RSG-Turkiye/AnkaPy"
     }
   ],
-  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)",
+  "image": "/images/rsg-events/workshop-ankapy-2019.jpg",
+  "imageAlt": "The AnkaPy Python workshop classroom at Hacettepe University, November 2019",
+  "imageWidth": 1100,
+  "imageHeight": 825,
+  "imageSource": "https://rsg-turkiye.iscbsc.org/api/images/cda81d91-f812-4beb-86bd-621536d46507.jpg"
 }

@@ -1,4 +1,5 @@
 ---
+import Figure from '../components/Figure.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Tbc from '../components/Tbc.astro';
@@ -16,11 +17,12 @@ const funds = [
   <PageHeader title="Support the Student Council" lead="The Student Council is run by volunteers. Sponsors and donors pay for the things students cannot easily pay for themselves." />
   <div class="mx-auto max-w-6xl px-4 py-10">
     <section class="grid gap-6 lg:grid-cols-[1fr_2fr]">
-      <h2 class="text-2xl font-bold">Why support us</h2>
-      <p class="max-w-2xl leading-relaxed text-lg">The mission of the ISCB Student Council is to promote the development of the next generation of computational biologists, through scientific events, networking opportunities, trainings and workshops, educational resources and career advice.</p>
+      <h2 class="font-bold text-h2">Why support us</h2>
+      <p class="max-w-2xl">The mission of the ISCB Student Council is to promote the development of the next generation of computational biologists, through scientific events, networking opportunities, trainings and workshops, educational resources and career advice.</p>
     </section>
 
-    <h2 class="text-2xl font-bold mt-14">What support pays for</h2>
+    <Figure class="mt-10 max-w-3xl" src="/images/gallery/ascs-2025-2.jpg" alt="A crowd of symposium participants in front of the Asian Student Council Symposium 2025 banners" caption="ASCS 2025, Hong Kong" width={1400} height={596} />
+    <h2 class="font-bold mt-14 text-h2">What support pays for</h2>
     <ul class="mt-4 border-t border-rule">
       {funds.map(([t, x, h]) => (
         <li class="grid gap-2 py-5 border-b border-rule md:grid-cols-[12rem_1fr_auto] md:gap-8 md:items-baseline">
@@ -29,22 +31,22 @@ const funds = [
       ))}
     </ul>
 
-    <h2 class:list={['text-2xl font-bold mt-14', !anyTier && 'review-only']}>Sponsorship tiers</h2>
+    <h2 class:list={['text-h2 font-bold mt-14', !anyTier && 'review-only']}>Sponsorship tiers</h2>
     {!anyTier && <p class="no-review mt-14 text-muted max-w-2xl">Symposium teams have prepared sponsorship brochures for some editions. To talk about supporting the Student Council, write to the Executive Team below.</p>}
     <p class="mt-2 text-muted max-w-2xl review-only">Symposium teams have prepared sponsorship brochures for some editions. The tiers below are the structure for a single, Student Council-wide offer.</p>
     <div class:list={['mt-4 border-t border-rule', !anyTier && 'review-only']}>
       {s.tiers.map((t) => (
         <div class="grid gap-3 py-5 border-b border-rule md:grid-cols-[8rem_1fr_1fr_2fr] md:gap-6">
           <span class="font-semibold">{t.label}</span>
-          <span><span class="block text-sm text-muted">Name</span>{t.name ?? <Tbc />}</span>
-          <span><span class="block text-sm text-muted">Contribution</span>{t.amount ?? <Tbc />}</span>
-          <span><span class="block text-sm text-muted">What the sponsor receives</span>{t.benefits ?? <Tbc />}</span>
+          <span><span class="block text-small text-muted">Name</span>{t.name ?? <Tbc />}</span>
+          <span><span class="block text-small text-muted">Contribution</span>{t.amount ?? <Tbc />}</span>
+          <span><span class="block text-small text-muted">What the sponsor receives</span>{t.benefits ?? <Tbc />}</span>
         </div>
       ))}
     </div>
 
     <section class="mt-14 grid gap-6 lg:grid-cols-[1fr_2fr]">
-      <h2 class="text-2xl font-bold">Get in touch</h2>
+      <h2 class="font-bold text-h2">Get in touch</h2>
       <div class="max-w-2xl">
         <p class="leading-relaxed">Write to the Executive Team about sponsorship, donations or in-kind support.</p>
         <a class="btn btn-primary mt-4" href={`mailto:${contact}?subject=Sponsorship`}>{contact}</a>

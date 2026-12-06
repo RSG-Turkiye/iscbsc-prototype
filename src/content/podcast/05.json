@@ -6,5 +6,7 @@
   "video": null,
   "date": null,
   "summary": "In this episode, Gonzalo Parra, a Senior Postdoctoral Researcher at Barcelona Supercomputing Center and future member of the Board of Directors of the International Society of Computational Biology (ISCB), talks about his passion for structural bioinformatics and how the ISCB has shaped his scientific career.\n\nHe also discusses the recent Nobel Prize awardee program AlphaFold and his insights for the future in this field.\n\nFor more information about this podcast and the ISCB Student Council, visit our website at <https://iscbsc.org/>",
-  "sourcePost": "https://iscbsc.org/podcast-5/"
+  "sourcePost": "https://iscbsc.org/podcast-5/",
+  "image": "/images/podcast/episode-05.jpg",
+  "imageAlt": "Artwork of Bioinfo Bridges episode 5"
 }

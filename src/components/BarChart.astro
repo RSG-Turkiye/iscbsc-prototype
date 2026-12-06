@@ -22,8 +22,8 @@ const id = 'c' + Math.abs([...title].reduce((a, c) => a * 31 + c.charCodeAt(0), 
     })}
     <line x1={padL} x2={W - padL} y1={H - padB} y2={H - padB} class="stroke-rule" stroke-width="1.5" />
   </svg>
-  <figcaption class="mt-2 text-sm text-muted">{title} ({unit})</figcaption>
-  <table class="mt-3 text-sm w-full max-w-sm">
+  <figcaption class="mt-2 text-small text-muted">{title} ({unit})</figcaption>
+  <table class="mt-3 text-small w-full max-w-sm">
     <caption class="sr-only">{title}: data table</caption>
     <thead><tr class="text-left border-b border-rule"><th class="py-1 font-semibold">Year</th><th class="py-1 font-semibold">{unit}</th></tr></thead>
     <tbody>{data.map((d) => <tr class="border-b border-rule"><td class="py-1">{d.label}</td><td class="py-1">{d.value}</td></tr>)}</tbody>

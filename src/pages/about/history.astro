@@ -18,31 +18,31 @@ const stated = [
 <Layout title="History and impact">
   <PageHeader title="History and impact" lead="What the current site records about symposia, groups and programmes over the years." />
   <div class="mx-auto max-w-6xl px-4 py-10">
-    <h2 class="text-2xl font-bold">Dates the site states</h2>
+    <h2 class="font-bold text-h2">Dates the site states</h2>
     <ul class="mt-4 border-t border-rule">
       {stated.map((s) => (
-        <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[6rem_1fr_14rem] md:gap-6"><span class="font-bold text-brand-600 text-xl">{s.year}</span><span>{s.text}</span><a class="link text-sm" href={s.href}>{s.src}</a></li>
+        <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[6rem_1fr_14rem] md:gap-6"><span class="font-bold text-brand-600 text-h3">{s.year}</span><span>{s.text}</span><a class="link text-small" href={s.href}>{s.src}</a></li>
       ))}
     </ul>
-    <p class="mt-3 text-sm text-muted">The About page gives no founding date, so none is shown here.</p>
+    <p class="mt-3 text-small text-muted">The About page gives no founding date, so none is shown here.</p>
 
     <div class="mt-14 grid gap-12 lg:grid-cols-2">
       <section>
-        <h2 class="text-2xl font-bold">Symposia on record, by year</h2>
+        <h2 class="font-bold text-h2">Symposia on record, by year</h2>
         <div class="mt-4"><BarChart title="Symposia listed on this site, per year" desc={`Number of symposium editions listed for each year from ${years[0]} to ${years[years.length - 1]}.`} data={perYear} unit="symposia" /></div>
       </section>
       <section>
-        <h2 class="text-2xl font-bold">Groups by latest recognition</h2>
+        <h2 class="font-bold text-h2">Groups by latest recognition</h2>
         <div class="mt-4"><BarChart title="RSGs by year of latest recognition" desc="Number of Regional Student Groups whose latest recognition falls in each year." data={recog} unit="groups" /></div>
-        <p class="mt-3 text-sm text-muted">Each group is counted once, under its latest year of recognition. The site does not record earlier years.</p>
+        <p class="mt-3 text-small text-muted">Each group is counted once, under its latest year of recognition. The site does not record earlier years.</p>
       </section>
     </div>
 
-    <h2 class="text-2xl font-bold mt-14">Symposium editions</h2>
+    <h2 class="font-bold mt-14 text-h2">Symposium editions</h2>
     <div class="mt-4 border-t border-rule">
       {[...years].reverse().map((y) => (
         <section class="grid gap-2 py-4 border-b border-rule md:grid-cols-[6rem_1fr] md:gap-6">
-          <h3 class="font-bold text-brand-600 text-xl">{y}</h3>
+          <h3 class="font-bold text-brand-600 text-h3">{y}</h3>
           <ul>
             {events.filter((e) => e.data.year === y).sort((a, b) => (a.data.date ?? '').localeCompare(b.data.date ?? '')).map((e) => (
               <li class="py-1"><a class="link font-medium" href={`/events/${e.id}/`}>{e.data.title}</a><span class="text-muted"> · {SERIES[e.data.series].name}{e.data.edition ? `, ${e.data.edition} edition` : ''} · {dateLabel(e)}{e.data.place ? `, ${e.data.place}` : ''}</span></li>

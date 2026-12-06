@@ -1,4 +1,5 @@
 ---
+import Sidebar from '../components/Sidebar.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 // Every answer restates what the current site says; "source" is the page it comes from.
@@ -22,14 +23,17 @@ const faq = [
 ---
 <Layout title="FAQ">
   <PageHeader title="Frequently asked questions" lead="Short answers, each with a link to the page that has the details." />
-  <div class="mx-auto max-w-4xl px-4 py-10">
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
+  <div class="min-w-0">
     <div class="border-t border-rule">
       {faq.map(([q, a, href, label]) => (
         <details class="border-b border-rule py-4">
-          <summary class="font-semibold text-lg">{q}</summary>
+          <summary class="font-semibold text-body">{q}</summary>
           <p class="mt-2 leading-relaxed max-w-3xl">{a} <a class="link" href={href}>{label}</a></p>
         </details>
       ))}
     </div>
+  </div>
+  <Sidebar related={[{ label: 'Get involved', href: '/get-involved/' }, { label: 'Regional Student Groups', href: '/rsgs/' }, { label: 'Funding', href: '/funding/' }, { label: 'Contact', href: '/contact/' }]} contact={{ email: 'et@iscbsc.org', subject: 'Question' }}></Sidebar>
   </div>
 </Layout>

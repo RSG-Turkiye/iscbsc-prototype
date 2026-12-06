@@ -49,6 +49,7 @@ const events = defineCollection({
     hero: z.string().nullable().default(null),
     website: z.url().nullable().default(null),
     contact: z.string().nullable().default(null),
+    gallery: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string(), width: z.number().int(), height: z.number().int() })).default([]),
     deadlines: z.array(z.object({ label: z.string(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })).default([]),
     sourcePost: z.url(),
   }),
@@ -90,6 +91,8 @@ const podcast = defineCollection({
     video: z.url().nullable().default(null),
     date: z.string().nullable().default(null), // the site's post dates are batch-import dates, so unused
     summary: z.string(),
+    image: z.string().nullable().default(null),
+    imageAlt: z.string().nullable().default(null),
     sourcePost: z.url(),
   }),
 });
@@ -131,6 +134,11 @@ const rsgEvents = defineCollection({
     location: z.string().nullable().default(null),
     description: z.string().nullable().default(null),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    image: z.string().nullable().default(null),
+    imageAlt: z.string().nullable().default(null),
+    imageWidth: z.number().int().nullable().default(null),
+    imageHeight: z.number().int().nullable().default(null),
+    imageSource: z.string().nullable().default(null),
     source: z.string().default(''),
   }),
 });

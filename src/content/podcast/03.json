@@ -6,5 +6,7 @@
   "video": null,
   "date": null,
   "summary": "This trailer introduces “BioInfo Bridges,” the official podcast of the International Society of Bioinformatics and Computational Biology Student Council (ISCB-SC).\n\nHosted by enthusiastic community members, the episode sets the stage for a series dedicated to exploring the latest advances in the field and sharing experiences from students, researchers, and professionals. Listeners can expect interviews with experts, discussions on various research topics, personal stories from the field, and tips for career advancement.\n\nBioInfo Bridges invites everyone interested in bioinformatics and computational biology to join our journey and become part of this growing global community.",
-  "sourcePost": "https://iscbsc.org/podcast-3/"
+  "sourcePost": "https://iscbsc.org/podcast-3/",
+  "image": "/images/podcast/episode-03.jpg",
+  "imageAlt": "Artwork of Bioinfo Bridges episode 3"
 }

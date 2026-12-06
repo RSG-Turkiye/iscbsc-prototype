@@ -13,18 +13,18 @@ const byPage = [...new Set(rows.map((r) => r.page))];
   <meta name="robots" content="noindex, nofollow" />
   <PageHeader title="Facts still to supply" lead="Everything the Executive Team has to confirm before the site is complete." />
   <div class="mx-auto max-w-6xl px-4 py-10" data-pagefind-ignore>
-    <p class="max-w-3xl text-lg leading-relaxed">{rows.reduce((n, r) => n + r.n, 0)} facts are still empty in <code>src/data/facts.json</code>, and {OTHER_MISSING.length} more points need a decision. Add <code>?review</code> to the address of any page to see where each one belongs; <code>?review=off</code> turns it off again.</p>
-    <h2 class="text-2xl font-bold mt-10">Empty facts</h2>
+    <p class="max-w-3xl">{rows.reduce((n, r) => n + r.n, 0)} facts are still empty in <code>src/data/facts.json</code>, and {OTHER_MISSING.length} more points need a decision. Add <code>?review</code> to the address of any page to see where each one belongs; <code>?review=off</code> turns it off again.</p>
+    <h2 class="font-bold mt-10 text-h2">Empty facts</h2>
     <ul class="mt-3 border-t border-rule">
       {rows.map((r) => (
         <li class="grid gap-1 py-3 border-b border-rule md:grid-cols-[1fr_14rem_16rem] md:gap-6">
           <span class="font-medium">{r.label}{r.n > 1 && <span class="text-muted"> (x{r.n})</span>}</span>
           <a class="link" href={r.href}>{r.page}</a>
-          <code class="text-sm text-muted">{r.path}</code>
+          <code class="text-small text-muted">{r.path}</code>
         </li>
       ))}
     </ul>
-    <h2 class="text-2xl font-bold mt-10">Other open points</h2>
+    <h2 class="font-bold mt-10 text-h2">Other open points</h2>
     <ul class="mt-3 border-t border-rule">
       {OTHER_MISSING.map((r) => <li class="grid gap-1 py-3 border-b border-rule md:grid-cols-[1fr_14rem] md:gap-6"><span class="font-medium">{r.label}</span><a class="link" href={r.href}>{r.page}</a></li>)}
     </ul>

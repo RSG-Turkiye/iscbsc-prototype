@@ -24,55 +24,55 @@ const byMonth = (list: typeof items) => {
   </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10">
     <form id="filters" class="grid gap-4 sm:grid-cols-3" aria-label="Filter the calendar">
-      <label class="block text-sm font-medium">Type or series
+      <label class="block text-small font-medium">Type or series
         <select data-f="group" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3">
           <option value="">All</option>
           <optgroup label="Symposium series">{seriesNames.map((g) => <option value={g}>{g}</option>)}</optgroup>
           <optgroup label="Regional Student Group">{rsgNames.map((g) => <option value={g}>{g}</option>)}</optgroup>
         </select>
       </label>
-      <label class="block text-sm font-medium">Region
+      <label class="block text-small font-medium">Region
         <select data-f="region" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3">
           <option value="">All</option>{regions.map((g) => <option value={g}>{g}</option>)}
         </select>
       </label>
-      <label class="block text-sm font-medium">Kind
+      <label class="block text-small font-medium">Kind
         <select data-f="kind" class="mt-1 block w-full min-h-11 rounded border border-rule bg-white px-3">
           <option value="">All</option><option>Symposium</option><option>RSG event</option>
         </select>
       </label>
     </form>
 
-    <h2 class="text-2xl font-bold mt-10">Upcoming</h2>
+    <h2 class="font-bold mt-10 text-h2">Upcoming</h2>
     {upcoming.length === 0
       ? <p class="mt-3 border-l-4 border-brand-400 pl-4 py-1 max-w-2xl">Nothing is scheduled yet. Symposium dates and RSG events appear here as soon as they are added.</p>
       : byMonth(upcoming.slice().sort((a, b) => a.start.localeCompare(b.start))).map(([m, list]) => (
-        <section class="mt-6" data-month><h3 class="font-bold border-b-2 border-brand-500 pb-1">{m}</h3>
+        <section class="mt-6" data-month><h3 class="font-bold border-b-2 border-brand-500 pb-1 text-h3">{m}</h3>
           <ul>{list.map((i) => (
             <li class="py-3 border-b border-rule grid gap-1 md:grid-cols-[13rem_1fr_9rem] md:gap-6" data-item data-group={i.group} data-region={i.region} data-kind={i.kind}>
-              <span class="text-sm text-muted">{fmtRange(i)}</span>
-              <span class="min-w-0"><a class="font-semibold link" href={i.href}>{i.title}</a>{i.place && <span class="block text-sm">{i.place}</span>}</span>
-              <span class="text-sm text-muted">{i.group}</span>
+              <span class="text-small text-muted">{fmtRange(i)}</span>
+              <span class="min-w-0"><a class="font-semibold link" href={i.href}>{i.title}</a>{i.place && <span class="block text-small">{i.place}</span>}</span>
+              <span class="text-small text-muted">{i.group}</span>
             </li>))}</ul>
         </section>))}
 
-    <h2 class="text-2xl font-bold mt-12">Past events</h2>
+    <h2 class="font-bold mt-12 text-h2">Past events</h2>
     <p class="mt-1 text-muted">{past.length} events, most recent first.</p>
     {byMonth(past).map(([m, list]) => (
       <section class="mt-6" data-month>
-        <h3 class="font-bold border-b-2 border-brand-500 pb-1">{m}</h3>
+        <h3 class="font-bold border-b-2 border-brand-500 pb-1 text-h3">{m}</h3>
         <ul>{list.map((i) => (
           <li class="py-3 border-b border-rule grid gap-1 md:grid-cols-[13rem_1fr_9rem] md:gap-6" data-item data-group={i.group} data-region={i.region} data-kind={i.kind}>
-            <span class="text-sm text-muted">{fmtRange(i)}</span>
-            <span class="min-w-0"><a class="font-semibold link" href={i.href} rel={i.external ? 'noopener' : undefined}>{i.title}</a>{i.place && <span class="block text-sm">{i.place}</span>}</span>
-            <span class="text-sm text-muted">{i.group}</span>
+            <span class="text-small text-muted">{fmtRange(i)}</span>
+            <span class="min-w-0"><a class="font-semibold link" href={i.href} rel={i.external ? 'noopener' : undefined}>{i.title}</a>{i.place && <span class="block text-small">{i.place}</span>}</span>
+            <span class="text-small text-muted">{i.group}</span>
           </li>))}</ul>
       </section>))}
     <p id="none" hidden class="mt-6 border-l-4 border-brand-400 pl-4 py-1">No events match these filters.</p>
-    {undated > 0 && <p class="mt-8 text-sm text-muted">{undated} symposia are not shown because their dates are not confirmed. <a class="link" href="/volunteer/">Help fill in the gaps</a>.</p>}
+    {undated > 0 && <p class="mt-8 text-small text-muted">{undated} symposia are not shown because their dates are not confirmed. <a class="link" href="/volunteer/">Help fill in the gaps</a>.</p>}
 
     <section id="add" class="mt-14 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr] scroll-mt-6">
-      <h2 class="text-2xl font-bold">Add your RSG event</h2>
+      <h2 class="font-bold text-h2">Add your RSG event</h2>
       <div class="max-w-2xl">
         <p class="leading-relaxed">Webinars, workshops, hackathons, meetups, symposia: if your Regional Student Group is running it, tell us the title, date, place and a link. It will appear here, on your group's page and in the calendar feed.</p>
         <div class="mt-4">{facts.forms.addEvent ? <a class="btn btn-primary" href={facts.forms.addEvent} rel="noopener">Add an event (Google Form)</a> : <Tbc what="event submission form link" />}</div>

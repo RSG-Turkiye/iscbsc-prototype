@@ -29,20 +29,20 @@ const groups = [
   <div class="mx-auto max-w-6xl px-4 py-10">
     {groups.map((g) => (
       <section class="mb-10">
-        <h2 class="text-xl font-bold border-b-2 border-brand-500 pb-2">{g.title}</h2>
+        <h2 class="font-bold border-b-2 border-brand-500 pb-2 text-h2">{g.title}</h2>
         <ul>
           {g.rows.map(([mail, what, src]) => (
             <li class="grid gap-x-6 gap-y-1 py-3 border-b border-rule md:grid-cols-[18rem_1fr_14rem] md:items-baseline">
               <a class="link font-semibold" href={`mailto:${mail}`}>{mail}</a>
               <span>{what}</span>
-              <span class="text-sm text-muted">Found on: {src}</span>
+              <span class="text-small text-muted">Found on: {src}</span>
             </li>
           ))}
         </ul>
       </section>
     ))}
     <section>
-      <h2 class="text-xl font-bold border-b-2 border-brand-500 pb-2">Online</h2>
+      <h2 class="font-bold border-b-2 border-brand-500 pb-2 text-h2">Online</h2>
       <ul class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
         {SOCIAL.map((s) => <li><a class="link" href={s.href} rel="noopener">{s.name}</a></li>)}
       </ul>

@@ -8,5 +8,10 @@
   "location": "Yıldız Technical University, Istanbul",
   "description": "A two-day molecular docking hackathon run with the YTÜ BİYOGEN student club.",
   "links": [],
-  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)",
+  "image": "/images/rsg-events/hackathon-docking-2025.jpg",
+  "imageAlt": "Organisers and winners at the Dock'n Roll docking hackathon, December 2025",
+  "imageWidth": 1100,
+  "imageHeight": 825,
+  "imageSource": "https://rsg-turkiye.iscbsc.org/api/images/61399fd8-6916-4186-827b-d7ba4d625dd9.jpg"
 }

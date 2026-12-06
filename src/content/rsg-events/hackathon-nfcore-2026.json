@@ -21,5 +21,10 @@
       "url": "https://training.nextflow.io/latest/tr/"
     }
   ],
-  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)",
+  "image": "/images/rsg-events/hackathon-nfcore-2026.jpg",
+  "imageAlt": "Participants working at the nf-core hackathon local site at Istanbul Kent University, March 2026",
+  "imageWidth": 1100,
+  "imageHeight": 825,
+  "imageSource": "https://rsg-turkiye.iscbsc.org/api/images/8d0e7b7f-f441-4876-9f22-e586a295c443.jpg"
 }

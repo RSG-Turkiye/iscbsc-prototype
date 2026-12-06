@@ -21,7 +21,7 @@ rows.sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s) || a.r.data.name.loc
   <PageHeader title="RSG website status" lead="Which group websites work, which have moved and which show recent activity." />
   <SubNav items={RSG_SECTION} />
   <div class="mx-auto max-w-6xl px-4 py-10">
-    <p class="text-xl leading-relaxed max-w-3xl">Of {all.length} listed groups, {count('live')} have a working website, {redirOk} redirect to a working site at another address, {unrelated} {unrelated === 1 ? 'redirects' : 'redirect'} to an unrelated site, {count('dead')} are not reachable, {count('placeholder')} show only a placeholder, {count('compromised')} {count('compromised') === 1 ? 'has' : 'have'} been compromised and {count('no-website')} {count('no-website') === 1 ? 'has' : 'have'} no website listed. {recent} show dated activity within the last year.</p>
+    <p class="max-w-3xl">Of {all.length} listed groups, {count('live')} have a working website, {redirOk} redirect to a working site at another address, {unrelated} {unrelated === 1 ? 'redirects' : 'redirect'} to an unrelated site, {count('dead')} are not reachable, {count('placeholder')} show only a placeholder, {count('compromised')} {count('compromised') === 1 ? 'has' : 'have'} been compromised and {count('no-website')} {count('no-website') === 1 ? 'has' : 'have'} no website listed. {recent} show dated activity within the last year.</p>
     <p class="mt-3 text-muted max-w-3xl">Checked by hand on 6 December 2026. The Web Committee can recheck every site with <code>tools/check-rsg-sites.mjs</code>. Sites that are dead, placeholders, compromised or redirect to an unrelated site are never linked from this website.</p>
     <table class="status mt-8 w-full text-left">
       <thead class="hidden md:table-header-group"><tr class="border-b-2 border-brand-500"><th class="py-2 pr-4">Group</th><th class="py-2 pr-4">Website</th><th class="py-2 pr-4">Last activity</th><th class="py-2 pr-4">Checked</th><th class="py-2">Note</th></tr></thead>
@@ -29,9 +29,9 @@ rows.sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s) || a.r.data.name.loc
         {rows.map(({ r, s, note }) => (
           <tr class="block md:table-row border-b border-rule py-3 md:py-0">
             <th scope="row" class="block md:table-cell md:py-3 pr-4 font-semibold"><a class="link" href={`/rsgs/${r.id}/`}>{r.data.name}</a></th>
-            <td class="block md:table-cell md:py-3 pr-4"><span class="md:hidden text-muted text-sm">Website: </span>{LABEL[s]}</td>
-            <td class="block md:table-cell md:py-3 pr-4"><span class="md:hidden text-muted text-sm">Last activity: </span>{r.data.lastActivity ? activityDate(r.data.lastActivity) : 'None found'}{r.data.lastActivity && <span class="text-muted"> · {activityLabel(r.data.lastActivity).startsWith('Active') ? 'recent' : 'older'}</span>}</td>
-            <td class="block md:table-cell md:py-3 pr-4"><span class="md:hidden text-muted text-sm">Checked: </span>{r.data.siteChecked ? activityDate(r.data.siteChecked) : 'Not checked'}</td>
+            <td class="block md:table-cell md:py-3 pr-4"><span class="md:hidden text-muted text-small">Website: </span>{LABEL[s]}</td>
+            <td class="block md:table-cell md:py-3 pr-4"><span class="md:hidden text-muted text-small">Last activity: </span>{r.data.lastActivity ? activityDate(r.data.lastActivity) : 'None found'}{r.data.lastActivity && <span class="text-muted"> · {activityLabel(r.data.lastActivity).startsWith('Active') ? 'recent' : 'older'}</span>}</td>
+            <td class="block md:table-cell md:py-3 pr-4"><span class="md:hidden text-muted text-small">Checked: </span>{r.data.siteChecked ? activityDate(r.data.siteChecked) : 'Not checked'}</td>
             <td class="block md:table-cell md:py-3 text-muted">{note}</td>
           </tr>
         ))}

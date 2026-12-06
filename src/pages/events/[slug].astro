@@ -1,7 +1,9 @@
 ---
+import Sidebar from '../../components/Sidebar.astro';
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import Figure from '../../components/Figure.astro';
 import { dateLabel, isPast, SERIES } from '../../lib/data';
 
 export async function getStaticPaths() {
@@ -21,40 +23,45 @@ const rows = [
 ---
 <Layout title={d.title} description={`${SERIES[d.series].name} ${d.year}`}>
   <PageHeader title={d.title} lead={`${d.edition ? d.edition + ' ' : ''}${SERIES[d.series].name}`}>
-    <p class="mt-4 text-sm"><a class="underline text-brand-100 hover:text-white" href="/events/">All events</a></p>
+    <p class="mt-4 text-small"><a class="underline text-brand-100 hover:text-white" href="/events/">All events</a></p>
   </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
     <article>
       {d.hero && <img src={d.hero} alt={`${d.title} banner`} class="w-full rounded border border-rule" loading="eager" />}
       <div class="prose-sc mt-6"><Content /></div>
+      {d.gallery.length > 0 && (
+        <section class="mt-10"><h2 class="text-h2 font-bold">Photos</h2>
+          <ul class="mt-3 grid gap-4 sm:grid-cols-2">{d.gallery.map((g) => <li><Figure src={g.src} alt={g.alt} caption={g.caption} width={g.width} height={g.height} /></li>)}</ul>
+        </section>
+      )}
       {d.deadlines.length > 0 && (
-        <section class="mt-8"><h2 class="text-xl font-bold">Key dates</h2>
+        <section class="mt-8"><h2 class="font-bold text-h2">Key dates</h2>
           <ul class="mt-2 border-t border-rule max-w-xl">{d.deadlines.map((x) => <li class="flex justify-between gap-4 py-2 border-b border-rule"><span>{x.label}</span><span class="text-muted">{new Date(x.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span></li>)}</ul>
         </section>
       )}
       <section class="mt-10 border-t border-rule pt-6">
-        <h2 class="text-xl font-bold">About the {d.series} series</h2>
+        <h2 class="font-bold text-h2">About the {d.series} series</h2>
         <p class="mt-2 max-w-2xl text-muted leading-relaxed">{SERIES[d.series].name}. {SERIES[d.series].blurb}</p>
         {others.length > 0 && (
           <>
-            <h3 class="mt-5 font-semibold">Other editions</h3>
+            <h3 class="mt-5 font-semibold text-h3">Other editions</h3>
             <ul class="mt-1 flex flex-wrap gap-x-5 gap-y-1">{others.map((o) => <li><a class="link" href={`/events/${o.id}/`}>{o.data.title}</a></li>)}</ul>
           </>
         )}
       </section>
-      <p class="mt-8 text-sm text-muted">Text from the original page: <a class="link" href={d.sourcePost} rel="noopener">{d.sourcePost}</a>. Programme, speakers and registration details are on the original page.</p>
+      <p class="mt-8 text-small text-muted">Text from the original page: <a class="link" href={d.sourcePost} rel="noopener">{d.sourcePost}</a>. Programme, speakers and registration details are on the original page.</p>
     </article>
-    <aside class="lg:border-l lg:border-rule lg:pl-8">
-      <h2 class="font-bold text-lg">Details</h2>
+    <Sidebar related={[{ label: 'All symposia', href: '/events/' }, { label: 'Shared calendar', href: '/calendar/' }, { label: 'Deadlines', href: '/deadlines/' }, { label: 'Organise a symposium', href: '/events/organise/' }]}>
+      <h2 class="font-bold text-body">Details</h2>
       <dl class="mt-3 divide-y divide-rule">
         {rows.map(([k, v]) => (
-          <div class="py-3"><dt class="text-sm text-muted">{k}</dt><dd class="font-medium">{v}</dd></div>
+          <div class="py-3"><dt class="text-small text-muted">{k}</dt><dd class="font-medium">{v}</dd></div>
         ))}
-        {d.dateNote && d.date && <div class="py-3"><dt class="text-sm text-muted">Note</dt><dd>{d.dateNote}</dd></div>}
-        {d.website && <div class="py-3"><dt class="text-sm text-muted">Website</dt><dd><a class="link" href={d.website} rel="noopener">{d.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd></div>}
-        {d.contact && <div class="py-3"><dt class="text-sm text-muted">Contact</dt><dd><a class="link" href={`mailto:${d.contact}`}>{d.contact}</a></dd></div>}
+        {d.dateNote && d.date && <div class="py-3"><dt class="text-small text-muted">Note</dt><dd>{d.dateNote}</dd></div>}
+        {d.website && <div class="py-3"><dt class="text-small text-muted">Website</dt><dd><a class="link" href={d.website} rel="noopener">{d.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd></div>}
+        {d.contact && <div class="py-3"><dt class="text-small text-muted">Contact</dt><dd><a class="link" href={`mailto:${d.contact}`}>{d.contact}</a></dd></div>}
       </dl>
       {!isPast(event) && d.website && <a class="btn btn-primary mt-4" href={d.website} rel="noopener">Event website</a>}
-    </aside>
+    </Sidebar>
   </div>
 </Layout>

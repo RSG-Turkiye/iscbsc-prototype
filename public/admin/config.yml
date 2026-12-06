@@ -319,6 +319,33 @@ collections:
             time_format: false
             format: "YYYY-MM-DD"
             picker_utc: true
+      - name: "gallery"
+        label: "Photos"
+        widget: "list"
+        required: false
+        fields:
+          - name: "src"
+            label: "src"
+            widget: "image"
+            required: true
+          - name: "alt"
+            label: "alt"
+            widget: "string"
+            required: true
+          - name: "caption"
+            label: "caption"
+            widget: "string"
+            required: true
+          - name: "width"
+            label: "width"
+            widget: "number"
+            required: false
+            value_type: "int"
+          - name: "height"
+            label: "height"
+            widget: "number"
+            required: false
+            value_type: "int"
       - name: "sourcePost"
         label: "Source address"
         widget: "string"
@@ -407,6 +434,29 @@ collections:
             label: "url"
             widget: "string"
             required: true
+      - name: "image"
+        label: "Photo"
+        widget: "image"
+        required: false
+      - name: "imageAlt"
+        label: "Photo description"
+        widget: "string"
+        required: false
+      - name: "imageWidth"
+        label: "imageWidth"
+        widget: "number"
+        required: false
+        value_type: "int"
+      - name: "imageHeight"
+        label: "imageHeight"
+        widget: "number"
+        required: false
+        value_type: "int"
+      - name: "imageSource"
+        label: "imageSource"
+        widget: "string"
+        required: false
+        hint: "Where the photo came from."
       - name: "source"
         label: "source"
         widget: "string"
@@ -556,6 +606,14 @@ collections:
         label: "summary"
         widget: "text"
         required: true
+      - name: "image"
+        label: "Episode artwork"
+        widget: "image"
+        required: false
+      - name: "imageAlt"
+        label: "imageAlt"
+        widget: "string"
+        required: false
       - name: "sourcePost"
         label: "Source address"
         widget: "string"

@@ -17,5 +17,10 @@
       "url": "https://symposium.rsg-turkiye.iscbsc.org/editions/2024/"
     }
   ],
-  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)",
+  "image": "/images/rsg-events/workshop-nextflow-symposium-2024.jpg",
+  "imageAlt": "Group photo from the 11th Student Symposium, November 2024",
+  "imageWidth": 1100,
+  "imageHeight": 825,
+  "imageSource": "https://rsg-turkiye.iscbsc.org/api/images/ae500d31-27f0-4169-ad28-200cfbb0535d.jpg"
 }

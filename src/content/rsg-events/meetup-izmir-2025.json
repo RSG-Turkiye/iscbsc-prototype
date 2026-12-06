@@ -8,5 +8,10 @@
   "location": "Alsancak, İzmir",
   "description": "An informal afternoon for people in bioinformatics around İzmir: updates from RSG-Türkiye, research projects, and how to get involved with RSG-Türkiye and the ISCB Student Council.",
   "links": [],
-  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)",
+  "image": "/images/rsg-events/meetup-izmir-2025.jpg",
+  "imageAlt": "Participants of the İzmir get-together, November 2025",
+  "imageWidth": 1100,
+  "imageHeight": 733,
+  "imageSource": "https://rsg-turkiye.iscbsc.org/api/images/eb81e2be-93c3-4a02-9469-f7402dba53ad.jpg"
 }

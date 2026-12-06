@@ -5,17 +5,19 @@ import { getPodcast, mdLite } from '../lib/data';
 const eps = await getPodcast();
 ---
 <Layout title="Podcast">
-  <PageHeader title="Podcast: Bioinfo Bridges" lead="The official podcast of the ISCB Student Council: interviews with experts, research topics, personal stories and career tips." />
+  <PageHeader title="Podcast: Bioinfo Bridges" lead="The official podcast of the ISCB Student Council: interviews with experts, research topics, personal stories and career tips.">
+    <img src="/images/podcast/cover.jpg" alt="Bioinfo Bridges, the ISCB Student Council official podcast" width="480" height="476" class="mt-5 size-28 rounded" />
+  </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10">
     <p class="text-muted">{eps.length} episodes. Webinars are on the <a class="link" href="https://www.youtube.com/@ISCBSCWebinars" rel="noopener">ISCB SC Webinars YouTube channel</a>.</p>
     <ol class="mt-4 border-t border-rule">
       {eps.map((p) => {
         const paras = p.data.summary.split('\n\n');
         return (
-          <li class="py-6 border-b border-rule [overflow-wrap:anywhere] grid gap-2 md:grid-cols-[7rem_1fr] md:gap-8">
-            <p class="text-muted font-medium">Episode {p.data.episode}</p>
+          <li class="py-6 border-b border-rule [overflow-wrap:anywhere] grid gap-2 md:grid-cols-[8rem_1fr] md:gap-8">
+            <div>{p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} width="480" height="480" loading="lazy" class="w-28 h-auto rounded-sm border border-rule" />}<p class="mt-1 text-muted font-medium">Episode {p.data.episode}</p></div>
             <div class="min-w-0">
-              <h2 class="text-xl font-bold leading-snug">{p.data.title ?? `Episode ${p.data.episode}`}</h2>
+              <h2 class="font-bold text-h3">{p.data.title ?? `Episode ${p.data.episode}`}</h2>
               <p class="mt-2 max-w-3xl leading-relaxed">{paras[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}</p>
               <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1">
                 <a class="link font-medium" href={p.data.spotify} rel="noopener">Listen on Spotify</a>
@@ -23,8 +25,8 @@ const eps = await getPodcast();
               </div>
               {paras.length > 1 && (
                 <details class="mt-3">
-                  <summary class="text-brand-600 font-medium">More about this episode</summary>
-                  <div class="prose-sc mt-2 text-[0.9375rem]" set:html={mdLite(paras.slice(1).join('\n\n'))} />
+                  <summary class="text-brand-600 font-medium text-body">More about this episode</summary>
+                  <div class="prose-sc mt-2 text-ui" set:html={mdLite(paras.slice(1).join('\n\n'))} />
                 </details>
               )}
             </div>

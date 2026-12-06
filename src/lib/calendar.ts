@@ -13,6 +13,7 @@ export interface CalItem {
   place: string | null;
   description: string | null;
   precision: 'day' | 'month';
+  image: { src: string; alt: string; width: number; height: number } | null;
   href: string;
   external: boolean;
 }
@@ -33,7 +34,7 @@ export async function getCalendar() {
     if (!e.data.date) { undated++; continue; }
     items.push({
       id: `sc-${e.id}`, title: e.data.title, start: e.data.date, end: e.data.date, kind: 'Symposium', group: e.data.series,
-      rsgId: null, region: SERIES_REGION[e.data.series], place: e.data.place, description: null, precision: 'day', href: `/events/${e.id}/`, external: false,
+      rsgId: null, region: SERIES_REGION[e.data.series], place: e.data.place, description: null, precision: 'day', image: null, href: `/events/${e.id}/`, external: false,
     });
   }
   for (const e of rsgEvents) {
@@ -44,7 +45,8 @@ export async function getCalendar() {
     items.push({
       id: `rsg-${e.id}`, title: e.data.title, start, end, kind: 'RSG event',
       group: r?.data.name ?? e.data.rsg, rsgId: e.data.rsg, region: r?.data.region ?? 'International', place: e.data.location,
-      description: e.data.description, precision: e.data.precision, href: e.data.links[0]?.url ?? `/rsgs/${e.data.rsg}/`, external: !!e.data.links[0],
+      description: e.data.description, precision: e.data.precision,
+      image: e.data.image && e.data.imageWidth && e.data.imageHeight ? { src: e.data.image, alt: e.data.imageAlt ?? e.data.title, width: e.data.imageWidth, height: e.data.imageHeight } : null, href: e.data.links[0]?.url ?? `/rsgs/${e.data.rsg}/`, external: !!e.data.links[0],
     });
   }
   items.sort((a, b) => a.start.localeCompare(b.start));

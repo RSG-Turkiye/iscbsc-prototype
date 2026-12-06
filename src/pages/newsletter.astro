@@ -13,31 +13,31 @@ const label = (m: string) => new Date(m + '-15T12:00:00Z').toLocaleDateString('e
   <div class="mx-auto max-w-6xl px-4 py-10">
     <section aria-labelledby="digest" class:list={['grid gap-8 lg:grid-cols-[1fr_1fr] pb-10 border-b border-rule', !facts.forms.digest && 'review-only']}>
       <div>
-        <h2 id="digest" class="text-2xl font-bold">Get the monthly digest by email</h2>
+        <h2 id="digest" class="font-bold text-h2">Get the monthly digest by email</h2>
         <p class="mt-3 max-w-xl leading-relaxed">One email a month with what is new across the Student Council: symposia and RSG events, calls for funding and volunteers, new podcast episodes. The same news is announced in Slack, but not everyone can follow a busy channel, so the digest carries the same information to your inbox.</p>
         <div class="mt-4">{facts.forms.digest ? <a class="btn btn-primary" href={facts.forms.digest} rel="noopener">Subscribe (Google Form)</a> : <Tbc what="digest sign-up form link" />}</div>
       </div>
       <div>
-        <h3 class="font-semibold">Other ways to follow</h3>
+        <h3 class="font-semibold text-h3">Other ways to follow</h3>
         <ul class="mt-2 divide-y divide-rule border-y border-rule">
-          <li class="py-3"><span class="font-medium">Slack</span> <span class="text-muted block text-sm">Day-to-day announcements and the RSG community.</span> {facts.forms.slack ? <a class="link" href={facts.forms.slack} rel="noopener">Join the Slack</a> : <Tbc what="Slack invite link" />}</li>
+          <li class="py-3"><span class="font-medium">Slack</span> <span class="text-muted block text-small">Day-to-day announcements and the RSG community.</span> {facts.forms.slack ? <a class="link" href={facts.forms.slack} rel="noopener">Join the Slack</a> : <Tbc what="Slack invite link" />}</li>
           {SOCIAL.slice(0, 4).map((s) => <li class="py-3"><a class="link font-medium" href={s.href} rel="noopener">{s.name}</a></li>)}
         </ul>
       </div>
     </section>
-    <h2 class="text-2xl font-bold mt-10">Archive</h2>
+    <h2 class="font-bold mt-10 text-h2">Archive</h2>
     <p class="mt-2 text-muted">{items.length} issues are on the current site.</p>
     <ul class="mt-4 border-t border-rule">
       {items.map((n) => (
         <li class="py-8 border-b border-rule grid gap-6 md:grid-cols-[14rem_1fr]">
           {n.data.cover && <img src={n.data.cover} alt={`Cover of ${n.data.title}`} loading="lazy" class="w-full max-w-56 rounded border border-rule" />}
           <div class="min-w-0">
-            <h2 class="text-xl font-bold">{n.data.title}</h2>
+            <h2 class="font-bold text-h2">{n.data.title}</h2>
             <p class="text-muted">{label(n.data.month)}</p>
             {n.data.link && <a class="btn btn-primary mt-4" href={n.data.link} rel="noopener">Read the full newsletter</a>}
             {n.data.body && (
               <details class="mt-4" open>
-                <summary class="text-brand-600 font-medium">Read it here</summary>
+                <summary class="text-brand-600 font-medium text-body">Read it here</summary>
                 <div class="prose-sc mt-3" set:html={mdLite(n.data.body)} />
               </details>
             )}

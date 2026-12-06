@@ -13,5 +13,10 @@
       "url": "https://symposium.rsg-turkiye.iscbsc.org/editions/2025/"
     }
   ],
-  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)",
+  "image": "/images/rsg-events/workshop-hibit-2025.jpg",
+  "imageAlt": "Participants at a workshop of the 12th Student Symposium (HIBIT 2025), Istanbul Medipol University",
+  "imageWidth": 1100,
+  "imageHeight": 734,
+  "imageSource": "https://rsg-turkiye.iscbsc.org/api/images/a52c9977-a8b8-4643-9552-d576da61c932.jpg"
 }

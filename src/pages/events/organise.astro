@@ -21,18 +21,18 @@ const roles = [
   <PageHeader title="Organise a symposium" lead="A draft structure for symposium teams, from the first meeting to the thank-you emails." />
   <div class="mx-auto max-w-6xl px-4 py-10">
     <p class="max-w-3xl border-l-4 border-brand-400 pl-4 py-1"><strong>Draft for the Symposia Committee.</strong> This is general practice for running a student symposium, not an official Student Council procedure. The committee should adapt it and replace it with its own rules. It contains no dates, amounts or deadlines.</p>
-    <h2 class="text-2xl font-bold mt-12">Six phases</h2>
+    <h2 class="font-bold mt-12 text-h2">Six phases</h2>
     <ol class="mt-4 border-t border-rule">
       {phases.map(([t, x, list], i) => (
         <li class="grid gap-3 py-6 border-b border-rule lg:grid-cols-[3rem_14rem_1fr_16rem] lg:gap-8">
-          <span class="text-brand-600 font-bold text-xl">{i + 1}</span>
-          <h3 class="font-semibold text-lg">{t}</h3>
+          <span class="text-brand-600 font-bold text-h3">{i + 1}</span>
+          <h3 class="font-semibold text-h3">{t}</h3>
           <p class="text-muted leading-relaxed">{x}</p>
-          <ul class="text-sm space-y-1">{(list as string[]).map((c) => <li class="flex gap-2"><span aria-hidden="true">&#9744;</span><span>{c}</span></li>)}</ul>
+          <ul class="text-small space-y-1">{(list as string[]).map((c) => <li class="flex gap-2"><span aria-hidden="true">&#9744;</span><span>{c}</span></li>)}</ul>
         </li>
       ))}
     </ol>
-    <h2 class="text-2xl font-bold mt-12">Roles</h2>
+    <h2 class="font-bold mt-12 text-h2">Roles</h2>
     <dl class="mt-4 border-t border-rule">
       {roles.map(([t, x]) => <div class="grid gap-1 py-3 border-b border-rule md:grid-cols-[16rem_1fr] md:gap-6"><dt class="font-semibold">{t}</dt><dd class="text-muted">{x}</dd></div>)}
     </dl>

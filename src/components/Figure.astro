@@ -1,0 +1,8 @@
+---
+interface Props { src: string; alt: string; caption?: string; width: number; height: number; class?: string; eager?: boolean }
+const { src, alt, caption, width, height, class: cls = '', eager = false } = Astro.props;
+---
+<figure class:list={['m-0', cls]}>
+  <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} class="w-full h-auto rounded-sm border border-rule" />
+  {caption && <figcaption class="mt-1.5 text-small text-muted">{caption}</figcaption>}
+</figure>

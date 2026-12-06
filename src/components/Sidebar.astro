@@ -1,0 +1,49 @@
+---
+import { getDeadlines } from '../lib/deadlines';
+interface Props { related?: { label: string; href: string }[]; contact?: { text?: string; email: string; subject?: string } }
+const { related = [], contact } = Astro.props;
+const { upcoming } = await getDeadlines();
+const next = upcoming[0];
+const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<aside class="lg:border-l lg:border-rule lg:pl-8 self-start space-y-8" aria-label="Side column">
+  <nav data-toc hidden aria-label="On this page">
+    <h2 class="font-bold">On this page</h2>
+    <ul class="mt-2 space-y-1 text-small"></ul>
+  </nav>
+  <slot />
+  {contact && (
+    <section>
+      <h2 class="font-bold">Contact</h2>
+      <p class="mt-2 text-small text-muted">{contact.text ?? 'Questions about this page:'} <a class="link" href={`mailto:${contact.email}${contact.subject ? '?subject=' + encodeURIComponent(contact.subject) : ''}`}>{contact.email}</a></p>
+    </section>
+  )}
+  {related.length > 0 && (
+    <section>
+      <h2 class="font-bold">Related</h2>
+      <ul class="mt-2 space-y-1 text-small">{related.map((r) => <li><a class="link" href={r.href}>{r.label}</a></li>)}</ul>
+    </section>
+  )}
+  <section>
+    <h2 class="font-bold">Next deadline</h2>
+    {next
+      ? <p class="mt-2 text-small"><span class="font-medium">{day(next.date!)}</span><br /><a class="link" href={next.href}>{next.title}</a></p>
+      : <p class="mt-2 text-small text-muted">No deadline has a confirmed date right now. <a class="link" href="/deadlines/">All deadlines</a></p>}
+  </section>
+</aside>
+<script is:inline>
+  (function () {
+    var nav = document.querySelector('[data-toc]'); if (!nav) return;
+    var hs = [].slice.call(document.querySelectorAll('main h2')).filter(function (h) { return !h.closest('aside') && !h.closest('details') && h.offsetParent !== null && h.textContent.trim(); });
+    if (hs.length < 3) return;
+    var used = {}, ul = nav.querySelector('ul');
+    hs.forEach(function (h) {
+      if (!h.id) { var s = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'; while (used[s]) s += '-2'; h.id = s; }
+      used[h.id] = 1;
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent.trim().replace(/\s+/g, ' '); a.className = 'link no-underline hover:underline';
+      li.appendChild(a); ul.appendChild(li);
+    });
+    nav.hidden = false;
+  })();
+</script>

@@ -1,4 +1,5 @@
 ---
+import Sidebar from '../components/Sidebar.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 const owners = [
@@ -21,7 +22,7 @@ const yearly = [
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
     <div>
       <section id="owners">
-        <h2 class="text-2xl font-bold">Who must own what</h2>
+        <h2 class="font-bold text-h2">Who must own what</h2>
         <p class="mt-2 text-muted max-w-2xl">Everything below belongs to the Student Council, held by an office, not by a person.</p>
         <dl class="mt-4 border-t border-rule">
           {owners.map(([t, x]) => <div class="grid gap-1 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">{t}</dt><dd class="text-muted leading-relaxed">{x}</dd></div>)}
@@ -29,7 +30,7 @@ const yearly = [
       </section>
 
       <section id="edit" class="mt-12">
-        <h2 class="text-2xl font-bold">How to edit content</h2>
+        <h2 class="font-bold text-h2">How to edit content</h2>
         <ol class="mt-4 list-decimal pl-6 space-y-2 max-w-2xl leading-relaxed">
           <li>Open <a class="link" href="/admin/">/admin/</a> and sign in with GitHub.</li>
           <li>Pick what to change: Regional Student Groups, Events, RSG events, People, Committees, Podcast, Newsletters, Opportunities, Volunteer tasks, Pages or Facts.</li>
@@ -37,33 +38,33 @@ const yearly = [
           <li>Move it to <strong>In review</strong>. A second person checks it.</li>
           <li>Move it to <strong>Ready</strong> and publish. This merges the change and the site rebuilds.</li>
         </ol>
-        <h3 class="text-lg font-bold mt-6">Add an RSG or an event</h3>
+        <h3 class="font-bold mt-6 text-h3">Add an RSG or an event</h3>
         <p class="mt-2 max-w-2xl text-muted leading-relaxed">Choose the collection, press New, fill in the required fields (marked) and leave anything unknown empty. Empty fields are shown as "not available" or left out. Never guess a date. For an RSG event, pick the group in the list; it then appears on the group’s page, the calendar and the calendar feed.</p>
-        <h3 class="text-lg font-bold mt-6">Publish</h3>
+        <h3 class="font-bold mt-6 text-h3">Publish</h3>
         <p class="mt-2 max-w-2xl text-muted leading-relaxed">Publishing merges to the main branch. The hosting service builds the site (<code>npm run build</code>, which also builds the search index) and deploys it. Preview first with <code>npm run preview</code>.</p>
         <p class="mt-3 max-w-2xl text-muted leading-relaxed">Facts the Executive Team has not supplied yet are in the Facts collection. Add <code>?review</code> to any page address to see where they belong, or open <a class="link" href="/review/">the review list</a>.</p>
       </section>
 
       <section id="checks" class="mt-12">
-        <h2 class="text-2xl font-bold">Checking the RSG websites</h2>
+        <h2 class="font-bold text-h2">Checking the RSG websites</h2>
         <p class="mt-2 max-w-2xl text-muted leading-relaxed">Run <code>node tools/check-rsg-sites.mjs</code>. It tests every group's website once and flags dead sites, redirects to another domain and spam words. A weekly GitHub Action runs the same check and opens an issue when a site turns dead, is taken over or starts redirecting somewhere unexpected. For each flag, update the group's <code>siteStatus</code> and <code>websiteLink</code> in the editing panel; an empty <code>websiteLink</code> means the site is not linked.</p>
       </section>
 
       <section id="yearly" class="mt-12">
-        <h2 class="text-2xl font-bold">Yearly checklist</h2>
+        <h2 class="font-bold text-h2">Yearly checklist</h2>
         <ul class="mt-4 border-t border-rule">
           {yearly.map(([t, x]) => <li class="grid gap-1 py-4 border-b border-rule md:grid-cols-[16rem_1fr] md:gap-6"><span class="font-semibold">{t}</span><span class="text-muted leading-relaxed">{x}</span></li>)}
         </ul>
       </section>
     </div>
-    <aside class="lg:border-l lg:border-rule lg:pl-8 self-start">
-      <h2 class="font-bold text-lg">Quick links</h2>
+    <Sidebar related={[{ label: 'Facts still to supply', href: '/review/' }, { label: 'RSG website status', href: '/rsgs/status/' }, { label: 'Governance', href: '/about/governance/' }]}>
+      <h2 class="font-bold text-body">Quick links</h2>
       <ul class="mt-2 space-y-2">
         <li><a class="link" href="/admin/">Editing panel</a></li>
         <li><a class="link" href="/review/">Facts still to supply</a></li>
         <li><a class="link" href="/rsgs/status/">RSG website status</a></li>
         <li><a class="link" href="/about/governance/">Governance page</a></li>
       </ul>
-    </aside>
+    </Sidebar>
   </div>
 </Layout>

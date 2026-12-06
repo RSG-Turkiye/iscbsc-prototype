@@ -33,7 +33,7 @@ const { Content } = await render(prog);
     <h2 class="sr-only">Recognised for {currentYear}</h2>
     {byRegion.map((g) => (
       <section class="mt-10" data-group={g.region}>
-        <h3 class="text-xl font-bold border-b-2 border-brand-500 pb-2">{g.region} <span class="text-muted font-normal">({g.items.length})</span></h3>
+        <h3 class="font-bold border-b-2 border-brand-500 pb-2 text-h3">{g.region} <span class="text-muted font-normal">({g.items.length})</span></h3>
         <ul>
           {g.items.map((r) => (
             <RsgRow rsg={r} />
@@ -43,14 +43,14 @@ const { Content } = await render(prog);
     ))}
 
     <section class="mt-14">
-      <h2 class="text-2xl font-bold">Recognised in earlier years</h2>
+      <h2 class="font-bold text-h2">Recognised in earlier years</h2>
       <p class="mt-1 text-muted">Each group is listed under its latest year of recognition.</p>
       <div class="mt-4 border-t border-rule">
         {years.map((y) => {
           const list = earlier.filter((r) => r.data.latestRecognised === y);
           return (
             <details class="border-b border-rule py-3">
-              <summary class="font-semibold">{y ?? 'Recognised in the past'} <span class="text-muted font-normal">({list.length})</span></summary>
+              <summary class="font-semibold text-body">{y ?? 'Recognised in the past'} <span class="text-muted font-normal">({list.length})</span></summary>
               <ul class="mt-2">
                 {list.map((r) => (
                   <RsgRow rsg={r} />
@@ -65,7 +65,7 @@ const { Content } = await render(prog);
     <section class="mt-14 grid gap-8 lg:grid-cols-[2fr_1fr]">
       <div class="prose-sc"><Content /></div>
       <aside class="lg:border-l lg:border-rule lg:pl-8">
-        <h2 class="text-lg font-bold">Start an RSG</h2>
+        <h2 class="font-bold text-body">Start an RSG</h2>
         <p class="mt-2 text-muted">Questions about RSGs: <a class="link" href="mailto:rsg@iscbsc.org">rsg@iscbsc.org</a></p>
         <a class="btn btn-primary mt-4" href="/rsgs/start/">How to start an RSG</a>
         <a class="btn btn-outline mt-3" href={FORMS.startRsg} rel="noopener">Application form</a>

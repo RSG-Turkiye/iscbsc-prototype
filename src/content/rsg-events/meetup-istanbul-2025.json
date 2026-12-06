@@ -8,5 +8,10 @@
   "location": "Üsküdar, Istanbul",
   "description": "About fifteen people in bioinformatics met to talk about their work, the field's future in academia and industry, and starting out.",
   "links": [],
-  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)"
+  "source": "RSG-Türkiye website (rsg-turkiye.iscbsc.org)",
+  "image": "/images/rsg-events/meetup-istanbul-2025.jpg",
+  "imageAlt": "Participants of the Istanbul get-together, November 2025",
+  "imageWidth": 1100,
+  "imageHeight": 1467,
+  "imageSource": "https://rsg-turkiye.iscbsc.org/api/images/8250037d-1a9d-4f5a-890d-558454ec671d.jpg"
 }

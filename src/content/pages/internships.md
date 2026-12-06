@@ -3,13 +3,9 @@ title: "Internship Program"
 sourcePage: "https://iscbsc.org/internships/"
 ---
 
-## Internship Program
+> Information about this year's first mentor is out. The call will open soon. Check the FAQs at the bottom and follow this space for regular updates.
 
-Bridging the Global Gap in Computational Biology Research
-
-Information about this year’s first mentor is out, Call will be open soon. Check FAQs at the bottom & follow this space for regular updates!
-
-## About the Program
+## About the program
 
 Established in 2009, the Internship Program aims to address the disparity in research opportunities between developing and developed nations. By facilitating these international experiences, we help:
 
@@ -17,20 +13,27 @@ Established in 2009, the Internship Program aims to address the disparity in res
 - Host labs benefit from diverse perspectives and potential new collaborations
 - The computational biology community grow more equitable and inclusive worldwide
 
-Since its inception, the program has successfully placed students from developing countries, including India, Brazil and Kenya, in prestigious research labs across developed countries in Europe and Australia. For an overview of our internship program, have a look at the [publication](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005802) summarising the program work and its impact (DOI:10.1371/journal.pcbi.1005802).
+Since its inception, the program has successfully placed students from developing countries, including India, Brazil and Kenya, in prestigious research labs across developed countries in Europe and Australia.
 
-ISCB supports the internship program through the [Anna Tramontano Fellowship Fund](https://www.iscb.org/membership-details/support-iscb/anna-tramontano-fellowship-fund) (visit the page to learn more about how to contribute to this).
+For an overview, have a look at the [publication](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005802) summarising the program work and its impact (DOI:10.1371/journal.pcbi.1005802).
 
-## Who benefits from the Program?
+ISCB supports the internship program through the [Anna Tramontano Fellowship Fund](https://www.iscb.org/membership-details/support-iscb/anna-tramontano-fellowship-fund). Visit the page to learn more about how to contribute.
 
-## Students and Early Career Researchers
+<figure>
+<img src="/images/pages/internship-call-2025.jpg" alt="Poster: ISCB-SC call for internship programme, connecting early career researchers to global science" width="900" height="1165" loading="lazy">
+<figcaption>Call for internship programme poster, April 2025</figcaption>
+</figure>
+
+## Who benefits
+
+### Students and early career researchers
 
 - Access to specialized training unavailable at home institutions
 - Exposure to current research trends and state-of-the-art facilities
 - Networking opportunities with international researchers
 - Development of transferable skills to share with peers
 
-## Host Labs
+### Host labs
 
 - Diverse perspectives that enrich the research environment
 - Cultural and scientific exchange
@@ -38,23 +41,28 @@ ISCB supports the internship program through the [Anna Tramontano Fellowship Fun
 - Opportunity to contribute to global capacity building in computational biology
 - Pre-screened candidates that match your requirements
 
-Kindly share your interest in participating or contributing to this program through the [form](https://forms.gle/Rp1je2wXWv4JH86e6) provided below!
+Kindly share your interest in participating or contributing to this program through the interest form in the box on this page.
 
-## Confirmed Mentor for 2025
+## How it works
 
-## How It Works
+1. Host labs provide project details, requirements, and available support.
+2. The Education and Internships Committee (EIC) advertises the position.
+3. Students apply to their position of interest by submitting applications as mentioned in the call.
+4. The EIC reviews applications and forwards those that meet the criteria mentioned in the call to host labs.
+5. Host labs interview and select their preferred candidate.
+6. The selected intern coordinates logistics with assistance from the host lab.
 
-- Host labs provide project details, requirements, and available support
-- The Education and Internships Committee (EIC) advertises the position
-- Students apply to their position of interest by submitting applications as mentioned in the call
-- The EIC reviews applications and forwards those that meet the criteria mentioned in the call to host labs
-- Host labs interview and select their preferred candidate
-- The selected intern coordinates logistics with assistance from the host lab
+## Confirmed mentor for 2025
 
-## FAQs
+> [Dr. Venkata Satagopam](https://www.uni.lu/lcsb-en/people/venkata-satagopam/), PI of the Clinical and Translational Informatics Group, Luxembourg Centre for Systems Biomedicine, University of Luxembourg.
+>
+> The description of the position and the call under his mentorship will be released soon.
+
+<details>
+<summary>FAQs and contact</summary>
 
 Find answers to most of your frequently asked questions [here](https://docs.google.com/document/d/1XaO4wzN0DgIBv4NzAEkZw1gLdKDDTxGkPT5E5gdAelY/edit?usp=sharing).
 
-## Contact
+If you do not find an answer to your question, reach out to the Education & Internship Committee at internships@iscbsc.org.
 
-In case you don’t find an answer to any of your questions on this page, do not hesitate to reach out to the Education & Internship Committee at internships@iscbsc.org.
+</details>

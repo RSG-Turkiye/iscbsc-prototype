@@ -1,4 +1,6 @@
 ---
+import Figure from '../components/Figure.astro';
+import Sidebar from '../components/Sidebar.astro';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
@@ -12,20 +14,21 @@ const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((
 ---
 <Layout title="Organisation">
   <PageHeader title="Organisation" lead="The Student Council is organised into an Executive Team and committees, each with its own tasks and responsibilities." />
-  <div class="mx-auto max-w-6xl px-4 py-10">
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
+  <div class="min-w-0">
     <section id="executive-team">
-      <h2 class="text-2xl font-bold">Executive Team</h2>
+      <h2 class="font-bold text-h2">Executive Team</h2>
       <p class="mt-2 prose-sc">{committees.find((c) => c.id === 'executive-team')!.data.description} Contact: <a class="link" href="mailto:et@iscbsc.org">et@iscbsc.org</a></p>
       <ul class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {execs.map((p) => (
           <li class="flex items-center gap-4">
             {p.data.photo
               ? <img src={p.data.photo} alt="" width="80" height="80" loading="lazy" class="size-20 rounded-full object-cover bg-brand-100 shrink-0" />
-              : <span aria-hidden="true" class="size-20 rounded-full bg-brand-100 text-brand-600 font-bold text-xl grid place-items-center shrink-0">{initials(p.data.name)}</span>}
+              : <span aria-hidden="true" class="size-20 rounded-full bg-brand-100 text-brand-600 font-bold text-h3 grid place-items-center shrink-0">{initials(p.data.name)}</span>}
             <div class="min-w-0">
               <p class="font-semibold leading-snug">{p.data.name}</p>
-              <p class="text-brand-600 font-medium text-sm">{p.data.executiveTitle}</p>
-              <p class="text-sm text-muted leading-snug">{p.data.affiliation}</p>
+              <p class="text-brand-600 font-medium text-small">{p.data.executiveTitle}</p>
+              <p class="text-small text-muted leading-snug">{p.data.affiliation}</p>
             </div>
           </li>
         ))}
@@ -34,15 +37,16 @@ const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((
 
     <section class="mt-14 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr]" id="volunteer-call">
       <div>
-        <h2 class="text-2xl font-bold">Volunteer with a committee</h2>
+        <h2 class="font-bold text-h2">Volunteer with a committee</h2>
       </div>
       <div class="border-l-4 border-brand-400 pl-5">
-        <p class="text-lg">{totalOpen} places are marked as open on the committees below. Tell us which committee interests you and we will get back to you.</p>
+        <p>{totalOpen} places are marked as open on the committees below. Tell us which committee interests you and we will get back to you.</p>
         <a class="btn btn-primary mt-4" href="mailto:volunteers@iscbsc.org">volunteers@iscbsc.org</a>
       </div>
     </section>
 
-    <h2 class="text-2xl font-bold mt-14">Committees</h2>
+    <Figure class="mt-12 max-w-3xl" src="/images/gallery/ascs-2024-2.jpg" alt="Participants of the Asian Student Council Symposium 2024 posing as a group" caption="ASCS 2024, Okinawa, Japan" width={1400} height={935} />
+    <h2 class="font-bold mt-14 text-h2">Committees</h2>
     <nav aria-label="Committees" class="mt-3 flex flex-wrap gap-2">
       {committees.filter((c) => c.id !== 'executive-team').map((c) => <a class="btn btn-outline !min-h-10" href={`#${c.id}`}>{c.data.name}</a>)}
     </nav>
@@ -51,7 +55,7 @@ const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((
       return (
         <section id={c.id} class="mt-10 scroll-mt-6 border-t border-rule pt-8 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h3 class="text-xl font-bold">{c.data.name}</h3>
+            <h3 class="font-bold text-h3">{c.data.name}</h3>
             {c.data.description
               ? <p class="mt-2 text-muted leading-relaxed">{c.data.description}</p>
               : <p class="mt-2 text-muted">No description is published for this group yet.</p>}
@@ -62,16 +66,16 @@ const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((
               {c.data.chair || c.data.chairOpen || c.data.members.length ? (
                 <>
                   <li class="py-3 flex flex-wrap items-baseline gap-x-4">
-                    <span class="w-28 shrink-0 text-sm text-muted">Chair</span>
-                    {chair ? <span><span class="font-semibold">{chair.data.name}</span><span class="block text-sm text-muted">{chair.data.affiliation}</span></span>
+                    <span class="w-28 shrink-0 text-small text-muted">Chair</span>
+                    {chair ? <span><span class="font-semibold">{chair.data.name}</span><span class="block text-small text-muted">{chair.data.affiliation}</span></span>
                       : <span class="font-medium">{c.data.chairOpen ? 'Open: this could be you' : 'Not listed'}</span>}
                   </li>
                   {c.data.members.map((m) => {
                     const p = people.get(m.person);
                     return (
                       <li class="py-3 flex flex-wrap items-baseline gap-x-4">
-                        <span class="w-28 shrink-0 text-sm text-muted">{m.role}</span>
-                        <span><span class="font-semibold">{p?.data.name}</span><span class="block text-sm text-muted">{p?.data.affiliation}</span></span>
+                        <span class="w-28 shrink-0 text-small text-muted">{m.role}</span>
+                        <span><span class="font-semibold">{p?.data.name}</span><span class="block text-small text-muted">{p?.data.affiliation}</span></span>
                       </li>
                     );
                   })}
@@ -85,5 +89,16 @@ const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((
         </section>
       );
     })}
+  </div>
+  <Sidebar related={[{ label: 'Governance and transparency', href: '/about/governance/' }, { label: 'Volunteer board', href: '/volunteer/' }, { label: 'Get involved', href: '/get-involved/' }]} contact={{ text: 'Join a committee:', email: 'volunteers@iscbsc.org' }}>
+    <section>
+      <h2 class="font-bold">At a glance</h2>
+      <dl class="mt-2 divide-y divide-rule text-small">
+        <div class="py-2"><dt class="text-muted">Executive Team</dt><dd class="font-medium">{execs.length} office holders</dd></div>
+        <div class="py-2"><dt class="text-muted">Committees and initiatives</dt><dd class="font-medium">{committees.length - 1}</dd></div>
+        <div class="py-2"><dt class="text-muted">Open places</dt><dd class="font-medium">{totalOpen}</dd></div>
+      </dl>
+    </section>
+  </Sidebar>
   </div>
 </Layout>

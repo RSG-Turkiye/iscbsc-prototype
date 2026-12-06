@@ -1,4 +1,5 @@
 ---
+import Sidebar from '../../components/Sidebar.astro';
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -17,10 +18,11 @@ const docs = [
 ---
 <Layout title="Governance and transparency">
   <PageHeader title="Governance and transparency" lead="How the Student Council is led, how leaders are chosen and where its documents are published." />
-  <div class="mx-auto max-w-6xl px-4 py-10">
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
+  <div class="min-w-0">
     <section>
-      <h2 class="text-2xl font-bold">How the Executive Team is chosen</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-lg">{et.data.description}</p>
+      <h2 class="font-bold text-h2">How the Executive Team is chosen</h2>
+      <p class="mt-3 max-w-3xl">{et.data.description}</p>
       <ul class="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
         {execs.map((p) => <li><span class="font-semibold">{p.data.executiveTitle}</span><span class="text-muted">: {p.data.name}</span></li>)}
       </ul>
@@ -28,7 +30,7 @@ const docs = [
     </section>
 
     <section class="mt-12 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr]">
-      <h2 class="text-2xl font-bold">Call for nominations</h2>
+      <h2 class="font-bold text-h2">Call for nominations</h2>
       <div class="max-w-2xl">
         {g.nominationsCall
           ? <p class="leading-relaxed">{g.nominationsCall}</p>
@@ -38,14 +40,25 @@ const docs = [
 
     {docs.map((d) => (
       <section id={d.id} class="mt-10 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr]">
-        <h2 class="text-2xl font-bold">{d.title}</h2>
+        <h2 class="font-bold text-h2">{d.title}</h2>
         <div class="max-w-2xl">{d.url ? <a class="btn btn-primary" href={d.url} rel="noopener">{d.label}</a> : <Tbc block what={d.what} />}</div>
       </section>
     ))}
 
     <section class="mt-10 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr]">
-      <h2 class="text-2xl font-bold">Committees</h2>
+      <h2 class="font-bold text-h2">Committees</h2>
       <p class="max-w-2xl text-muted leading-relaxed">The Executive Team manages the committees, each with its own tasks. The RSG Committee, set up in 2008, oversees and coordinates Regional Student Groups. See <a class="link" href="/organisation/">who is on each committee</a>.</p>
     </section>
+  </div>
+  <Sidebar related={[{ label: 'Organisation', href: '/organisation/' }, { label: 'History and impact', href: '/about/history/' }, { label: 'FAQ', href: '/faq/' }]} contact={{ email: 'et@iscbsc.org', subject: 'Governance' }}>
+    <section>
+      <h2 class="font-bold">Key facts</h2>
+      <dl class="mt-2 divide-y divide-rule text-small">
+        <div class="py-2"><dt class="text-muted">Executive Team term</dt><dd class="font-medium">Two years</dd></div>
+        <div class="py-2"><dt class="text-muted">Chosen by</dt><dd class="font-medium">The Student Council membership</dd></div>
+        <div class="py-2"><dt class="text-muted">Office holders</dt><dd class="font-medium">{execs.length} listed</dd></div>
+      </dl>
+    </section>
+  </Sidebar>
   </div>
 </Layout>

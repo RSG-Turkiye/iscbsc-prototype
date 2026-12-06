@@ -4,24 +4,37 @@ import PageHeader from '../../components/PageHeader.astro';
 import EventRow from '../../components/EventRow.astro';
 import { getEvents, SERIES } from '../../lib/data';
 const { upcoming, past } = await getEvents();
+const SERIES_IMG: Record<string, { src: string; alt: string }> = {
+  SCS: { src: '/images/pages/photo-scs-2023.jpg', alt: 'Participants of SCS 2023 in Lyon' },
+  ASCS: { src: '/images/gallery/ascs-2024-1.jpg', alt: 'Participants of ASCS 2024 in Okinawa' },
+  ESCS: { src: '/images/symlogo-escs-2024.jpg', alt: 'ESCS 2024 logo' },
+  AfSCS: { src: '/images/symlogo-afscs-2025.jpg', alt: 'AfSCS 2025 logo' },
+  'LA-SCS': { src: '/images/symlogo-la-scs-2024.jpg', alt: 'LA-SCS 2024 logo' },
+};
 const seriesKeys = Object.keys(SERIES).filter((k) => past.some((e) => e.data.series === k));
 ---
 <Layout title="Events">
   <PageHeader title="Symposia and events" lead="Student Council symposia are student-organised and usually precede a major ISCB conference." />
   <div class="mx-auto max-w-6xl px-4 py-10">
-    <h2 class="text-2xl font-bold">Upcoming</h2>
+    <h2 class="font-bold text-h2">Upcoming</h2>
     {upcoming.length > 0
       ? <ul class="mt-2">{upcoming.map((e) => <EventRow event={e} />)}</ul>
       : <p class="mt-3 border-l-4 border-brand-400 pl-4 py-1 max-w-2xl">No symposium is scheduled on this site right now. The next editions will be listed here once they are announced.</p>}
 
-    <h2 class="text-2xl font-bold mt-14">Past events by series</h2>
+    <h2 class="font-bold mt-14 text-h2">Past events by series</h2>
     <nav aria-label="Series" class="mt-3 flex flex-wrap gap-2">
       {seriesKeys.map((k) => <a class="btn btn-outline !min-h-10" href={`#${k}`}>{k}</a>)}
     </nav>
     {seriesKeys.map((k) => (
       <section id={k} class="mt-10 scroll-mt-6">
-        <h3 class="text-xl font-bold border-b-2 border-brand-500 pb-2">{SERIES[k].name} <span class="text-muted font-normal">({SERIES[k].short})</span></h3>
-        <ul>{past.filter((e) => e.data.series === k).map((e) => <EventRow event={e} showSeries={false} />)}</ul>
+        <h3 class="font-bold border-b-2 border-brand-500 pb-2 text-h3">{SERIES[k].name} <span class="text-muted font-normal">({SERIES[k].short})</span></h3>
+        <div class="mt-4 grid gap-6 md:grid-cols-[14rem_1fr]">
+          <figure class="m-0"><img src={SERIES_IMG[k].src} alt={SERIES_IMG[k].alt} width="480" height="480" loading="lazy" class="w-full h-auto rounded-sm border border-rule bg-white" /></figure>
+          <div>
+            <p class="text-muted max-w-2xl">{SERIES[k].blurb}</p>
+            <ul class="mt-2">{past.filter((e) => e.data.series === k).map((e) => <EventRow event={e} showSeries={false} />)}</ul>
+          </div>
+        </div>
       </section>
     ))}
   </div>

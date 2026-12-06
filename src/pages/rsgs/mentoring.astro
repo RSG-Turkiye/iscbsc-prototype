@@ -1,4 +1,6 @@
 ---
+import Figure from '../../components/Figure.astro';
+import Sidebar from '../../components/Sidebar.astro';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SubNav from '../../components/SubNav.astro';
@@ -18,14 +20,15 @@ const offers = [
   <SubNav items={RSG_SECTION} />
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
     <div>
-      <h2 class="text-2xl font-bold">What a mentor RSG offers</h2>
+      <h2 class="font-bold text-h2">What a mentor RSG offers</h2>
       <dl class="mt-4 border-t border-rule">
         {offers.map(([t, x]) => (
           <div class="grid gap-1 py-4 border-b border-rule md:grid-cols-[13rem_1fr] md:gap-6"><dt class="font-semibold">{t}</dt><dd class="text-muted leading-relaxed">{x}</dd></div>
         ))}
       </dl>
 
-      <h2 class="text-2xl font-bold mt-12">How pairing works</h2>
+      <Figure class="mt-10 max-w-3xl" src="/images/pages/photo-scs-2023.jpg" alt="Participants of the Student Council Symposium 2023 in front of the symposium banner" caption="SCS 2023, Lyon, France" width={1400} height={788} />
+      <h2 class="font-bold mt-12 text-h2">How pairing works</h2>
       <ol class="mt-4 border-t border-rule">
         {[
           ['Sign up', 'A newer group, or a group that wants help with one thing, fills in the sign-up form and says what it needs.'],
@@ -34,14 +37,14 @@ const offers = [
           ['Review', 'The pair reports back to the RSG Committee at one of its regular meetings.'],
         ].map(([t, x], i) => (
           <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[3rem_10rem_1fr] md:gap-6">
-            <span class="text-brand-600 font-bold text-xl">{i + 1}</span><span class="font-semibold">{t}</span><span class="text-muted">{x}</span>
+            <span class="text-brand-600 font-bold text-h3">{i + 1}</span><span class="font-semibold">{t}</span><span class="text-muted">{x}</span>
           </li>
         ))}
       </ol>
-      <p class="mt-3 text-sm text-muted">This is the proposed process. How long a pairing lasts and who decides matches is for the RSG Committee to confirm.</p>
+      <p class="mt-3 text-small text-muted">This is the proposed process. How long a pairing lasts and who decides matches is for the RSG Committee to confirm.</p>
       <div class="mt-3"><Tbc what="length of a mentoring pairing and who confirms matches" /></div>
 
-      <h2 class="text-2xl font-bold mt-12">Groups by first year of recognition</h2>
+      <h2 class="font-bold mt-12 text-h2">Groups by first year of recognition</h2>
       {known.length > 0 ? (
         <ul class="mt-3">{known.map((r) => <li class="py-2 border-b border-rule flex gap-4"><span class="w-16 text-muted">{r.data.firstRecognised}</span><a class="link" href={`/rsgs/${r.id}/`}>{r.data.name}</a></li>)}</ul>
       ) : (
@@ -51,12 +54,12 @@ const offers = [
         </div>
       )}
     </div>
-    <aside class="lg:border-l lg:border-rule lg:pl-8 self-start">
-      <h2 class="font-bold text-lg">Take part</h2>
+    <Sidebar related={[{ label: 'Start an RSG', href: '/rsgs/start/' }, { label: 'Renewal', href: '/rsgs/renewal/' }, { label: 'Resources', href: '/rsgs/resources/' }]}>
+      <h2 class="font-bold text-body">Take part</h2>
       <p class="mt-2 text-muted">Ask for a mentor, or offer to be one.</p>
       <div class="mt-3">{facts.forms.mentoring ? <a class="btn btn-primary" href={facts.forms.mentoring} rel="noopener">Ask for a mentor</a> : <Tbc what="mentoring sign-up form" />}</div>
       <div class="mt-3">{facts.forms.mentorOffer ? <a class="btn btn-outline" href={facts.forms.mentorOffer} rel="noopener">Offer to mentor</a> : <Tbc what="mentor offer form" />}</div>
       <p class="mt-5 text-muted">Write to <a class="link" href="mailto:rsg@iscbsc.org?subject=Mentoring">rsg@iscbsc.org</a>.</p>
-    </aside>
+    </Sidebar>
   </div>
 </Layout>

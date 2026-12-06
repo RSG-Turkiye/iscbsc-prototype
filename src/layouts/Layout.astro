@@ -21,9 +21,9 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   </head>
   <body class="min-h-screen flex flex-col">
-    <div class="review-only bg-brand-800 text-white text-sm" data-pagefind-ignore><div class="mx-auto max-w-6xl px-4 py-2">Review mode: dashed blocks mark facts the Executive Team still has to supply. <a class="underline" href="/review/">See the full list</a></div></div>
+    <div class="review-only bg-brand-800 text-white text-small" data-pagefind-ignore><div class="mx-auto max-w-6xl px-4 py-2">Review mode: dashed blocks mark facts the Executive Team still has to supply. <a class="underline" href="/review/">See the full list</a></div></div>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
-    <div class="bg-footer text-brand-100 text-[0.8125rem]" data-pagefind-ignore><div class="mx-auto max-w-6xl px-4 py-1.5">The Student Council is part of the <a class="underline hover:text-white" href="https://www.iscb.org/" rel="noopener">International Society for Computational Biology</a></div></div>
+    <div class="bg-footer text-brand-100 text-caption" data-pagefind-ignore><div class="mx-auto max-w-6xl px-4 py-1.5">The Student Council is part of the <a class="underline hover:text-white" href="https://www.iscb.org/" rel="noopener">International Society for Computational Biology</a></div></div>
     <header class="bg-white border-b border-rule">
       <div class="mx-auto max-w-6xl px-4 flex items-center justify-between gap-4 h-16">
         <a href="/" class="shrink-0 flex items-center" aria-label="ISCB Student Council, home">
@@ -35,10 +35,10 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
             return (
               <div class="relative group">
                 <a href={n.href} aria-current={on ? 'page' : undefined}
-                   class:list={['block px-2.5 py-2 rounded text-[0.9375rem] font-medium hover:bg-brand-50 hover:text-brand-600', on ? 'text-ink underline decoration-accent decoration-[3px] underline-offset-[10px]' : 'text-ink']}>{n.label}</a>
+                   class:list={['block px-2.5 py-2 rounded text-ui font-medium hover:bg-brand-50 hover:text-brand-600', on ? 'text-ink underline decoration-accent decoration-[3px] underline-offset-[10px]' : 'text-ink']}>{n.label}</a>
                 {n.children && (
                   <ul class="absolute left-0 top-full z-40 hidden min-w-52 rounded border border-rule bg-white py-1 shadow-lg group-hover:block group-focus-within:block">
-                    {n.children.map((c) => <li><a href={c.href} class="block px-4 py-2 text-[0.9375rem] hover:bg-brand-50 hover:text-brand-600">{c.label}</a></li>)}
+                    {n.children.map((c) => <li><a href={c.href} class="block px-4 py-2 text-ui hover:bg-brand-50 hover:text-brand-600">{c.label}</a></li>)}
                   </ul>
                 )}
               </div>
@@ -50,7 +50,7 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
           <div class="relative group ml-1">
             <a href="/get-involved/" class="btn btn-cta">Get involved</a>
             <ul class="absolute right-0 top-full z-40 hidden min-w-56 rounded border border-rule bg-white py-1 shadow-lg group-hover:block group-focus-within:block">
-              {GET_INVOLVED.map((c) => <li><a href={c.href} class="block px-4 py-2 text-[0.9375rem] hover:bg-brand-50 hover:text-brand-600">{c.label}</a></li>)}
+              {GET_INVOLVED.map((c) => <li><a href={c.href} class="block px-4 py-2 text-ui hover:bg-brand-50 hover:text-brand-600">{c.label}</a></li>)}
             </ul>
           </div>
         </nav>
@@ -81,17 +81,17 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
       <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
         <div>
           <p class="text-white font-semibold">ISCB Student Council</p>
-          <p class="mt-2 text-sm leading-relaxed">A student-run body of the International Society for Computational Biology.</p>
+          <p class="mt-2 text-small leading-relaxed">A student-run body of the International Society for Computational Biology.</p>
         </div>
         <div>
           <p class="text-white font-semibold">Find us</p>
-          <ul class="mt-2 space-y-1 text-sm">
+          <ul class="mt-2 space-y-1 text-small">
             {SOCIAL.map((s) => <li><a class="underline hover:text-white" href={s.href} rel="noopener">{s.name}</a></li>)}
           </ul>
         </div>
         <div>
           <p class="text-white font-semibold">More</p>
-          <ul class="mt-2 space-y-1 text-sm">
+          <ul class="mt-2 space-y-1 text-small">
             <li><a class="underline hover:text-white" href="/contact/">Contact</a></li>
             <li><a class="underline hover:text-white" href="/privacy/">Privacy</a></li>
             <li><a class="underline hover:text-white" href="/handover/">For the Web Committee</a></li>
