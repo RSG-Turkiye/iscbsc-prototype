@@ -5,12 +5,13 @@ backend:
   name: "github"
   repo: "RSG-Turkiye/iscbsc-prototype"
   branch: "main"
+  base_url: "https://iscbsc-cms-auth.turkey-rsg.workers.dev"
 publish_mode: "editorial_workflow"
 output:
   omit_empty_optional_fields: true
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
-site_url: "http://localhost:4400"
+site_url: "https://iscbsc-prototype.pages.dev"
 locale: "en"
 collections:
   - name: "rsgs"

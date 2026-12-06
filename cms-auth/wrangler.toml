@@ -1,0 +1,17 @@
+# Sign-in helper for the editing panel (/admin/): the official Sveltia CMS
+# Auth worker (https://github.com/sveltia/sveltia-cms-auth, MIT, vendored at
+# commit e62e76a). It only talks to github.com's OAuth endpoints.
+#
+# Deploy from THIS folder:  npx --yes wrangler@4.171.0 deploy
+# Secrets (set by a maintainer, never committed):
+#   npx --yes wrangler@4.171.0 secret put GITHUB_CLIENT_SECRET
+# GITHUB_CLIENT_ID is public and lives in [vars] below.
+# The GitHub OAuth app's callback URL is <worker URL>/callback.
+name = "iscbsc-cms-auth"
+main = "src/index.js"
+compatibility_date = "2026-11-11"
+
+[vars]
+# Sites allowed to open the sign-in window (comma-separated, wildcards allowed).
+ALLOWED_DOMAINS = "iscbsc-prototype.pages.dev, *.iscbsc-prototype.pages.dev, localhost"
+GITHUB_CLIENT_ID = ""

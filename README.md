@@ -90,6 +90,13 @@ Signing in for real, two options:
 1. Demo: choose "Sign in with token" and paste a GitHub personal access token with write access to the repository (fine-grained, contents and pull requests).
 2. Real use: deploy the Sveltia CMS Auth worker (https://github.com/sveltia/sveltia-cms-auth) on a separate Cloudflare account owned by the Student Council, never on RSG-Türkiye's. Create a GitHub OAuth app, give its client id and secret to the worker, and add `base_url: https://<your-worker>.workers.dev` under `backend:` in `scripts/build-cms-config.py`. Nothing is deployed from this repository.
 
+## Publishing and sign-in
+
+- **Live site:** https://iscbsc-prototype.pages.dev (Cloudflare Pages project `iscbsc-prototype`; `*.pages.dev` is blocked in Türkiye, use a VPN there).
+- **Automatic publishing:** `.github/workflows/deploy.yml` builds and publishes on every push to `main` (panel edits land on `main` when their pull request is merged) and can be run by hand from the Actions tab. It needs one repository secret, `CLOUDFLARE_API_TOKEN` (a token with only *Account › Cloudflare Pages › Edit*).
+- **"Sign in with GitHub" in the panel:** `cms-auth/` is the Sveltia CMS Auth Cloudflare Worker (`iscbsc-cms-auth`, https://iscbsc-cms-auth.turkey-rsg.workers.dev). It needs a GitHub OAuth app owned by the GitHub organisation (callback `https://iscbsc-cms-auth.turkey-rsg.workers.dev/callback`), its client ID in `cms-auth/wrangler.toml` and its client secret as the Worker secret `GITHUB_CLIENT_SECRET`. Editors need write access to this repository; publishing is a merge, so only maintainers publish.
+- **Moving to the Student Council's own accounts:** transfer this repository to the SC's GitHub organisation; transfer the OAuth app to it and update its callback; create a Pages project and deploy the Worker on the SC's Cloudflare account; update `CLOUDFLARE_ACCOUNT_ID`/`PAGES_PROJECT` in `deploy.yml`, `base_url` and `repo` in `scripts/build-cms-config.py`, and set the two secrets again. Content and code move with the repository unchanged.
+
 ## Review mode
 
 Facts the Executive Team has not supplied are empty in `src/data/facts.json`. On the public site they show nothing or a neutral sentence. Add `?review` to any address to see dashed "To be confirmed by the Executive Team" blocks (it stays on for the browser session; `?review=off` ends it). `/review/` lists every empty fact and the page it belongs to. `/handover/` is the guide for the Web Committee, `/about/governance/` the governance page, `/deadlines/` and `/deadlines.ics` the deadline hub (only dates that are stated).
