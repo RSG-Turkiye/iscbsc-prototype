@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { FORMS } from '../lib/data';
+const page = (await getCollection('pages')).find((p) => p.id === 'internships')!;
+const { Content } = await render(page);
+---
+<Layout title="Internship Program">
+  <PageHeader title="Internship Program" lead="Bridging the global gap in computational biology research." />
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
+    <div class="prose-sc"><Content /></div>
+    <aside class="lg:border-l lg:border-rule lg:pl-8 self-start">
+      <h2 class="font-bold text-lg">Take part</h2>
+      <p class="mt-2 text-muted">Share your interest in participating or contributing to the program.</p>
+      <a class="btn btn-primary mt-4" href={FORMS.internshipInterest} rel="noopener">Interest form (Google Forms)</a>
+      <p class="mt-6 text-muted">Questions: <a class="link" href="mailto:internships@iscbsc.org">internships@iscbsc.org</a></p>
+    </aside>
+  </div>
+</Layout>

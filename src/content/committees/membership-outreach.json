@@ -1,0 +1,20 @@
+{
+  "name": "Membership and Outreach Committee",
+  "order": 3,
+  "description": "The Membership and Outreach Committee of the Student Council is responsible for keeping the members of the ISCB and the Student Council up to date on our work. Beyond that, the committee plans and implements all activities related to membership recruitment, and the promotion of the Student Council outside the ISCB.",
+  "contact": "outreach@iscbsc.org",
+  "chair": "ana-castillo-orozco",
+  "chairOpen": false,
+  "openSlots": 0,
+  "members": [
+    {
+      "person": "nikita-ray",
+      "role": "Co-Chair"
+    },
+    {
+      "person": "cleidy-osorio",
+      "role": "Member"
+    }
+  ],
+  "note": null
+}

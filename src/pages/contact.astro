@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SOCIAL } from '../lib/data';
+// Every address below appears on the current site. The page text is ours; the
+// "found on" column says where each one came from.
+const groups = [
+  { title: 'The Student Council', rows: [
+    ['et@iscbsc.org', 'Executive Team', 'Organisation page'],
+    ['volunteers@iscbsc.org', 'Joining a committee, open volunteer places', 'Organisation page'],
+    ['outreach@iscbsc.org', 'Membership and Outreach Committee', 'Organisation page'],
+    ['internships@iscbsc.org', 'Education & Internship Committee', 'Internships page'],
+    ['web@iscbsc.org', 'Joining the web and communication platforms', 'January 2024 newsletter'],
+  ]},
+  { title: 'Regional Student Groups', rows: [
+    ['rsg@iscbsc.org', 'RSG questions, funding proposals, joining the RSG Committee', 'RSGs page'],
+    ['rsg-chair@iscbsc.org', 'Listed as the contact for several RSGs without their own address', 'RSGs page'],
+  ]},
+  { title: 'Symposia', rows: [
+    ['escs@iscbsc.org', 'European symposium (ESCS)', 'ESCS 2024 and 2026 pages'],
+    ['scs-asia@iscbsc.org', 'Asian symposium (ASCS)', 'ASCS 2024 to 2026 pages'],
+    ['scs-africa@iscbsc.org', 'African symposium (AfSCS)', 'AfSCS 2025 page'],
+    ['lascs@iscbsc.org', 'Latin American symposium (LA-SCS)', 'LA-SCS 2024 and 2026 pages'],
+  ]},
+];
+---
+<Layout title="Contact">
+  <PageHeader title="Contact" lead="Pick the address that matches your question. Each Regional Student Group also has its own address on the RSGs page." />
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    {groups.map((g) => (
+      <section class="mb-10">
+        <h2 class="text-xl font-bold border-b-2 border-brand-500 pb-2">{g.title}</h2>
+        <ul>
+          {g.rows.map(([mail, what, src]) => (
+            <li class="grid gap-x-6 gap-y-1 py-3 border-b border-rule md:grid-cols-[18rem_1fr_14rem] md:items-baseline">
+              <a class="link font-semibold" href={`mailto:${mail}`}>{mail}</a>
+              <span>{what}</span>
+              <span class="text-sm text-muted">Found on: {src}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <section>
+      <h2 class="text-xl font-bold border-b-2 border-brand-500 pb-2">Online</h2>
+      <ul class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+        {SOCIAL.map((s) => <li><a class="link" href={s.href} rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</Layout>

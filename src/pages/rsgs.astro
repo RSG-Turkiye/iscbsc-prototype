@@ -1,0 +1,88 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getRsgs, FORMS } from '../lib/data';
+
+const { all, current, earlier, currentYear } = await getRsgs();
+const REGIONS = ['Africa', 'Asia-Pacific', 'Europe', 'Latin America', 'Middle East', 'North America'] as const;
+const byRegion = REGIONS.map((r) => ({ region: r, items: current.filter((x) => x.data.region === r) })).filter((g) => g.items.length);
+const years = [...new Set(earlier.map((r) => r.data.latestRecognised))].sort((a, b) => (b ?? 0) - (a ?? 0));
+const prog = (await getCollection('pages')).find((p) => p.id === 'rsg-programmes')!;
+const { Content } = await render(prog);
+---
+<Layout title="Regional Student Groups">
+  <PageHeader title="Regional Student Groups" lead={`${current.length} groups are recognised for ${currentYear}; ${all.length} are listed in total.`} />
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by region" id="filters">
+      <button type="button" data-region="all" aria-pressed="true" class="btn btn-outline !min-h-10 aria-pressed:bg-brand-500 aria-pressed:text-white">All regions ({current.length})</button>
+      {byRegion.map((g) => (
+        <button type="button" data-region={g.region} aria-pressed="false" class="btn btn-outline !min-h-10 aria-pressed:bg-brand-500 aria-pressed:text-white">{g.region} ({g.items.length})</button>
+      ))}
+    </div>
+
+    <h2 class="sr-only">Recognised for {currentYear}</h2>
+    {byRegion.map((g) => (
+      <section class="mt-10" data-group={g.region}>
+        <h3 class="text-xl font-bold border-b-2 border-brand-500 pb-2">{g.region} <span class="text-muted font-normal">({g.items.length})</span></h3>
+        <ul>
+          {g.items.map((r) => (
+            <li class="grid gap-x-6 gap-y-1 py-3 border-b border-rule md:grid-cols-[1.2fr_1fr_1.4fr_1.6fr] md:items-baseline">
+              <span class="font-semibold">{r.data.name}</span>
+              <span class="text-muted">{r.data.country ?? ''}</span>
+              <span>{r.data.website ? <a class="link" href={r.data.website} rel="noopener">{r.data.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : <span class="text-muted">No website listed</span>}</span>
+              <span>{r.data.contact ? <a class="link" href={`mailto:${r.data.contact}`}>{r.data.contact}</a> : <span class="text-muted">No contact listed</span>}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="mt-14">
+      <h2 class="text-2xl font-bold">Recognised in earlier years</h2>
+      <p class="mt-1 text-muted">Each group is listed under its latest year of recognition.</p>
+      <div class="mt-4 border-t border-rule">
+        {years.map((y) => {
+          const list = earlier.filter((r) => r.data.latestRecognised === y);
+          return (
+            <details class="border-b border-rule py-3">
+              <summary class="font-semibold">{y ?? 'Recognised in the past'} <span class="text-muted font-normal">({list.length})</span></summary>
+              <ul class="mt-2">
+                {list.map((r) => (
+                  <li class="grid gap-x-6 gap-y-1 py-2 md:grid-cols-[1.2fr_1fr_1.4fr_1.6fr] md:items-baseline">
+                    <span class="font-semibold">{r.data.name}</span>
+                    <span class="text-muted">{r.data.country ?? r.data.region}</span>
+                    <span>{r.data.website ? <a class="link" href={r.data.website} rel="noopener">{r.data.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : <span class="text-muted">No website listed</span>}</span>
+                    <span>{r.data.contact ? <a class="link" href={`mailto:${r.data.contact}`}>{r.data.contact}</a> : <span class="text-muted">No contact listed</span>}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="mt-14 grid gap-8 lg:grid-cols-[2fr_1fr]">
+      <div class="prose-sc"><Content /></div>
+      <aside class="lg:border-l lg:border-rule lg:pl-8">
+        <h2 class="text-lg font-bold">Start an RSG</h2>
+        <p class="mt-2 text-muted">Questions about RSGs: <a class="link" href="mailto:rsg@iscbsc.org">rsg@iscbsc.org</a></p>
+        <a class="btn btn-primary mt-4" href={FORMS.startRsg} rel="noopener">Recognition application form</a>
+      </aside>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('filters');
+      f.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var r = b.getAttribute('data-region');
+        f.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        document.querySelectorAll('[data-group]').forEach(function (s) {
+          s.hidden = !(r === 'all' || s.getAttribute('data-group') === r);
+        });
+      });
+    })();
+  </script>
+</Layout>

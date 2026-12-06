@@ -1,0 +1,11 @@
+{
+  "name": "Education & Internship Committee",
+  "order": 2,
+  "description": "We are responsible for connecting students with PIs for Computational Biology internships through our fellowship program. Our committee is also in charge of the Bioinfo Bridges podcast!",
+  "contact": "internships@iscbsc.org",
+  "chair": "pradeep-eranti",
+  "chairOpen": false,
+  "openSlots": 2,
+  "members": [],
+  "note": null
+}

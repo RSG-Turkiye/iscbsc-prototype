@@ -1,0 +1,104 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// Every collection is one file per entry, so a volunteer can edit a single
+// file. Anything the original site does not state is `null`, never a guess.
+
+const rsgs = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/rsgs' }),
+  schema: z.object({
+    name: z.string(),
+    country: z.string().nullable(), // not on the source site; derived
+    region: z.enum(['Africa', 'Asia-Pacific', 'Europe', 'Latin America', 'Middle East', 'North America']), // derived
+    website: z.url().nullable(),
+    contact: z.email().nullable(),
+    // Year of the latest recognition table the RSG appears in; null = "recognised in the past".
+    latestRecognised: z.number().int().nullable(),
+  }),
+});
+
+const events = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/events' }),
+  schema: z.object({
+    title: z.string(),
+    series: z.enum(['SCS', 'ESCS', 'ASCS', 'AfSCS', 'LA-SCS']),
+    year: z.number().int(),
+    edition: z.string().nullable(),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(), // ISO day, only when the post states it
+    dateNote: z.string().nullable(), // free text when only a month or a relation is stated
+    venue: z.string().nullable(),
+    place: z.string().nullable(),
+    format: z.string().nullable(),
+    hero: z.string().nullable(),
+    website: z.url().nullable(),
+    contact: z.string().nullable(),
+    sourcePost: z.url(),
+  }),
+});
+
+const people = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/people' }),
+  schema: z.object({
+    name: z.string(),
+    affiliation: z.string().nullable(),
+    photo: z.string().nullable(),
+    executiveTitle: z.string().nullable(),
+    executiveOrder: z.number().int().nullable(),
+  }),
+});
+
+const committees = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/committees' }),
+  schema: z.object({
+    name: z.string(),
+    order: z.number().int(),
+    description: z.string().nullable(),
+    contact: z.string().nullable(),
+    chair: z.string().nullable(), // people id
+    chairOpen: z.boolean(),
+    openSlots: z.number().int().nullable(), // null = not stated on the source site
+    members: z.array(z.object({ person: z.string(), role: z.string() })),
+    note: z.string().nullable(),
+  }),
+});
+
+const podcast = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/podcast' }),
+  schema: z.object({
+    episode: z.number().int(),
+    sourceCode: z.string().nullable(), // "S3.02" as printed on the source; not renumbered
+    title: z.string().nullable(),
+    spotify: z.url(),
+    video: z.url().nullable(),
+    date: z.string().nullable(), // the site's post dates are batch-import dates, so unused
+    summary: z.string(),
+    sourcePost: z.url(),
+  }),
+});
+
+const newsletters = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/newsletters' }),
+  schema: z.object({
+    title: z.string(),
+    month: z.string().regex(/^\d{4}-\d{2}$/),
+    link: z.url().nullable(),
+    cover: z.string().nullable(),
+    body: z.string().nullable(),
+    sourcePost: z.url(),
+  }),
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.array(z.string()).optional(),
+    figure: z.string().nullable().optional(),
+    applyForm: z.url().optional(),
+    stale: z.string().optional(),
+    sourcePage: z.url(),
+  }),
+});
+
+export const collections = { rsgs, events, people, committees, podcast, newsletters, pages };

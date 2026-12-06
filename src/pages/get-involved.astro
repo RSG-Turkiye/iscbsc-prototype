@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { FORMS } from '../lib/data';
+const page = (await getCollection('pages')).find((p) => p.id === 'get-involved')!;
+const { Content } = await render(page);
+const forms = [
+  { title: 'Join the Student Council', text: 'The sign-up form from the Get involved page.', href: FORMS.join },
+  { title: 'Volunteer or get in touch', text: 'The contact form linked from the home and Organisation pages.', href: FORMS.volunteer },
+  { title: 'Volunteer for the 2026 symposia', text: 'The form on the symposia volunteers page.', href: FORMS.symposiaVolunteers },
+  { title: 'Start an RSG', text: 'The Regional Student Group recognition application.', href: FORMS.startRsg },
+  { title: 'Internship interest', text: 'For students and host labs.', href: FORMS.internshipInterest },
+];
+---
+<Layout title="Get involved">
+  <PageHeader title="Get involved" lead="Connect with other early-career researchers who share your passion for bioinformatics and computational biology." />
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-10 lg:grid-cols-[1fr_22rem]">
+    <div class="prose-sc"><Content /></div>
+    <aside class="lg:border-l lg:border-rule lg:pl-8 self-start">
+      <h2 class="font-bold text-lg">Forms</h2>
+      <ul class="mt-2 divide-y divide-rule border-y border-rule">
+        {forms.map((f) => (
+          <li class="py-3"><a class="link font-semibold" href={f.href} rel="noopener">{f.title}</a><span class="block text-sm text-muted">{f.text}</span></li>
+        ))}
+      </ul>
+      <p class="mt-5 text-muted">Or write to <a class="link" href="mailto:volunteers@iscbsc.org">volunteers@iscbsc.org</a>.</p>
+    </aside>
+  </div>
+</Layout>

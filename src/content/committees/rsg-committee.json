@@ -1,0 +1,32 @@
+{
+  "name": "RSG Committee",
+  "order": 1,
+  "description": "The Regional Student Group Committee was set up in 2008 by the Student Council to oversee and coordinate the activities of RSGs across the world. The committee serves as a channel for communication between the Student Council and the RSGs. RSG leaders interested in joining the RSG Committee, please contact rsg@iscbsc.org.",
+  "contact": "rsg@iscbsc.org",
+  "chair": "adrian-garcia-moreno",
+  "chairOpen": false,
+  "openSlots": 0,
+  "members": [
+    {
+      "person": "carla-padilla-franzotti",
+      "role": "Outreach, Graphic Design"
+    },
+    {
+      "person": "mirko-treccani",
+      "role": "Member"
+    },
+    {
+      "person": "jose-abel-lovaco-flores",
+      "role": "Community Development: Webinars"
+    },
+    {
+      "person": "emmanuel-adamolekun",
+      "role": "Community Development: Slack"
+    },
+    {
+      "person": "shivum-telang",
+      "role": "Web/Conference Development"
+    }
+  ],
+  "note": null
+}

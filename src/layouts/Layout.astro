@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { NAV, SOCIAL } from '../lib/data';
+interface Props { title: string; description?: string; }
+const { title, description = 'The ISCB Student Council supports students and early-career researchers in computational biology and bioinformatics.' } = Astro.props;
+const path = Astro.url.pathname;
+const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student Council`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
+    <div class="bg-brand-900 text-brand-100 text-sm">
+      <div class="mx-auto max-w-6xl px-4 py-2">Design prototype for the Web Committee. <a class="underline" href="/about-this-prototype/">About this prototype</a></div>
+    </div>
+    <header class="bg-white border-b border-rule">
+      <div class="mx-auto max-w-6xl px-4 flex items-center justify-between gap-4 h-16">
+        <a href="/" class="shrink-0 flex items-center" aria-label="ISCB Student Council, home">
+          <img src="/images/logo.png" alt="ISCB Student Council" width="500" height="132" class="h-9 w-auto" />
+        </a>
+        <nav aria-label="Main" class="hidden lg:flex items-center gap-1">
+          {NAV.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}
+               class:list={['px-3 py-2 rounded text-[0.9375rem] font-medium hover:bg-brand-50 hover:text-brand-600', path.startsWith(n.href) ? 'text-brand-600 underline decoration-2 underline-offset-8' : 'text-ink']}>{n.label}</a>
+          ))}
+          <a href="/get-involved/" class="btn btn-primary ml-3">Get involved</a>
+        </nav>
+        <button id="menu-btn" type="button" class="lg:hidden btn btn-outline" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+      <nav id="menu" aria-label="Main (mobile)" class="lg:hidden hidden border-t border-rule bg-white">
+        <ul class="mx-auto max-w-6xl px-4 py-2">
+          {NAV.map((n) => (
+            <li class="border-b border-rule last:border-0"><a href={n.href} class="block py-3 font-medium">{n.label}</a></li>
+          ))}
+          <li class="py-3"><a href="/get-involved/" class="btn btn-primary w-full">Get involved</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="flex-1"><slot /></main>
+    <footer class="bg-brand-900 text-brand-100 mt-16">
+      <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
+        <div>
+          <p class="text-white font-semibold">ISCB Student Council</p>
+          <p class="mt-2 text-sm leading-relaxed">A student-run body of the International Society for Computational Biology.</p>
+        </div>
+        <div>
+          <p class="text-white font-semibold">Find us</p>
+          <ul class="mt-2 space-y-1 text-sm">
+            {SOCIAL.map((s) => <li><a class="underline hover:text-white" href={s.href} rel="noopener">{s.name}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="text-white font-semibold">More</p>
+          <ul class="mt-2 space-y-1 text-sm">
+            <li><a class="underline hover:text-white" href="/contact/">Contact</a></li>
+            <li><a class="underline hover:text-white" href="/about-this-prototype/">About this prototype</a></li>
+            <li><a class="underline hover:text-white" href="https://www.iscb.org/" rel="noopener">ISCB</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script is:inline>
+      var b = document.getElementById('menu-btn'), m = document.getElementById('menu');
+      b.addEventListener('click', function () {
+        var open = m.classList.toggle('hidden') === false;
+        b.setAttribute('aria-expanded', String(open));
+        b.textContent = open ? 'Close' : 'Menu';
+      });
+    </script>
+  </body>
+</html>

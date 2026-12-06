@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getRsgs } from '../lib/data';
+const page = (await getCollection('pages')).find((p) => p.id === 'about')!;
+const { Content } = await render(page);
+const { current, currentYear } = await getRsgs();
+---
+<Layout title="About">
+  <PageHeader title="About the ISCB Student Council" lead={page.data.summary![0]} />
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
+    <div>
+      <div class="prose-sc"><Content /></div>
+      {page.data.figure && <img src={page.data.figure} alt="Diagram of how the Student Council, ISCB, RSGs and committees fit together" class="mt-8 w-full max-w-3xl rounded border border-rule bg-white" loading="lazy" />}
+    </div>
+    <aside class="lg:border-l lg:border-rule lg:pl-8 self-start">
+      <h2 class="font-bold text-lg">Right now</h2>
+      <p class="mt-2">{current.length} Regional Student Groups are recognised for {currentYear}. <a class="link" href="/rsgs/">See the list</a></p>
+      <p class="mt-4">Looking for the people? <a class="link" href="/organisation/">Organisation</a></p>
+      <p class="mt-4 text-muted">Publications: <a class="link" href="https://scholar.google.be/citations?hl=en&user=5Q7onRQAAAAJ&view_op=list_works&sortby=pubdate" rel="noopener">Google Scholar</a></p>
+    </aside>
+  </div>
+</Layout>

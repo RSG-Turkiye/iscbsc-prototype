@@ -1,0 +1,20 @@
+{
+  "name": "Web Committee",
+  "order": 4,
+  "description": "We are responsible for maintaining and improving the technological infrastructure of the Student Council, including websites, hosting, submission systems, and email servers.",
+  "contact": null,
+  "chair": "blessy-antony",
+  "chairOpen": false,
+  "openSlots": 0,
+  "members": [
+    {
+      "person": "spencer-krieger",
+      "role": "Advisor"
+    },
+    {
+      "person": "wim-cuypers",
+      "role": "Advisor"
+    }
+  ],
+  "note": null
+}

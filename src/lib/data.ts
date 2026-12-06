@@ -1,0 +1,110 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Event = CollectionEntry<'events'>;
+
+export const SERIES: Record<string, { name: string; short: string }> = {
+  SCS: { name: 'Student Council Symposium', short: 'SCS' },
+  ESCS: { name: 'European Student Council Symposium', short: 'ESCS' },
+  ASCS: { name: 'Asian Student Council Symposium', short: 'ASCS' },
+  AfSCS: { name: 'African Student Council Symposium', short: 'AfSCS' },
+  'LA-SCS': { name: 'Latin American Student Council Symposium', short: 'LA-SCS' },
+};
+
+/** Build date. Upcoming/past is derived from it; nothing is hand-labelled. */
+export const TODAY = new Date();
+
+export function isPast(e: Event): boolean {
+  const d = e.data;
+  if (d.date) return new Date(d.date + 'T23:59:59Z') < TODAY;
+  return d.year < TODAY.getUTCFullYear();
+}
+
+export function dateLabel(e: Event, upcomingFallback = 'Date to be announced'): string {
+  const d = e.data;
+  if (d.date) {
+    return new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
+  if (d.dateNote) return d.dateNote;
+  return isPast(e) ? String(d.year) : upcomingFallback;
+}
+
+function sortKey(e: Event): string {
+  return e.data.date ?? `${e.data.year}-00-00`;
+}
+
+export async function getEvents() {
+  const all = await getCollection('events');
+  const sorted = all.sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
+  return {
+    all: sorted,
+    upcoming: sorted.filter((e) => !isPast(e)).reverse(),
+    past: sorted.filter(isPast),
+  };
+}
+
+export async function getRsgs() {
+  const all = (await getCollection('rsgs')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+  const years = all.map((r) => r.data.latestRecognised).filter((y): y is number => y !== null);
+  const currentYear = Math.max(...years);
+  return {
+    all,
+    currentYear,
+    current: all.filter((r) => r.data.latestRecognised === currentYear),
+    earlier: all.filter((r) => r.data.latestRecognised !== currentYear),
+  };
+}
+
+export async function getPeople() {
+  const people = await getCollection('people');
+  return new Map(people.map((p) => [p.id, p]));
+}
+
+export async function getPodcast() {
+  return (await getCollection('podcast')).sort((a, b) => b.data.episode - a.data.episode);
+}
+
+export function episodeTitle(p: CollectionEntry<'podcast'>): string {
+  return p.data.title ? `Episode ${p.data.episode}: ${p.data.title}` : `Episode ${p.data.episode}`;
+}
+
+export const SOCIAL = [
+  { name: 'Facebook', href: 'https://www.facebook.com/iscbsc' },
+  { name: 'X (Twitter)', href: 'https://twitter.com/iscbsc' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/iscb-student-council/' },
+  { name: 'Instagram', href: 'https://www.instagram.com/iscb_sc/' },
+  { name: 'YouTube (webinars)', href: 'https://www.youtube.com/@ISCBSCWebinars' },
+];
+
+export const FORMS = {
+  join: 'https://docs.google.com/forms/d/11ex6lbKoGYXEJUmKQa6W8uY5-0eeL5XpQEHgEnOWSH8/viewform',
+  volunteer: 'https://docs.google.com/forms/d/e/1FAIpQLSeOEOkzoFGuPCp21WFa9s1Jyf1N0L42iUUxFr4nT9K4GKFcJg/viewform',
+  symposiaVolunteers: 'https://docs.google.com/forms/d/e/1FAIpQLSdy9uu57GKGPiaWzEZpnb7gjDqFlVBd7lEuYR8K_Llx99YJmQ/viewform',
+  startRsg: 'https://docs.google.com/forms/d/e/1FAIpQLSf_JHv7cVUVfxUfJGtMVQ_R6GYSf0BBXPU_57Qu3nGLoFLAUQ/viewform?usp=dialog',
+  internshipInterest: 'https://forms.gle/Rp1je2wXWv4JH86e6',
+};
+
+export const NAV = [
+  { label: 'About', href: '/about/' },
+  { label: 'Organisation', href: '/organisation/' },
+  { label: 'RSGs', href: '/rsgs/' },
+  { label: 'Events', href: '/events/' },
+  { label: 'Internships', href: '/internships/' },
+  { label: 'Podcast', href: '/podcast/' },
+  { label: 'Newsletter', href: '/newsletter/' },
+];
+
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function inline(t: string): string {
+  return esc(t)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
+    .replace(/&lt;(https?:\/\/[^&\s]+)&gt;/g, '<a href="$1" rel="noopener">$1</a>');
+}
+/** Tiny renderer for the plain Markdown the extract script writes: paragraphs, ## headings, - lists, links. */
+export function mdLite(src: string): string {
+  return src.split(/\n{2,}/).map((blk) => {
+    const lines = blk.split('\n');
+    if (lines.every((l) => l.startsWith('- '))) return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+    if (blk.startsWith('## ')) return `<h2>${inline(blk.slice(3))}</h2>`;
+    return `<p>${inline(blk.replace(/\n/g, ' '))}</p>`;
+  }).join('\n');
+}

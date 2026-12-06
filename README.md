@@ -1,0 +1,37 @@
+# ISCB Student Council website prototype
+
+A design prototype of a possible new iscbsc.org (today WordPress), built by RSG-Türkiye to show the SC Web Committee. Not the live site; every page is `noindex`.
+
+## Run
+
+    npm install
+    npm run dev        # or: npm run build && npm run preview
+    npx astro check
+
+Astro 7 (static), Tailwind 4, content collections with Zod schemas in `src/content.config.ts`.
+
+## Data provenance
+
+All content was scraped on 2026-12-06 from the public site (WordPress REST JSON plus rendered HTML where the page builder hid content, e.g. the executive team on /organisation/). `tools/extract.py` turns the scrape (`scrape/`, not committed) into one file per entry in `src/content/`: `rsgs` (39), `events` (13), `people` (15), `committees` (9), `podcast` (10), `newsletters` (2), plus `pages` texts. Anything the site does not state is `null`; the UI omits it. Counts on pages are computed from the data. Upcoming vs past is derived from the event date at build time, never from WordPress categories. The `scs-template` post is skipped.
+
+Derived by us, not on the source site: each RSG's country and region (and "United States" for RSG-Oregon / RSG-Southeastern USA; Northern Africa has no country). Each RSG is stored with its latest recognition year only, because that is how the source tables list them.
+
+## What the prototype fixes
+
+- RSG-Turkey's website is `https://rsg-turkiye.iscbsc.org/` (the live site links `rsgturkey.com`).
+- Podcast titles like "Copy of Copy of Podcast Episode 10" become "Episode 10: How to Make the Most of a Bioinformatic Conference. A chat with Michelle Brazas", taken from the post body. Episode 1 has no title in its body, so it is shown as "Episode 1". Episodes 4 and 5 both carry "S1.04" on the source; kept in data as `sourceCode`, not shown, not renumbered. Spotify links are built from the embeds.
+- "26 RSGs" on the RSGs page vs 14 listed: the UI shows computed numbers (14 recognised for 2026, 39 listed). "More than 1500 members" is dropped (unverifiable).
+- Empty Contact page: replaced by real aliases found on the site, each with where it was found.
+- Duplicated Organization/Organisation menus and the stray menu entries (Internship Test, "(no title)", Contact page, symposia volunteers): one nav of seven items plus a Get involved button.
+- Outdated text: the 2015-2016 sentences are on the RSGs page, not Initiatives ("11 proposals ... first call of 2016", "Spotlight RSGs of the year 2015"). They are left off the rendered page and recorded in `src/content/pages/rsg-programmes.md`. The Initiatives page itself is only an update notice and a Scholar link; its text is kept as data (`pages/initiatives.md`) but not rendered, and no new content was invented.
+- "Wasington DC" typo corrected to Washington DC; RSG name "RSG Argentina" normalised to "RSG-Argentina"; one mixed-case email lowercased.
+- Podcast and newsletter dates: the site's post dates are batch-import dates (episode 6 is a 2025 kick-off posted in 2026), so they are not used.
+- Post-event "upcoming" labels: the site still lists the four 2026 symposia as upcoming; all have passed, so the prototype shows an empty state plus the most recent editions.
+
+## Known gaps (null in data)
+
+SCS 2024 (date, place), AfSCS 2025 (exact date, format; only "the day before the ISCB Africa ASBCB Conference"), LA-SCS 2023 (day and place; "September 2023"), formats for several events, edition for SCS 2023/2024, venues for most events, Finland's website, Northern Africa's country, descriptions/members for the Symposia Committee and Webinars Initiative (named in the old menu only), the web committee contact, all podcast dates, the January 2024 newsletter link (text is in the post), photo for Mirko Treccani, Jose Abel Lovaco Flores and Emmanuel Adamolekun (not on source; placeholder images are not used).
+
+## Next steps
+
+An editing panel so volunteers can change the data files without code; Google Forms responses imported into the data (forms stay Google Forms); fuller event pages (programme, speakers) once the Committee agrees what to carry over; a design pass after review.

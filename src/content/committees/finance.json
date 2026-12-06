@@ -1,0 +1,11 @@
+{
+  "name": "Finance Committee",
+  "order": 6,
+  "description": "We ensure our funds are allocated wisely, track expenses, and seek new funding opportunities.",
+  "contact": null,
+  "chair": "sanjana-fatema-chowdhury",
+  "chairOpen": false,
+  "openSlots": 2,
+  "members": [],
+  "note": null
+}

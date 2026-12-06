@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import EventRow from '../components/EventRow.astro';
+import { getEvents, getRsgs, getPodcast } from '../lib/data';
+
+const about = (await getCollection('pages')).find((p) => p.id === 'about')!;
+const { upcoming, past } = await getEvents();
+const rsgs = await getRsgs();
+const podcast = await getPodcast();
+const events = await getCollection('events');
+const seriesCount = new Set(events.map((e) => e.data.series)).size;
+const recent = past.slice(0, 4);
+
+const facts = [
+  { n: rsgs.current.length, label: `Regional Student Groups recognised for ${rsgs.currentYear}`, href: '/rsgs/' },
+  { n: seriesCount, label: 'symposium series', href: '/events/' },
+  { n: podcast.length, label: 'podcast episodes', href: '/podcast/' },
+];
+const sections = [
+  { href: '/rsgs/', title: 'Regional Student Groups', text: 'Local chapters for students and early-career researchers, listed by region.' },
+  { href: '/events/', title: 'Symposia', text: 'Student Council symposia in five series, from Europe to Latin America.' },
+  { href: '/organisation/', title: 'Organisation', text: 'The executive team, the committees and where volunteers are needed.' },
+  { href: '/internships/', title: 'Internship program', text: 'Placements in international labs for students from developing nations.' },
+  { href: '/podcast/', title: 'Podcast', text: 'Bioinfo Bridges, interviews with people across computational biology.' },
+  { href: '/newsletter/', title: 'Newsletter', text: 'News from the Student Council and its groups.' },
+];
+---
+<Layout title="ISCB Student Council">
+  <section class="bg-brand-800 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight leading-tight max-w-3xl">ISCB Student Council</h1>
+      <p class="mt-5 text-lg md:text-xl text-brand-100 max-w-3xl leading-relaxed">{about.data.summary![0]} {about.data.summary![1]}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/get-involved/" class="btn btn-light">Get involved</a>
+        <a href="/about/" class="btn border-[1.5px] border-brand-200 text-white hover:bg-brand-900">About the Student Council</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4">
+    <section aria-label="Figures" class="py-8 border-b border-rule">
+      <dl class="grid gap-6 sm:grid-cols-3">
+        {facts.map((f) => (
+          <a href={f.href} class="group block">
+            <dt class="sr-only">{f.label}</dt>
+            <dd class="text-5xl font-bold text-brand-600 group-hover:text-brand-800">{f.n}</dd>
+            <dd class="mt-1 text-muted">{f.label}</dd>
+          </a>
+        ))}
+      </dl>
+    </section>
+
+    <section class="py-10 grid gap-8 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 class="text-2xl font-bold">Symposia</h2>
+        <p class="mt-2 text-muted"><a class="link" href="/events/">All symposia</a></p>
+      </div>
+      <div>
+        {upcoming.length > 0 ? (
+          <>
+            <h3 class="font-semibold">Upcoming</h3>
+            <ul class="mt-2">{upcoming.map((e) => <EventRow event={e} />)}</ul>
+          </>
+        ) : (
+          <p class="border-l-4 border-brand-400 pl-4 py-1">No symposium is scheduled on this site right now. The next editions will be listed here once they are announced.</p>
+        )}
+        <h3 class="font-semibold mt-8">Most recent</h3>
+        <ul class="mt-2">{recent.map((e) => <EventRow event={e} />)}</ul>
+      </div>
+    </section>
+
+    <section class="py-10 border-t border-rule">
+      <h2 class="text-2xl font-bold">Explore</h2>
+      <ul class="mt-4 grid md:grid-cols-2 md:gap-x-12">
+        {sections.map((s) => (
+          <li class="border-b border-rule">
+            <a href={s.href} class="group block py-4">
+              <span class="font-semibold text-brand-600 group-hover:underline">{s.title}</span>
+              <span class="block text-muted">{s.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>
