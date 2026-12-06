@@ -1,0 +1,47 @@
+name: RSG website check
+
+# Weekly check of every Regional Student Group website. Opens (or updates) one issue
+# when a linked site turns dead, is taken over, or starts redirecting somewhere
+# unexpected, and closes it when everything is fine again. Uses only the default token.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check every RSG website
+        run: node tools/check-rsg-sites.mjs
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          label="rsg-link-check"
+          gh label create "$label" --color BFD4F2 --description "Weekly RSG website check" 2>/dev/null || true
+          number=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ -s tools/reports/problems.md ]; then
+            body="$(cat tools/reports/problems.md)"
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body "$body"
+              gh issue comment "$number" --body "Checked again on $(date -u +%F); the list above is current."
+            else
+              gh issue create --title "RSG websites need attention" --label "$label" --body "$body"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue comment "$number" --body "All linked RSG websites look fine as of $(date -u +%F)."
+            gh issue close "$number"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rsg-site-report
+          path: tools/reports/

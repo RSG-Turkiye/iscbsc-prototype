@@ -26,7 +26,7 @@ const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB'
         <li class="grid gap-3 py-5 border-b border-rule lg:grid-cols-[9rem_1fr_16rem_auto] lg:gap-8 lg:items-start" data-item data-type={o.data.type} data-region={o.data.region}>
           <span class="text-sm font-semibold text-brand-600">{TYPE[o.data.type]}</span>
           <div class="min-w-0"><h2 class="font-semibold text-lg leading-snug">{o.data.title}</h2><p class="text-sm text-muted">{o.data.host} · {o.data.region}</p><p class="mt-1 text-muted leading-relaxed">{o.data.description}</p></div>
-          <div class="text-sm"><span class="block text-muted">Deadline</span>{deadline(o) ? day(deadline(o)!) : <Tbc />}</div>
+          <div class="text-sm"><span class="block text-muted">Deadline</span>{deadline(o) ? day(deadline(o)!) : <Tbc neutral="To be announced" />}</div>
           {o.data.link && <a class="link self-center" href={o.data.link}>{o.data.linkLabel}</a>}
         </li>
       ))}
@@ -38,7 +38,7 @@ const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB'
       <div class="max-w-2xl">
         <p class="leading-relaxed">Running a call, a position or a fellowship? Send it to us. Submissions are reviewed by the Student Council before they appear on this page.</p>
         <div class="mt-4">{facts.forms.submitOpportunity ? <a class="btn btn-primary" href={facts.forms.submitOpportunity} rel="noopener">Submit an opportunity (Google Form)</a> : <Tbc what="submission form link" />}</div>
-        <p class="mt-3 text-muted">Meanwhile, write to <a class="link" href="mailto:et@iscbsc.org?subject=Opportunity%20submission">et@iscbsc.org</a>.</p>
+        <p class="mt-3 text-muted">Write to <a class="link" href="mailto:et@iscbsc.org?subject=Opportunity%20submission">et@iscbsc.org</a>.</p>
       </div>
     </section>
   </div>

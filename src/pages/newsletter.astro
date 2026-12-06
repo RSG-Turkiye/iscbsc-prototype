@@ -11,7 +11,7 @@ const label = (m: string) => new Date(m + '-15T12:00:00Z').toLocaleDateString('e
 <Layout title="Newsletter">
   <PageHeader title="Newsletter" lead="News from the Student Council community." />
   <div class="mx-auto max-w-6xl px-4 py-10">
-    <section aria-labelledby="digest" class="grid gap-8 lg:grid-cols-[1fr_1fr] pb-10 border-b border-rule">
+    <section aria-labelledby="digest" class:list={['grid gap-8 lg:grid-cols-[1fr_1fr] pb-10 border-b border-rule', !facts.forms.digest && 'review-only']}>
       <div>
         <h2 id="digest" class="text-2xl font-bold">Get the monthly digest by email</h2>
         <p class="mt-3 max-w-xl leading-relaxed">One email a month with what is new across the Student Council: symposia and RSG events, calls for funding and volunteers, new podcast episodes. The same news is announced in Slack, but not everyone can follow a busy channel, so the digest carries the same information to your inbox.</p>

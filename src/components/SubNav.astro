@@ -7,7 +7,7 @@ const path = Astro.url.pathname;
   <ul class="mx-auto max-w-6xl px-4 flex flex-wrap gap-x-1">
     {items.map((i) => (
       <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}
-        class:list={['block px-3 py-3 text-[0.9375rem] font-medium hover:text-brand-600', path === i.href ? 'text-brand-600 underline decoration-2 underline-offset-8' : 'text-ink']}>{i.label}</a></li>
+        class:list={['block px-3 py-3 text-[0.9375rem] font-medium hover:text-brand-600', path === i.href ? 'text-ink underline decoration-accent decoration-[3px] underline-offset-8' : 'text-ink']}>{i.label}</a></li>
     ))}
   </ul>
 </nav>

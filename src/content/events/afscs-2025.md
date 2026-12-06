@@ -11,6 +11,7 @@ format: null
 hero: "/images/event-afscs-2025.jpg"
 website: null
 contact: "scs-africa@iscbsc.org"
+deadlines: [{"label": "Abstract submission", "date": "2025-03-14"}]
 sourcePost: "https://iscbsc.org/afscs2025/"
 ---
 

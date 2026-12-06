@@ -3,23 +3,30 @@
 /* Brand blue #33639b is oklch(0.493 0.104 254). Everything else is a step on
    the same hue so the page reads as one colour, not blue plus grey. */
 @theme {
-  --color-brand-50:  oklch(0.972 0.012 254);
-  --color-brand-100: oklch(0.935 0.026 254);
-  --color-brand-200: oklch(0.87  0.05  254);
-  --color-brand-400: oklch(0.65  0.10  254);
-  --color-brand-500: oklch(0.493 0.104 254);
-  --color-brand-600: oklch(0.43  0.095 254);
-  --color-brand-800: oklch(0.31  0.075 255);
-  --color-brand-900: oklch(0.25  0.06  256);
+  /* ISCB family: deep navy (#011f43 sampled from iscb.org), a readable navy-blue for links, and ISCB red (#A51F18)
+     used sparingly: active navigation, call-to-action buttons and a few highlights. */
+  --color-brand-50:  oklch(0.97 0.014 246);
+  --color-brand-100: oklch(0.935 0.03 246);
+  --color-brand-200: oklch(0.886 0.059 246);
+  --color-brand-400: oklch(0.62 0.12 250);
+  --color-brand-500: oklch(0.50 0.15 258);
+  --color-brand-600: oklch(0.42 0.15 262);
+  --color-brand-800: oklch(0.31 0.085 255);
+  --color-brand-900: oklch(0.242 0.077 255);
+  --color-footer:    oklch(0.20 0.06 255);
+  --color-accent:    oklch(0.469 0.171 29);
+  --color-accent-700: oklch(0.40 0.15 29);
   --color-paper: oklch(0.986 0.003 250);
-  --color-ink:   oklch(0.24 0.03 256);
+  --color-ink:   oklch(0.22 0.03 255);
   --color-muted: oklch(0.45 0.025 256);
   --color-rule:  oklch(0.89 0.012 254);
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html { font-family: var(--font-sans); scroll-behavior: smooth; }
+  h1, h2, h3 { letter-spacing: -0.012em; line-height: 1.2; }
+  body { line-height: 1.6; }
   body { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; }
   a { text-underline-offset: 3px; }
   img { max-width: 100%; height: auto; }
@@ -43,11 +50,13 @@
 @layer components {
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem 1.15rem;
   border-radius: 6px; font-weight: 600; font-size: .9375rem; line-height: 1.2; text-align: center; }
-.btn-primary { background: var(--color-brand-500); color: #fff; }
-.btn-primary:hover { background: var(--color-brand-600); }
+.btn-primary { background: var(--color-brand-900); color: #fff; }
+.btn-primary:hover { background: var(--color-brand-800); }
+.btn-cta { background: var(--color-accent); color: #fff; }
+.btn-cta:hover { background: var(--color-accent-700); }
 .btn-light { background: #fff; color: var(--color-brand-800); }
 .btn-light:hover { background: var(--color-brand-100); }
-.btn-outline { border: 1.5px solid var(--color-brand-500); color: var(--color-brand-600); }
+.btn-outline { border: 1.5px solid var(--color-brand-600); color: var(--color-brand-600); }
 .btn-outline:hover { background: var(--color-brand-50); }
 
 }
@@ -61,3 +70,7 @@
 .tbc-block { border: 1.5px dashed var(--color-brand-400); background: var(--color-brand-50); padding: 1rem 1.25rem; border-radius: 6px; }
 
 .pagefind-ui__search-input::placeholder { color: var(--color-muted) !important; opacity: 1 !important; }
+
+/* Review mode: ?review reveals the "To be confirmed" blocks and hides the neutral wording. */
+html:not(.review) .review-only { display: none !important; }
+html.review .no-review { display: none !important; }

@@ -11,6 +11,7 @@ format: "Hybrid"
 hero: "/images/event-la-scs-2026.jpg"
 website: "https://www.iscb.org/latam2026/call-for-submissions/oral-poster-presentations"
 contact: "lascs@iscbsc.org"
+deadlines: [{"label": "Abstract submission", "date": "2026-08-26"}]
 sourcePost: "https://iscbsc.org/la-scs2026/"
 ---
 

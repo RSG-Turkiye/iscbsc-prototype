@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import { NAV, SOCIAL, GET_INVOLVED } from '../lib/data';
-interface Props { title: string; description?: string; }
-const { title, description = 'The ISCB Student Council supports students and early-career researchers in computational biology and bioinformatics.' } = Astro.props;
+interface Props { title: string; description?: string; index?: boolean; }
+const { title, index = true, description = 'The ISCB Student Council supports students and early-career researchers in computational biology and bioinformatics.' } = Astro.props;
 const path = Astro.url.pathname;
 const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student Council`;
 ---
@@ -15,12 +15,15 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/images/logo.png" />
+    <script is:inline>try { var q = location.search; if (/[?&]review=off/.test(q)) sessionStorage.removeItem('review'); else if (/[?&]review(=|&|$)/.test(q)) sessionStorage.setItem('review', '1'); if (sessionStorage.getItem('review')) document.documentElement.classList.add('review'); } catch (e) { if (/[?&]review/.test(location.search)) document.documentElement.classList.add('review'); }</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   </head>
   <body class="min-h-screen flex flex-col">
+    <div class="review-only bg-brand-800 text-white text-sm" data-pagefind-ignore><div class="mx-auto max-w-6xl px-4 py-2">Review mode: dashed blocks mark facts the Executive Team still has to supply. <a class="underline" href="/review/">See the full list</a></div></div>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
+    <div class="bg-footer text-brand-100 text-[0.8125rem]" data-pagefind-ignore><div class="mx-auto max-w-6xl px-4 py-1.5">The Student Council is part of the <a class="underline hover:text-white" href="https://www.iscb.org/" rel="noopener">International Society for Computational Biology</a></div></div>
     <header class="bg-white border-b border-rule">
       <div class="mx-auto max-w-6xl px-4 flex items-center justify-between gap-4 h-16">
         <a href="/" class="shrink-0 flex items-center" aria-label="ISCB Student Council, home">
@@ -32,7 +35,7 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
             return (
               <div class="relative group">
                 <a href={n.href} aria-current={on ? 'page' : undefined}
-                   class:list={['block px-2.5 py-2 rounded text-[0.9375rem] font-medium hover:bg-brand-50 hover:text-brand-600', on ? 'text-brand-600 underline decoration-2 underline-offset-8' : 'text-ink']}>{n.label}</a>
+                   class:list={['block px-2.5 py-2 rounded text-[0.9375rem] font-medium hover:bg-brand-50 hover:text-brand-600', on ? 'text-ink underline decoration-accent decoration-[3px] underline-offset-[10px]' : 'text-ink']}>{n.label}</a>
                 {n.children && (
                   <ul class="absolute left-0 top-full z-40 hidden min-w-52 rounded border border-rule bg-white py-1 shadow-lg group-hover:block group-focus-within:block">
                     {n.children.map((c) => <li><a href={c.href} class="block px-4 py-2 text-[0.9375rem] hover:bg-brand-50 hover:text-brand-600">{c.label}</a></li>)}
@@ -45,7 +48,7 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
           </a>
           <div class="relative group ml-1">
-            <a href="/get-involved/" class="btn btn-primary">Get involved</a>
+            <a href="/get-involved/" class="btn btn-cta">Get involved</a>
             <ul class="absolute right-0 top-full z-40 hidden min-w-56 rounded border border-rule bg-white py-1 shadow-lg group-hover:block group-focus-within:block">
               {GET_INVOLVED.map((c) => <li><a href={c.href} class="block px-4 py-2 text-[0.9375rem] hover:bg-brand-50 hover:text-brand-600">{c.label}</a></li>)}
             </ul>
@@ -67,14 +70,14 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
             </li>
           ))}
           <li class="py-3">
-            <a href="/get-involved/" class="btn btn-primary w-full">Get involved</a>
+            <a href="/get-involved/" class="btn btn-cta w-full">Get involved</a>
             <ul class="pt-2 pl-4">{GET_INVOLVED.slice(1).map((c) => <li><a href={c.href} class="block py-1.5 text-muted">{c.label}</a></li>)}</ul>
           </li>
         </ul>
       </nav>
     </header>
-    <main id="main" class="flex-1" data-pagefind-body><slot /></main>
-    <footer class="bg-brand-900 text-brand-100 mt-16">
+    <main id="main" class="flex-1" data-pagefind-body={index ? "" : undefined}><slot /></main>
+    <footer class="bg-footer text-brand-100 mt-16 border-t-4 border-accent">
       <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
         <div>
           <p class="text-white font-semibold">ISCB Student Council</p>
@@ -91,6 +94,7 @@ const full = title === 'ISCB Student Council' ? title : `${title} | ISCB Student
           <ul class="mt-2 space-y-1 text-sm">
             <li><a class="underline hover:text-white" href="/contact/">Contact</a></li>
             <li><a class="underline hover:text-white" href="/privacy/">Privacy</a></li>
+            <li><a class="underline hover:text-white" href="/handover/">For the Web Committee</a></li>
             <li><a class="underline hover:text-white" href="/volunteer/">Volunteer board</a></li>
             <li><a class="underline hover:text-white" href="/support/">Support us</a></li>
             <li><a class="underline hover:text-white" href="/calendar/">Shared calendar</a></li>

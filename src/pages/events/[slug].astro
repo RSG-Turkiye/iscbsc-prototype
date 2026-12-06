@@ -27,6 +27,11 @@ const rows = [
     <article>
       {d.hero && <img src={d.hero} alt={`${d.title} banner`} class="w-full rounded border border-rule" loading="eager" />}
       <div class="prose-sc mt-6"><Content /></div>
+      {d.deadlines.length > 0 && (
+        <section class="mt-8"><h2 class="text-xl font-bold">Key dates</h2>
+          <ul class="mt-2 border-t border-rule max-w-xl">{d.deadlines.map((x) => <li class="flex justify-between gap-4 py-2 border-b border-rule"><span>{x.label}</span><span class="text-muted">{new Date(x.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span></li>)}</ul>
+        </section>
+      )}
       <section class="mt-10 border-t border-rule pt-6">
         <h2 class="text-xl font-bold">About the {d.series} series</h2>
         <p class="mt-2 max-w-2xl text-muted leading-relaxed">{SERIES[d.series].name}. {SERIES[d.series].blurb}</p>

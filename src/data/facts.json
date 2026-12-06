@@ -1,0 +1,78 @@
+{
+  "renewal": {
+    "deadline": null,
+    "formUrl": null,
+    "templateUrl": null
+  },
+  "funding": {
+    "calls": [
+      {
+        "label": "Call 1",
+        "opens": null,
+        "closes": null,
+        "decision": null
+      },
+      {
+        "label": "Call 2",
+        "opens": null,
+        "closes": null,
+        "decision": null
+      },
+      {
+        "label": "Call 3",
+        "opens": null,
+        "closes": null,
+        "decision": null
+      }
+    ],
+    "reimbursementRules": null,
+    "feeRules": null,
+    "maxPerEvent": null,
+    "applicationFormUrl": null,
+    "fellowshipCallUrl": null
+  },
+  "support": {
+    "tiers": [
+      {
+        "label": "Tier 1",
+        "name": null,
+        "amount": null,
+        "benefits": null
+      },
+      {
+        "label": "Tier 2",
+        "name": null,
+        "amount": null,
+        "benefits": null
+      },
+      {
+        "label": "Tier 3",
+        "name": null,
+        "amount": null,
+        "benefits": null
+      }
+    ],
+    "contact": null,
+    "brochureUrl": null
+  },
+  "forms": {
+    "addEvent": null,
+    "digest": null,
+    "mentoring": null,
+    "slack": null,
+    "mentorOffer": null,
+    "submitOpportunity": null
+  },
+  "resources": {
+    "logoPsd": null,
+    "logoSvg": null,
+    "slideTemplate": null,
+    "posterTemplate": null
+  },
+  "governance": {
+    "nominationsCall": null,
+    "bylawsUrl": null,
+    "meetingNotesUrl": null,
+    "annualReportsUrl": null
+  }
+}

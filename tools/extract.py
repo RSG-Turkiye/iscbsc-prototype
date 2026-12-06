@@ -304,6 +304,7 @@ EV = [  # slug, post, series, year, edition, date, dateNote, venue, city_country
     ('la-scs-2026', 'la-scs2026', 'LA-SCS', 2026, '7th', '2026-11-09', None, None, 'Lima, Peru', 'Hybrid',
      ('2026_05_Copy-of-baner3-1.png', 'jpg'), 'https://www.iscb.org/latam2026/call-for-submissions/oral-poster-presentations', 'lascs@iscbsc.org'),
 ]
+DEADLINES = {'scs-2026': [('Abstract submission', '2026-04-09'), ('Late-breaking poster', '2026-05-07'), ('Registration', '2026-06-05')], 'escs-2026': [('Abstract submission', '2026-06-21'), ('Late-breaking poster', '2026-07-12'), ('Registration', '2026-08-14')], 'ascs-2026': [('Abstract submission', '2026-08-30'), ('Late poster submission', '2026-09-17'), ('Online registration', '2026-11-16')], 'la-scs-2026': [('Abstract submission', '2026-08-26')], 'ascs-2025': [('Extended abstract submission', '2025-10-11'), ('Late-breaking poster', '2025-10-15'), ('Registration', '2025-12-10')], 'afscs-2025': [('Abstract submission', '2025-03-14')], 'ascs-2024': [('Abstract submission', '2024-08-05')]}  # stated in the event posts, with the year
 SERIES = {'SCS': 'Student Council Symposium', 'ESCS': 'European Student Council Symposium', 'ASCS': 'Asian Student Council Symposium',
           'AfSCS': 'African Student Council Symposium', 'LA-SCS': 'Latin American Student Council Symposium'}
 for slug, post, series, year, ed, date, dnote, venue, place, fmt, hero, web, contact in EV:
@@ -312,6 +313,7 @@ for slug, post, series, year, ed, date, dnote, venue, place, fmt, hero, web, con
     fm = {
         'title': f'{series} {year}', 'series': series, 'year': year, 'edition': ed, 'date': date, 'dateNote': dnote,
         'venue': venue, 'place': place, 'format': fmt, 'hero': heroimg, 'website': web, 'contact': contact,
+        'deadlines': [{'label': l, 'date': d} for l, d in DEADLINES.get(slug, [])],
         'sourcePost': posts[post]['link'],
     }
     if slug == 'scs-2023':
@@ -404,4 +406,8 @@ page_md('rsg-programmes', {
 img('2025_04_IMG_20230723_175158-scaled.jpg', 'photo-scs-2023', 1400, 'jpg')
 img('2025_08_ASCS2024_1-scaled.jpg', 'photo-ascs-2024', 1400, 'jpg')
 img('2026_07_IMG_7621-scaled.jpg', 'photo-ascs-2025', 1400, 'jpg')
+# Symposium logo tiles on the home page (240 px, flattened on white)
+for slug_, f_ in [('scs-2026', '2026_02_SCSLogo26.png'), ('scs-2025', '2025_02_SCS2025-LOGO-FINAL.png'), ('ascs-2026', '2026_07_FinalLogo_Highres_whitebg-scaled.png'),
+                  ('ascs-2025', '2025_08_logo.png'), ('escs-2024', '2024_07_ESCS-2024.png'), ('afscs-2025', '2025_02_logo_no_pattern.png')]:
+    img(f_, f'symlogo-{slug_}', 240, 'jpg')
 print('used images', len(used))

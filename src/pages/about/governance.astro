@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Tbc from '../../components/Tbc.astro';
+import { facts } from '../../data/facts';
+import { getPeople } from '../../lib/data';
+const g = facts.governance;
+const et = (await getCollection('committees')).find((c) => c.id === 'executive-team')!;
+const people = await getPeople();
+const execs = [...people.values()].filter((p) => p.data.executiveTitle).sort((a, b) => a.data.executiveOrder! - b.data.executiveOrder!);
+const docs = [
+  { id: 'bylaws', title: 'Bylaws and charter', url: g.bylawsUrl, label: 'Read the bylaws', what: 'link to the bylaws or charter' },
+  { id: 'notes', title: 'Meeting notes', url: g.meetingNotesUrl, label: 'Open the meeting notes', what: 'link to the Executive Team meeting notes' },
+  { id: 'reports', title: 'Annual reports', url: g.annualReportsUrl, label: 'Read the annual reports', what: 'link to the annual reports' },
+];
+---
+<Layout title="Governance and transparency">
+  <PageHeader title="Governance and transparency" lead="How the Student Council is led, how leaders are chosen and where its documents are published." />
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <section>
+      <h2 class="text-2xl font-bold">How the Executive Team is chosen</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-lg">{et.data.description}</p>
+      <ul class="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+        {execs.map((p) => <li><span class="font-semibold">{p.data.executiveTitle}</span><span class="text-muted">: {p.data.name}</span></li>)}
+      </ul>
+      <p class="mt-4 text-muted">Full profiles are on the <a class="link" href="/organisation/">Organisation page</a>. Contact: <a class="link" href="mailto:et@iscbsc.org">et@iscbsc.org</a></p>
+    </section>
+
+    <section class="mt-12 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr]">
+      <h2 class="text-2xl font-bold">Call for nominations</h2>
+      <div class="max-w-2xl">
+        {g.nominationsCall
+          ? <p class="leading-relaxed">{g.nominationsCall}</p>
+          : <><p class="no-review text-muted">No call for nominations is open at the moment. When one opens, it is announced here.</p><Tbc block what="the current call for nominations: roles, eligibility, how to nominate, deadline" /></>}
+      </div>
+    </section>
+
+    {docs.map((d) => (
+      <section id={d.id} class="mt-10 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr]">
+        <h2 class="text-2xl font-bold">{d.title}</h2>
+        <div class="max-w-2xl">{d.url ? <a class="btn btn-primary" href={d.url} rel="noopener">{d.label}</a> : <Tbc block what={d.what} />}</div>
+      </section>
+    ))}
+
+    <section class="mt-10 border-t border-rule pt-10 grid gap-6 lg:grid-cols-[1fr_2fr]">
+      <h2 class="text-2xl font-bold">Committees</h2>
+      <p class="max-w-2xl text-muted leading-relaxed">The Executive Team manages the committees, each with its own tasks. The RSG Committee, set up in 2008, oversees and coordinates Regional Student Groups. See <a class="link" href="/organisation/">who is on each committee</a>.</p>
+    </section>
+  </div>
+</Layout>

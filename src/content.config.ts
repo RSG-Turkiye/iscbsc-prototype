@@ -9,12 +9,12 @@ const rsgs = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/rsgs' }),
   schema: z.object({
     name: z.string(),
-    country: z.string().nullable(), // not on the source site; derived
+    country: z.string().nullable().default(null), // not on the source site; derived
     region: z.enum(['Africa', 'Asia-Pacific', 'Europe', 'Latin America', 'Middle East', 'North America']), // derived
-    website: z.url().nullable(),
-    contact: z.email().nullable(),
+    website: z.url().nullable().default(null),
+    contact: z.email().nullable().default(null),
     // Year of the latest recognition table the RSG appears in; null = "recognised in the past".
-    latestRecognised: z.number().int().nullable(),
+    latestRecognised: z.number().int().nullable().default(null),
     // Not on the source site; the RSG Committee can fill it in per file.
     // From the 2026-12-06 research pass over each group's own website.
     description: z.string().nullable().default(null),
@@ -40,15 +40,16 @@ const events = defineCollection({
     title: z.string(),
     series: z.enum(['SCS', 'ESCS', 'ASCS', 'AfSCS', 'LA-SCS']),
     year: z.number().int(),
-    edition: z.string().nullable(),
-    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(), // ISO day, only when the post states it
-    dateNote: z.string().nullable(), // free text when only a month or a relation is stated
-    venue: z.string().nullable(),
-    place: z.string().nullable(),
-    format: z.string().nullable(),
-    hero: z.string().nullable(),
-    website: z.url().nullable(),
-    contact: z.string().nullable(),
+    edition: z.string().nullable().default(null),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().default(null), // ISO day, only when the post states it
+    dateNote: z.string().nullable().default(null), // free text when only a month or a relation is stated
+    venue: z.string().nullable().default(null),
+    place: z.string().nullable().default(null),
+    format: z.string().nullable().default(null),
+    hero: z.string().nullable().default(null),
+    website: z.url().nullable().default(null),
+    contact: z.string().nullable().default(null),
+    deadlines: z.array(z.object({ label: z.string(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })).default([]),
     sourcePost: z.url(),
   }),
 });
@@ -57,10 +58,10 @@ const people = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/people' }),
   schema: z.object({
     name: z.string(),
-    affiliation: z.string().nullable(),
-    photo: z.string().nullable(),
-    executiveTitle: z.string().nullable(),
-    executiveOrder: z.number().int().nullable(),
+    affiliation: z.string().nullable().default(null),
+    photo: z.string().nullable().default(null),
+    executiveTitle: z.string().nullable().default(null),
+    executiveOrder: z.number().int().nullable().default(null),
   }),
 });
 
@@ -69,13 +70,13 @@ const committees = defineCollection({
   schema: z.object({
     name: z.string(),
     order: z.number().int(),
-    description: z.string().nullable(),
-    contact: z.string().nullable(),
-    chair: z.string().nullable(), // people id
-    chairOpen: z.boolean(),
-    openSlots: z.number().int().nullable(), // null = not stated on the source site
-    members: z.array(z.object({ person: z.string(), role: z.string() })),
-    note: z.string().nullable(),
+    description: z.string().nullable().default(null),
+    contact: z.string().nullable().default(null),
+    chair: z.string().nullable().default(null), // people id
+    chairOpen: z.boolean().default(false),
+    openSlots: z.number().int().nullable().default(null), // null = not stated on the source site
+    members: z.array(z.object({ person: z.string(), role: z.string() })).default([]),
+    note: z.string().nullable().default(null),
   }),
 });
 
@@ -83,11 +84,11 @@ const podcast = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/podcast' }),
   schema: z.object({
     episode: z.number().int(),
-    sourceCode: z.string().nullable(), // "S3.02" as printed on the source; not renumbered
-    title: z.string().nullable(),
+    sourceCode: z.string().nullable().default(null), // "S3.02" as printed on the source; not renumbered
+    title: z.string().nullable().default(null),
     spotify: z.url(),
-    video: z.url().nullable(),
-    date: z.string().nullable(), // the site's post dates are batch-import dates, so unused
+    video: z.url().nullable().default(null),
+    date: z.string().nullable().default(null), // the site's post dates are batch-import dates, so unused
     summary: z.string(),
     sourcePost: z.url(),
   }),
@@ -98,9 +99,9 @@ const newsletters = defineCollection({
   schema: z.object({
     title: z.string(),
     month: z.string().regex(/^\d{4}-\d{2}$/),
-    link: z.url().nullable(),
-    cover: z.string().nullable(),
-    body: z.string().nullable(),
+    link: z.url().nullable().default(null),
+    cover: z.string().nullable().default(null),
+    body: z.string().nullable().default(null),
     sourcePost: z.url(),
   }),
 });
@@ -110,7 +111,7 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.array(z.string()).optional(),
-    figure: z.string().nullable().optional(),
+    figure: z.string().nullable().optional().default(null),
     applyForm: z.url().optional(),
     stale: z.string().optional(),
     sourcePage: z.url(),
@@ -124,13 +125,13 @@ const rsgEvents = defineCollection({
     rsg: z.string(), // rsgs id, e.g. "turkey"
     type: z.enum(['symposium', 'workshop', 'hackathon', 'meetup', 'webinar', 'other']),
     start: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/),
-    end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+    end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().default(null),
     precision: z.enum(['day', 'month']).default('day'),
     when: z.string(),
-    location: z.string().nullable(),
-    description: z.string().nullable(),
-    links: z.array(z.object({ label: z.string(), url: z.url() })),
-    source: z.string(),
+    location: z.string().nullable().default(null),
+    description: z.string().nullable().default(null),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    source: z.string().default(''),
   }),
 });
 
@@ -155,10 +156,10 @@ const opportunities = defineCollection({
     host: z.string(),
     region: z.string(),
     description: z.string(),
-    deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(), // null = To be confirmed
+    deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().default(null), // null = To be confirmed
     // For RSG funding calls the deadline lives in src/data/facts.ts (index into funding.calls).
     callIndex: z.number().int().nullable().default(null),
-    link: z.string().nullable(),
+    link: z.string().nullable().default(null),
     linkLabel: z.string().default('Details'),
   }),
 });

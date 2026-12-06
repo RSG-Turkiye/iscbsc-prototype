@@ -45,7 +45,7 @@ for (const f of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort()) 
   const d = JSON.parse(await readFile(path.join(dir, f), 'utf8'));
   const slug = f.replace('.json', '');
   if (only.length && !only.includes(slug)) continue;
-  rsgs.push({ slug, name: d.name, website: d.website });
+  rsgs.push({ slug, name: d.name, website: d.website, websiteLink: d.websiteLink ?? null });
 }
 
 const report = [];
@@ -61,8 +61,10 @@ for (const r of rsgs) {
     const flags = [];
     if (res.status >= 400) flags.push(`http-${res.status}`);
     if (crossDomain) flags.push('redirects-to-other-domain');
+    // A redirect to the address we already link (the "final" address in the data) is expected.
+    const expectedFinal = r.websiteLink && registrable(new URL(r.websiteLink).hostname) === registrable(new URL(finalUrl).hostname);
     if (spamHits.length) flags.push('spam-words');
-    report.push({ ...row, status: res.status, finalUrl, hops: trail.length - 1, title, crossDomain, spamHits, flags, result: flags.length ? 'review' : 'ok' });
+    report.push({ ...row, status: res.status, finalUrl, hops: trail.length - 1, title, crossDomain, spamHits, flags, expectedFinal: !!expectedFinal, result: flags.length ? 'review' : 'ok' });
   } catch (e) {
     report.push({ ...row, error: String(e.cause?.code ?? e.message), flags: ['unreachable'], result: 'review' });
   }
@@ -74,4 +76,18 @@ await mkdir(outDir, { recursive: true });
 const out = path.join(outDir, `rsg-site-check-${new Date().toISOString().slice(0, 10)}.json`);
 await writeFile(out, JSON.stringify(report, null, 2) + '\n');
 console.table(report.map((r) => ({ rsg: r.name, status: r.status ?? r.error ?? '-', final: (r.finalUrl ?? '').slice(0, 42), flags: (r.flags ?? []).join(',') , result: r.result })));
+// What needs a human: a group we link that now misbehaves, or a group we do NOT link that looks healthy again.
+const rsgByslug = Object.fromEntries(rsgs.map((r) => [r.slug, r]));
+const problems = [];
+const recovered = [];
+for (const r of report) {
+  const linked = !!rsgByslug[r.slug].websiteLink;
+  const bad = (r.flags ?? []).filter((f) => f === 'unreachable' || f === 'spam-words' || f.startsWith('http-') || (f === 'redirects-to-other-domain' && !r.expectedFinal));
+  if (linked && bad.length) problems.push(`- **${r.name}**: ${bad.join(', ')}${r.finalUrl ? ` (now at ${r.finalUrl})` : ''}`);
+  if (!linked && r.listed && r.status === 200 && !(r.flags ?? []).length) recovered.push(`- **${r.name}** answers normally again (${r.listed}). Check it by hand before linking it.`);
+}
+await writeFile(path.join(outDir, 'problems.md'), problems.length || recovered.length
+  ? `${problems.length ? `### Linked sites that need attention\n\n${problems.join('\n')}\n\n` : ''}${recovered.length ? `### Unlinked sites that look healthy again\n\n${recovered.join('\n')}\n\n` : ''}Report generated ${new Date().toISOString().slice(0, 10)} by tools/check-rsg-sites.mjs.\n`
+  : '');
+console.log(`${problems.length} linked site(s) need attention, ${recovered.length} unlinked site(s) look healthy again.`);
 console.log(`${report.filter((r) => r.result === 'review').length} of ${report.length} need review. Report: ${path.relative(root, out)}`);

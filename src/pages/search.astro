@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 ---
-<Layout title="Search">
+<Layout title="Search" index={false}>
   <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
   <PageHeader title="Search the site" lead="Find RSGs, events, podcast episodes and pages." />
   <div class="mx-auto max-w-3xl px-4 py-10" data-pagefind-ignore>
-    <div id="search" style="--pagefind-ui-primary: oklch(0.493 0.104 254); --pagefind-ui-text: oklch(0.24 0.03 256); --pagefind-ui-background: #fff; --pagefind-ui-border: oklch(0.89 0.012 254); --pagefind-ui-font: Inter, system-ui, sans-serif; --pagefind-ui-scale: 1;"></div>
+    <div id="search" style="--pagefind-ui-primary: oklch(0.42 0.15 262); --pagefind-ui-text: oklch(0.24 0.03 256); --pagefind-ui-background: #fff; --pagefind-ui-border: oklch(0.89 0.012 254); --pagefind-ui-font: Roboto, system-ui, sans-serif; --pagefind-ui-scale: 1;"></div>
     <noscript><p>Search needs JavaScript. You can browse from the menu instead.</p></noscript>
   </div>
   <script is:inline src="/pagefind/pagefind-ui.js"></script>

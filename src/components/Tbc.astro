@@ -1,7 +1,11 @@
 ---
-interface Props { what?: string; block?: boolean }
-const { what, block = false } = Astro.props;
+// A fact the Student Council still has to supply. Visible only in review mode (?review);
+// otherwise it renders the neutral sentence, or nothing.
+interface Props { what?: string; block?: boolean; neutral?: string }
+const { what, block = false, neutral } = Astro.props;
+const n = neutral ?? (block ? 'Published here once available.' : '');
 ---
 {block
-  ? <div class="tbc-block"><p class="font-semibold text-brand-800">To be confirmed by the Executive Team</p>{what && <p class="mt-1 text-sm">{what}</p>}<slot /></div>
-  : <span class="tbc">To be confirmed by the Executive Team{what ? `: ${what}` : ''}</span>}
+  ? <div class="tbc-block review-only" data-pagefind-ignore><p class="font-semibold text-brand-800">To be confirmed by the Executive Team</p>{what && <p class="mt-1 text-sm">{what}</p>}<slot /></div>
+  : <span class="tbc review-only" data-pagefind-ignore>To be confirmed by the Executive Team{what ? `: ${what}` : ''}</span>}
+{n && <span class="no-review">{n}</span>}

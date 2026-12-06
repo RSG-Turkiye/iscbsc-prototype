@@ -5,10 +5,12 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "node scripts/check-cms-config.mjs && astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "cms:config": "python3 scripts/build-cms-config.py && node scripts/check-cms-config.mjs",
+    "test": "node scripts/check-cms-config.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -29,6 +31,7 @@
     "@types/topojson-specification": "^1.0.5",
     "axe-core": "^4.14.1",
     "tailwindcss": "^4.2.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
   }
 }

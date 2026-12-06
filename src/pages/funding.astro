@@ -5,6 +5,8 @@ import Tbc from '../components/Tbc.astro';
 import { facts } from '../data/facts';
 const f = facts.funding;
 const day = (d: string | null) => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null;
+const anyCall = f.calls.some((c) => c.opens || c.closes || c.decision);
+const anyRule = !!(f.reimbursementRules || f.feeRules || f.maxPerEvent);
 const programmes = [
   { id: 'rsg', title: 'RSG funding program', who: 'Recognised Regional Student Groups', text: 'Funding for selected proposals for events or initiatives from RSGs, thanks to an allocation of funds from ISCB. There are 3 deadline-based calls throughout the year, inviting proposals to organise events in the group\'s own region.', note: 'Contact rsg@iscbsc.org before submitting a proposal.' },
   { id: 'fellowship', title: "RSG Leader's Fellowship for developing nations", who: 'RSG leaders from developing countries', text: '2 RSG leaders from developing countries receive a fellowship of up to 1000 USD to attend ISMB, the major annual meeting of ISCB.', note: null },
@@ -44,8 +46,8 @@ const faq = [
     </ul>
 
     <h2 class="text-2xl font-bold mt-14">Calls this year</h2>
-    <p class="mt-2 text-muted max-w-2xl">Three deadline-based calls for RSG funding.</p>
-    <ol class="mt-4 border-t border-rule">
+    <p class="mt-2 text-muted max-w-2xl">Three deadline-based calls for RSG funding.{!anyCall && <span class="no-review"> The dates will be published here.</span>}</p>
+    <ol class:list={['mt-4 border-t border-rule', !anyCall && 'review-only']}>
       {f.calls.map((c) => (
         <li class="grid gap-2 py-4 border-b border-rule md:grid-cols-[8rem_1fr_1fr_1fr] md:gap-6">
           <span class="font-semibold">{c.label}</span>
@@ -66,8 +68,9 @@ const faq = [
     </ol>
     <p class="mt-3 text-sm text-muted">The steps are the proposed flow. The rules behind steps 4 and 5 are below.</p>
 
-    <h2 class="text-2xl font-bold mt-14">Rules</h2>
-    <dl class="mt-4 border-t border-rule">
+    <h2 class:list={['text-2xl font-bold mt-14', !anyRule && 'review-only']}>Rules</h2>
+    {!anyRule && <p class="no-review mt-14 text-muted max-w-2xl">Reimbursement and fee rules will be published here once confirmed. Until then, ask rsg@iscbsc.org before you commit to costs.</p>}
+    <dl class:list={['mt-4 border-t border-rule', !anyRule && 'review-only']}>
       <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">Reimbursement</dt><dd>{f.reimbursementRules ?? <Tbc block what="what can be reimbursed, which receipts are needed, how fast and in which currency" />}</dd></div>
       <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">Participant fees</dt><dd>{f.feeRules ?? <Tbc block what="whether funded events may charge participants, and how much" />}</dd></div>
       <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">Largest grant</dt><dd>{f.maxPerEvent ?? <Tbc block what="maximum amount per event or per group" />}</dd></div>
@@ -76,7 +79,7 @@ const faq = [
     <h2 class="text-2xl font-bold mt-14">Questions</h2>
     <div class="mt-4 border-t border-rule max-w-3xl">
       {faq.map(([q, a, link]) => (
-        <details class="border-b border-rule py-3">
+        <details class:list={['border-b border-rule py-3', !a && 'review-only']}>
           <summary class="font-semibold">{q}</summary>
           <div class="mt-2 text-muted">{a ?? <Tbc block />}{link && <> <a class="link" href={link}>More</a></>}</div>
         </details>

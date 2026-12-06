@@ -29,7 +29,7 @@ const parts = [
         {deadline ? (
           <p class="mt-2 text-lg"><strong>{fmt}</strong> <span id="days" data-date={deadline} class="text-muted">{left! >= 0 ? `(${left} days left)` : '(passed)'}</span></p>
         ) : (
-          <div class="mt-2"><Tbc what="renewal deadline date" /><p class="mt-2 text-muted">Once the date is set here, this block counts the days left.</p></div>
+          <div class="mt-2"><Tbc neutral="The deadline date will be published here." what="renewal deadline date" /><p class="mt-2 text-muted review-only">Once the date is set here, this block counts the days left.</p></div>
         )}
       </section>
 

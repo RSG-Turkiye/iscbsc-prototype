@@ -6,6 +6,7 @@ import Tbc from '../../components/Tbc.astro';
 import { RSG_SECTION } from '../../lib/data';
 import { facts } from '../../data/facts';
 const r = facts.resources;
+const anyTpl = !!(r.slideTemplate || r.posterTemplate);
 ---
 <Layout title="Resources for RSGs">
   <PageHeader title="Resources for RSGs" lead="The names, logos, guides and templates a group needs in one place." />
@@ -29,8 +30,8 @@ const r = facts.resources;
         <h2 class="text-2xl font-bold">Logo templates</h2>
         <p class="mt-2 text-muted max-w-2xl">Add your region's flag or outline and the region name at the bottom. Groups design their own logo from the template and get it approved before use.</p>
         <dl class="mt-4 border-t border-rule">
-          <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">rsg-logo.psd</dt><dd>{r.logoPsd ? <a class="link" href={r.logoPsd} rel="noopener">Download</a> : <Tbc what="logo template, editable in GIMP" />}</dd></div>
-          <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">rsg-logo.svg</dt><dd>{r.logoSvg ? <a class="link" href={r.logoSvg} rel="noopener">Download</a> : <Tbc what="logo template, editable in Inkscape" />}</dd></div>
+          <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">rsg-logo.psd</dt><dd>{r.logoPsd ? <a class="link" href={r.logoPsd} rel="noopener">Download</a> : <Tbc what="logo template, editable in GIMP" neutral="Available on request from rsg@iscbsc.org" />}</dd></div>
+          <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">rsg-logo.svg</dt><dd>{r.logoSvg ? <a class="link" href={r.logoSvg} rel="noopener">Download</a> : <Tbc what="logo template, editable in Inkscape" neutral="Available on request from rsg@iscbsc.org" />}</dd></div>
         </dl>
       </section>
 
@@ -44,7 +45,7 @@ const r = facts.resources;
         </ul>
       </section>
 
-      <section id="templates" class="mt-12">
+      <section id="templates" class:list={['mt-12', !anyTpl && 'review-only']}>
         <h2 class="text-2xl font-bold">Slide and poster templates</h2>
         <dl class="mt-4 border-t border-rule">
           <div class="grid gap-2 py-4 border-b border-rule md:grid-cols-[14rem_1fr] md:gap-6"><dt class="font-semibold">Slide template</dt><dd>{r.slideTemplate ? <a class="link" href={r.slideTemplate} rel="noopener">Download</a> : <Tbc what="slide template" />}</dd></div>

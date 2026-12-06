@@ -5,6 +5,7 @@ import Tbc from '../components/Tbc.astro';
 import { facts } from '../data/facts';
 const s = facts.support;
 const contact = s.contact ?? 'et@iscbsc.org';
+const anyTier = s.tiers.some((t) => t.name || t.amount || t.benefits);
 const funds = [
   ['Symposia', 'Student-organised symposia in five series, held next to major ISCB conferences, where students and early-career researchers present their work to an international audience.', '/events/'],
   ['Internships', 'Placements in international labs for students from developing nations. ISCB supports the program through the Anna Tramontano Fellowship Fund.', '/internships/'],
@@ -28,9 +29,10 @@ const funds = [
       ))}
     </ul>
 
-    <h2 class="text-2xl font-bold mt-14">Sponsorship tiers</h2>
-    <p class="mt-2 text-muted max-w-2xl">Symposium teams have prepared sponsorship brochures for some editions. The tiers below are the structure for a single, Student Council-wide offer.</p>
-    <div class="mt-4 border-t border-rule">
+    <h2 class:list={['text-2xl font-bold mt-14', !anyTier && 'review-only']}>Sponsorship tiers</h2>
+    {!anyTier && <p class="no-review mt-14 text-muted max-w-2xl">Symposium teams have prepared sponsorship brochures for some editions. To talk about supporting the Student Council, write to the Executive Team below.</p>}
+    <p class="mt-2 text-muted max-w-2xl review-only">Symposium teams have prepared sponsorship brochures for some editions. The tiers below are the structure for a single, Student Council-wide offer.</p>
+    <div class:list={['mt-4 border-t border-rule', !anyTier && 'review-only']}>
       {s.tiers.map((t) => (
         <div class="grid gap-3 py-5 border-b border-rule md:grid-cols-[8rem_1fr_1fr_2fr] md:gap-6">
           <span class="font-semibold">{t.label}</span>
@@ -47,7 +49,7 @@ const funds = [
         <p class="leading-relaxed">Write to the Executive Team about sponsorship, donations or in-kind support.</p>
         <a class="btn btn-primary mt-4" href={`mailto:${contact}?subject=Sponsorship`}>{contact}</a>
         {!s.contact && <p class="mt-3"><Tbc what="a dedicated sponsorship contact" /></p>}
-        <p class="mt-4 text-muted">{s.brochureUrl ? <a class="link" href={s.brochureUrl}>Sponsorship brochure</a> : <>A single sponsorship brochure is not published yet.</>}</p>
+        {s.brochureUrl && <p class="mt-4 text-muted"><a class="link" href={s.brochureUrl}>Sponsorship brochure</a></p>}
       </div>
     </section>
   </div>

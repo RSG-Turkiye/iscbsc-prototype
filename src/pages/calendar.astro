@@ -19,6 +19,7 @@ const byMonth = (list: typeof items) => {
     <div class="mt-5 flex flex-wrap gap-3">
       <a href="/calendar.ics" class="btn btn-light">Subscribe (iCalendar feed)</a>
       <a href="#add" class="btn border-[1.5px] border-brand-200 text-white hover:bg-brand-900">Add your RSG event</a>
+      <a href="/deadlines/" class="btn border-[1.5px] border-brand-200 text-white hover:bg-brand-900">Deadlines</a>
     </div>
   </PageHeader>
   <div class="mx-auto max-w-6xl px-4 py-10">
@@ -75,7 +76,7 @@ const byMonth = (list: typeof items) => {
       <div class="max-w-2xl">
         <p class="leading-relaxed">Webinars, workshops, hackathons, meetups, symposia: if your Regional Student Group is running it, tell us the title, date, place and a link. It will appear here, on your group's page and in the calendar feed.</p>
         <div class="mt-4">{facts.forms.addEvent ? <a class="btn btn-primary" href={facts.forms.addEvent} rel="noopener">Add an event (Google Form)</a> : <Tbc what="event submission form link" />}</div>
-        <p class="mt-3 text-muted">Meanwhile, send the details to <a class="link" href="mailto:rsg@iscbsc.org?subject=Calendar%3A%20new%20event">rsg@iscbsc.org</a>.</p>
+        <p class="mt-3 text-muted">Send the details to <a class="link" href="mailto:rsg@iscbsc.org?subject=Calendar%3A%20new%20event">rsg@iscbsc.org</a>.</p>
       </div>
     </section>
   </div>
